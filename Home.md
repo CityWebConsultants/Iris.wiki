@@ -21,4 +21,4 @@ After a year of keeping it to ourselves, we'd love you to try out Iris, let us k
 * [[Compiling Docblocks]]
 
 ## Extra Modules
-* [[Actions]]
+* [[Triggers]]
