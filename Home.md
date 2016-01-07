@@ -22,4 +22,3 @@ After a year of keeping it to ourselves, we'd love you to try out Iris, let us k
 
 ## Extra Modules
 * [[Actions]]
-* [[Views]]
