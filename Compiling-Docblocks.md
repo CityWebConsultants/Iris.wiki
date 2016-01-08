@@ -4,7 +4,7 @@
 ```
 $ sudo npm install -g jsdoc
 ```
-2. Compile the docs with JSDoc using this command:
+2. Compile the docs with JSDoc using this command in the `iris_core` directory:
 ```
 $ jsdoc -c jsdoc_conf.json -r -d docs
 ```
@@ -12,4 +12,4 @@ $ jsdoc -c jsdoc_conf.json -r -d docs
  - The -r parameter specifies that the blocks should be searched for recursively.
  - The -d parameter specifies the output directory.
 
-3. Open `docs/index.html` locally in your browser.
+3. Open `iris_core/docs/index.html` locally in your browser.
