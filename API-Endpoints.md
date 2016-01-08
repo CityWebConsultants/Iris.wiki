@@ -1,0 +1,50 @@
+## Entities
+
+### Registering an entity type in code
+
+## REST API
+
+Iris provides a number of REST API endpoints - GET and POST requests - that are intended to help with automation of working with entities and potentially allow Iris to be integrated with other software.
+
+### Fetching entities
+
+GET `/fetch`
+
+Takes a query and returns as JSON all the found entities. Takes, as GET parameters, the same query object that `hook_entity_fetch` does.
+
+### Creating entities
+
+POST `/entity/create/:type`
+where:
+
+* `:type` is the name of the entity type 
+
+Allows for the creation of entities. It takes the same entity object as `hook_entity_create` does.
+
+### Editing entities
+
+POST `/entity/edit/:type/:_id`
+where:
+
+* `:type` is the name of the entity type
+* `:_id` is the unique entity ID (eid)
+
+Allows for the editing of entities. It takes the same entity object as `hook_entity_edit` does.
+
+### Deleting entities
+
+POST `/entity/delete/:type/:eid`
+where:
+
+* `:type` is the name of the entity type
+* `:eid` is the unique entity ID (eid)
+
+Allows for deleting entities. It takes the same entity object as `hook_entity_delete`.
+
+### Managing authentication
+
+All API requests are authenticated using a credentials object included in the GET or POST as a JSON encoded object containing `userid` and `token`, like so:
+
+```
+{ "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
+```
