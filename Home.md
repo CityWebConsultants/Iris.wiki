@@ -6,7 +6,7 @@ This wiki will contain information about setting up Iris and extending it.
 
 ## Quick start guides
 
-* [[Set up a site]](quick-start)
+* [Set up a site](quick-start)
 
 ## Core Documentation
 * [[Setup and Installation]]
