@@ -27,6 +27,8 @@ To install themes, place them into an appropriate directory. The valid locations
 * `/node_modules` - for contributed modules installed by `npm`
 * `/iris_core/themes` - for themes included with the Iris base package. Do not install your own themes here.
 
+Installed themes must then be enabled. Go to the Themes section of the admin area to choose the active theme; only one theme is made active at a time.
+
 A base theme is bundled with Iris and should be useful to work from when creating a new one. If you would like to work from this theme, copy the folder from `/iris_core/themes/base` into either `/home/themes` or `/home/yoursite/themes` and **be sure to rename it** to whatever you'd like. Theme names should only contain alphanumeric characters and underscores.
 
 **Note:** Every theme you create or use for you site needs to have a unique name, or conflicts may occur. Remember to rename any copies of the base theme that you are working on!
