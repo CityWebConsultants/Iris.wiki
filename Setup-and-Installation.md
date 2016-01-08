@@ -85,7 +85,7 @@ Iris should now be ready to launch.
 
 ## Launching Iris
 
-To start Iris, use the command `node iris.js site=<sitename>` in the Iris root directory.
+To start Iris, use the command `node iris.js site=<sitename>` in the Iris root directory. Along with the site parameter you can also pass in any of the parameters in settings.json to override them for this launch.
 
 You should see a message in your console stating the server has started and giving you the port number it has started on.
 
