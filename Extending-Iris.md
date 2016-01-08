@@ -401,21 +401,7 @@ iris.sendSocketMessage(["*"], "entityCreate", data[0]);
 
 ```
 
-## Entities
 
-### Registering an entity type in code
-
-## REST API
-
-Iris provides a number of REST API endpoints - GET and POST requests - that are intended to help with automation of working with entities and potentially allow Iris to be integrated with other software.
-
-### Creating entities
-
-### Editing entities
-
-### Deleting entities
-
-### Managing authentication
 
 ## Menus
 
