@@ -13,5 +13,5 @@ This wiki will contain information about setting up Iris and extending it.
 * [[Theming and Frontend]]
 * [[Extending Iris]]
 
-## Extra Modules' documentation
+## Extra modules' documentation
 * [[Triggers]]
