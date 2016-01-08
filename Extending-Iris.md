@@ -401,7 +401,64 @@ iris.sendSocketMessage(["*"], "entityCreate", data[0]);
 
 ```
 
+## Managing Entities
 
+### Entity object
+
+The entity object is how an entity is stored in the database, and how it is defined when saving and manipulating entities.
+
+An example:
+```
+{ "title" : "Example Page", "body" : "<p>This is the example page.</p>\r\n", "path" : "/example", "entityAuthor" : "Admin", "entityType" : "page", "_id" : ObjectId("55e82ef17d9bfba144055df9") }
+```
+
+The object consists of each field on the entity, plus entityType and entityAuthor, which are metadata.
+
+### hook_entity_create
+
+Takes, as data, an entity object:
+
+* entityType - the entity type
+* entityAuthor - the userid of the entity author
+
+Followed by all the entity's fields.
+
+### hook_entity_edit
+
+This takes the same entity object as `hook_entity_create`, but should include an existing `_id`. The existing entity will be overwritten.
+
+### hook_entity_delete
+
+This takes, as data, the entity ID to delete (as **eid**) and its entity type (as **entityType**). The entity will be permanently deleted.
+
+### hook_entity_fetch
+
+This takes queries for an entity. See the "Entity fetch embeds" section of the Theming and Frontend guide for the general format of entity queries.
+
+Takes, as data:
+
+* **entities** - the entity types to search for, as an array of strings
+* **queries** - the entity queries; see below
+* **limit** - the number of items to return (see Entity fetch embeds)
+* **sort** - the sorting method (see Entity fetch embeds)
+* **skip** - the offset from the start to return entities from (see Entity fetch embeds)
+
+The queries should be passed as an array of entity queries, themselves JavaScript objects.
+
+The queryList should look something like this:
+
+```
+queryList = [{
+  entities: "page",
+  queries: [{
+    field: 'eid',
+    operator: 'IS',
+    value: '3'
+  }]
+}]
+```
+
+As you can see, the `queries` object contains separate entries for `field`, `operator` and `value`.
 
 ## Menus
 
