@@ -6,8 +6,6 @@ This guide is intended to assist with installing Iris and introduce you to creat
 
 Iris runs on Node.js so you'll need the latest version of that installed (5.0 at the time of writing). It will also need a connection to a MongoDB database. Iris was created and tested on Windows, Linux and OSX systems so hopefully it will work on your setup. Put in an issue in the issue queue if it doesn't and we'll try to help.
 
-The standard distribution of Iris should be 100 MB or less in size.
-
 ## First steps
 
 Once Iris is downloaded, run `npm install` in the root directory to install all dependencies. When adding modules that include their own dependencies or when updating Iris, you should run this process again.
@@ -30,17 +28,14 @@ This is where all the extra node.js packages are installed. Iris modules themsel
 
 ### Home directory
 
-This is your folder! All your custom code, themes, templates, configuration and modules can go in here. It will be the one you put in a version control repository.
+This is your folder! All your sites, custom modules, themes, templates and configuration goes in here and its subfolders.
 
-Step into it and you'll find three directories.
+It has two levels.
 
-* themes
-* sites
-* modules
+* __root level__ - if you create modules or themes directories here, modules and themes inside them will be available to any site (allowing you to run multiple sites/applications using the same modules)
+* __sites folder__ - each site will have its own folder which contains files, themes, custom modules and configuration. This is where most of your custom code will go.
 
-#### Themes and Modules
-
-These folders are where you should install contributed modules and themes (or place your own that you have developed). See the Extending Iris guide for more information.
+The home folder, or its sub sites folders will be what you put in a version control repository.
 
 #### Site folders
 
@@ -54,7 +49,8 @@ Inside you'll find the following:
 * __files__ - Files uploaded into your site by its users are put here.
 * __logs__ - This is where logs such as error or debug logs are stored. These can be viewed in the administrative interface. Feel free to back them up to another location or delete them when needed.
 * __static__ - As with a themes or module's static folder, all files here are visible via a URL: `yoursiteurl/filename` . It can contain directories which are converted to paths.
-* __templates__ - This is where template overrides go. See template naming in the themes section of the Extending Iris guide to see how this works.
+* __themes__ - An optional theme folder for themes you are bundling in with your site
+* __modules__ - An optional modules folder for custom modules you are bundling in with your site
 * __enabled_modules.json__ - This lists all the optional Iris modules that are enabled on this site (essential core modules are enabled automatically). The order is important as they are loaded in this order.
 * __active_theme.json__ - This lists the currently active theme
 * __settings.json__ - The global settings for the site can be found here.
