@@ -31,4 +31,18 @@ node iris.js site=mysite
 ```
 
 * If everything's working you should be shown a message in your console showing you which port Iris is running on. It'll be the one in your `settings.json` file (unless you added a port parameter).
-* Navigate to the port in your browser on the server you're running on. For example `localhost:4000`.
+* Navigate to the port in your browser on the server you're running on. For example `localhost:4000`
+
+## Set up your first user account and log in.
+
+* You'll be shown a form to set up your root admin account. Fill it in.
+* See an "__It works!__" page? Great! Now go to `/admin` and use the details you supplied to log in to the Iris administration system.
+
+## Enable some modules
+
+* To get the most out of Iris, head over to the modules page in the admin section and enable some modules. Tick the following:
+    * Blocks
+    * Page
+    * Ckeditor
+    * Regions
+    * Lists
