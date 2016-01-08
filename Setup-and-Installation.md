@@ -93,7 +93,15 @@ Your site should now be accessible on the port you specified in `settings.json`.
 
 The server can be shut down at any time - just use Ctrl+C in the console.
 
-The launch script will automatically restart the site in the event of an unhandled exception. If the site fails to restart successfully after a crash, it will shut down. Tools like `forever` and `pm2` may be useful for administrating your sites, or running in `tmux` or `screen` sessions.
+The launch script will automatically restart the site in the event of an unhandled exception. If the site fails to restart successfully after a crash, it will shut down. 
+
+Tools like `forever` and `pm2` may be useful for administrating your sites, or running in `tmux` or `screen` sessions. For example:
+
+```
+
+pm2 start iris.js -- site=mysite
+
+```
 
 If you have multiple sites you want to run simultaneously, simply launch another instance of `iris.js` for each extra site. No further commands should be necessary.
 
