@@ -40,9 +40,26 @@ node iris.js site=mysite
 
 ## Enable some modules
 
-* To get the most out of Iris, head over to the modules page in the admin section and enable some modules. Tick the following:
+* To get the most out of Iris, head over to the modules page in the admin section and enable some modules. Tick the following and hit save:
     * Blocks
     * Page
     * Ckeditor
     * Regions
     * Lists
+
+## Create a page
+
+* Go to the __entities__ page in the admin toolbar and hit the little arrow next to view content on the right of the page entity type. Select __Create new__.
+* Add a title, some body text (keep it to plain text for now, we'll move onto supporting HTML in a second) a body class for CSS if you want and then finally a path `/` is the home page so let's use that.
+* Save the entity.
+* Navigate to your home page and you should see the content you created.
+
+### A quick look at permissions
+
+* Head over to the permissions section in the admin toolbar. Scroll down to where it says "__can view any page__". That's your permission for viewing pages. Disable it for anonymous users and anonymous users won't be able to see the page you've created. There are field specific permissions as well but that's for the advanced documentation.
+
+### Text filters
+
+* By default, any HTML you put in to the body field of your page will be stripped out. You probably want to allow a few tags.
+* Head over to the text filters screen.
+* 
