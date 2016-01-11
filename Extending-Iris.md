@@ -593,3 +593,52 @@ iris.saveConfig(config, "widgets", iris.sanitizeFileName(widgetName), function (
 
 });
 ```
+
+### Reading config files
+
+Reading config files is accomplished through the use of `iris.readConfig`. This function takes:
+
+* **the containing directory** in the site's `/configurations` folder in which the file should be read from.
+* **the file name** of the config file (does not include `.json` extension).
+* **callback to run if successful**
+* **callback to run if unsuccessful**
+
+Example:
+
+```
+iris.readConfig('widgets', 'mywidget', function (config) {
+
+  // config is now accessible as a standard JavaScript object
+
+}, function (fail) {
+
+  console.log(fail);
+
+});
+```
+
+### Deleting a config file
+
+The `iris.deleteConfig` function removes a configuration file entirely. It takes the containing directory and file name of the configuration file, as with reading and saving configuration files, and a single callback which takes one parameter: `err`, which is true if an error occurred or false otherwise.
+
+Example:
+
+```
+iris.deleteConfig("textformats", format, function (err) {
+
+    if (err) {
+
+      console.log(err);
+
+    } else {
+
+      console.log("Config file deleted!");
+
+    }
+
+});
+```
+
+### The configStore
+
+As noted above, configuration files are cached in memory. This cache is stored as `iris.configStore`. It should not be accessed directly.
