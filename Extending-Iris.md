@@ -596,17 +596,15 @@ iris.saveConfig(config, "widgets", iris.sanitizeFileName(widgetName), function (
 
 ### Reading config files
 
-Reading config files is accomplished through the use of `iris.readConfig`. This function takes:
+Reading config files is accomplished through the use of `iris.readConfig`. This is a promise, and it takes:
 
 * **the containing directory** in the site's `/configurations` folder in which the file should be read from.
 * **the file name** of the config file (does not include `.json` extension).
-* **callback to run if successful**
-* **callback to run if unsuccessful**
 
 Example:
 
 ```
-iris.readConfig('widgets', 'mywidget', function (config) {
+iris.readConfig('widgets', 'mywidget').then(function (config) {
 
   // config is now accessible as a standard JavaScript object
 
