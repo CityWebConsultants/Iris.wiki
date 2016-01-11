@@ -558,3 +558,38 @@ Once a user logs in using the user system, the optional sessions module saves th
 ### Anonymous session tracking
 
 Anonymous sessions are given an authPass with a unique userid of the format `anon_<id>`, e.g. `anon_a3ec5e9ab42e4d1f1f09d23`. This can be used to track and interact with a specific anonymous user.
+
+## Configuration files
+
+Configuration data for your module can be saved to the running site's `configurations` folder as JSON files. This data can be written, read and deleted through the use of the following functions in your module. When a configuration file is saved or loaded, it is also cached in memory for quick access. The cache is cleared upon the file being saved again, and is not retained after the server is restarted.
+
+### Saving config files
+
+The `iris.saveConfig` function allows you to save a JavaScript object to a configuration file. It takes the following parameters:
+
+* **configuration object** - the object to save
+* **configuration folder** - the folder in the site's `/configurations` directory into which the file should be saved;  this should in most cases be the name of your module, or a subdirectory of one named after your module. Examples would be `/mymodule` and `/mymodule/widgets/`.
+* **file name** - filename to save the config under; will have `.json` extension appended.
+* **callback to run on success**
+* **callback to run on failure**
+
+Example:
+
+```
+var widgetName = "mywidget";
+
+var widget = {
+  foo: "bar"
+};
+
+// If the filename is supplied by the user or otherwise uncertain, pass it through sanitizeFileName
+iris.saveConfig(config, "widgets", iris.sanitizeFileName(widgetName), function () {
+
+  console.log("Success!");
+
+}, function (fail) {
+
+  console.log(fail);
+
+});
+```
