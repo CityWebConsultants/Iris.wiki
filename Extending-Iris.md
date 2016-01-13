@@ -195,6 +195,10 @@ iris.myModule.registerHook("hook_form_render_myForm", 0, function(thisHook, data
 
 Additional hooks in the chain can add additional fields so modules can alter this form or one provided by the core system if they need to.
 
+View the [JSON Form](https://github.com/joshfire/jsonform) documentation to see what field types are available.
+
+TODO: Describe field widgets in Iris. Widgets can be used to change how fields are rendered.
+
 ### Rendering a form
 
 To render a form on a page simply use an embed like:
