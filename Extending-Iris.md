@@ -224,7 +224,7 @@ The hook_form_submit_FORMNAME hook can be used to register an action. Its option
 
 ``` JavaScript
 
-iris.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
 
   // Do something with the form data stored in thisHook.const.params
 
@@ -246,7 +246,7 @@ For example, in order to edit myForm and add a field:
 
 ``` JavaScript
 
-iris.myModule.registerHook("hook_form_render_myForm", 1, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_render_myForm", 1, function(thisHook, data){
 
   data.schema.newfield = {
 
@@ -270,7 +270,7 @@ Say we would like to count submissions of myForm:
 
 ``` JavaScript
 
-iris.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
 
   thisHook.finish(true, function(res) {
 
