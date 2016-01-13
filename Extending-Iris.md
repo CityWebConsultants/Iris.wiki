@@ -197,6 +197,8 @@ Additional hooks in the chain can add additional fields so modules can alter thi
 
 View the [JSON Form](https://github.com/joshfire/jsonform) documentation to see what field types are available.
 
+[JSON Form playground](http://ulion.github.io/jsonform/playground/) Is a really useful tool to help construct forms.
+
 TODO: Describe field widgets in Iris. Widgets can be used to change how fields are rendered.
 
 ### Rendering a form
