@@ -177,7 +177,7 @@ To register a form in Iris, use the hook_form_render_FORMNAME hook. Forms in Iri
 
 ``` JavaScript
 
-iris.myModule.registerHook("hook_form_render_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_render_myForm", 0, function(thisHook, data){
 
   data.schema.title = {
 
