@@ -167,6 +167,49 @@ These are also made available to scripts on the client side - see the section be
 
 Iris uses a combination of Handlebars (http://handlebarsjs.com/) templating in addition to its own embed language. Handlebars has its own extensive documentation which you would be advised to refer to.
 
+#### Extending handlebars
+
+Iris comes with a special hook (see the hook and extending Iris section for information about hooks and modules) for extending Handlebars with helpers.
+
+Here's an example from the messages part of the core Frontend module:
+
+```JavaScript
+
+iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, function (thisHook, Handlebars) {
+
+  // Handle for a user's messages
+
+  Handlebars.registerHelper("iris_messages", function () {
+
+    var messages = iris.readMessages(thisHook.authPass.userid);
+
+    var output = "";
+
+    if (messages.length) {
+
+      output += "<ul class='iris-messages'>";
+
+      messages.forEach(function (message) {
+
+        output += "<li class='iris-message " + message.type + "'>" + message.message + "</li >";
+
+      });
+
+      output += "</ul>";
+
+      iris.clearMessages(thisHook.authPass.userid);
+
+    }
+
+    return output;
+
+  });
+
+ thisHook.finish(true, Handlebars);
+
+}
+```
+
 ### Seeing available Handlebars variables
 
 An easy way of seeing which Handlebars variables are available for you to use the following Handlebars snippet:
