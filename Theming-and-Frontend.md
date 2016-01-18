@@ -318,3 +318,36 @@ For example:
 <div ng-bind-html="page.body | html_filter"></div>
 
 ```
+
+### Using Entity Fetch externally
+
+The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
+
+First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
+
+Then include the client side script above in your application and use the iris.fetchEntities JavaScript function to fetch an entity into a variable.
+
+The parameters it takes are:
+
+* The url of the Iris application
+* The name of the variable you wish to load the entities into
+* The query itself.
+
+For example:
+
+```JavaScript
+
+iris.fetchEntities("http://localhost:4000", "test", {
+
+    entities: ["page"],
+    queries: [{
+      "field": "title",
+      "operator": "is",
+      "value": "Hello"
+    }]
+
+  })
+
+```
+
+The socket.io live loading and the Angular_live_load script above should work with this implementation if included.
