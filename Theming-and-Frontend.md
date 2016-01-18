@@ -207,7 +207,8 @@ iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, functio
 
  thisHook.finish(true, Handlebars);
 
-}
+})
+
 ```
 
 ### Seeing available Handlebars variables
