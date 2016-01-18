@@ -43,7 +43,7 @@ Theme folders contain three parts.
 
 ## Template lookups, naming and overrides
 
-Theming in Iris works using a system of template lookups and overrides. Markup is generated from templates that include Handlebars variables and *embeds*, a type of directive written using a triple-bracket notation, like [[[example embed]]]. Default templates are provided by modules and then overridden by template files in the theme.
+Theming in Iris works using a system of template lookups and overrides. Markup is generated from templates that include Handlebars variables and *embeds*, a type of directive written using a triple-bracket notation, like `[[[example embed]]]`. Default templates are provided by modules and then overridden by template files in the theme.
 
 This works through the template filename. Template lookups in Iris are done using a system based on folder location and underscore divided sections. Here's how this works:
 
