@@ -325,16 +325,22 @@ The entity module comes with an external script at `YOURSITE/modules/entity/exte
 
 First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
 
-You will then need to include both the following scripts:
+You will then need to include both the following script:
 
 * .../modules/entity/templates.js
-*.../modules/entity/external.js
 
-Then include the client side script above in your application and use the iris.fetchEntities JavaScript function to fetch an entity into a variable.
+Then include a line of JavaScript to point to where the Iris server itself is. For example:
+
+```JavaScript
+
+iris.server = http://localhost:4000
+
+```
+
+Once that is done you can use the iris.fetchEntities JavaScript function to fetch an entity into a variable.
 
 The parameters it takes are:
 
-* The url of the Iris application
 * The name of the variable you wish to load the entities into
 * The query itself.
 
@@ -342,7 +348,7 @@ For example:
 
 ```JavaScript
 
-iris.fetchEntities("http://localhost:4000", "test", {
+iris.fetchEntities("test", {
 
     entities: ["page"],
     queries: [{
@@ -355,4 +361,37 @@ iris.fetchEntities("http://localhost:4000", "test", {
 
 ```
 
-The socket.io live loading and the Angular_live_load script above should work with this implementation if included.
+Live loading via Socket.io and the Angular_live_load script above should work with this implementation if the relevant scripts are included. 
+
+#### Authenticating via websockets when using on an external site
+
+If you wish to authenticate a web socket connection to use a particular Iris userid you will need to use the API to make an access token and then send a pair event with a credentials object containing this data.
+
+For example:
+
+```JavaScript
+
+iris.credentials = {
+  "userid": YOURUSERID
+  "token": YOURUSERTOKEN,
+};
+
+var socket = io(iris.server);
+
+socket.on("connect", function () {
+
+  if (iris.credentials.userid) {
+
+    socket.emit('pair', {
+      credentials: iris.credentials
+    });
+
+  } else {
+    
+    console.log("Anonymous connected with Iris")
+    
+  }
+
+});
+
+```
