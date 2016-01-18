@@ -319,25 +319,9 @@ For example:
 
 ```
 
-### Using Entity Fetch externally
+#### Making/updating queries on the client side
 
-The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
-
-First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
-
-You will then need to include both the following script:
-
-* .../modules/entity/templates.js
-
-Then include a line of JavaScript to point to where the Iris server itself is. For example:
-
-```JavaScript
-
-iris.server = http://localhost:4000
-
-```
-
-Once that is done you can use the iris.fetchEntities JavaScript function to fetch an entity into a variable.
+The `iris.fetchEntities` client side function can be used to fetch entities after the initial page load (or from external websites). Before using it you will need to give the appropriate permissions (can fetch ___ , can view ___ ) to the user on whose behalf the function will be called.
 
 The parameters it takes are:
 
@@ -360,6 +344,28 @@ iris.fetchEntities("test", {
   })
 
 ```
+
+The query for that variable will be set/updated so this is perfect for creating live search functionality.
+
+### Using Entity Fetch externally
+
+The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
+
+First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
+
+You will then need to include both the following script:
+
+* .../modules/entity/templates.js
+
+Then include a line of JavaScript to point to where the Iris server itself is. For example:
+
+```JavaScript
+
+iris.server = http://localhost:4000
+
+```
+
+Once that is done you can use the `iris.fetchEntities` JavaScript function (documented above) to fetch an entity into a variable.
 
 Live loading via Socket.io and the Angular_live_load script above should work with this implementation if the relevant scripts are included. 
 
