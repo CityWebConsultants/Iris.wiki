@@ -99,7 +99,7 @@ Some types of embed will make additional Handlebars variables available.
 Iris embed codes for items such as blocks, regions, forms and fetched entities always take the form of a pair of triple square brackets. The first item inside these square brackets is the type of embed you are using. Some examples:
 
 * block
-* file
+* template
 * form
 * region
 * entity
@@ -109,7 +109,7 @@ Modules can provide their own embed codes.
 
 #### Passing parameters to iris embed codes
 
-Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas.
+Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas. This, and any part of the embed code itself can contain handlebars parameters so you can load in a dynamic embed based on context. Simply write the embed as you would normally and put in a Handlebars template you want to resolve to it. See the Handlebars section for more information on Handlebars.
 
 ##### Examples
 
@@ -123,6 +123,13 @@ The following code is used in the admin system to embed a block edit form for a 
 
 ```
 [[[form blockForm,myExampleBlock]]]
+
+```
+
+The following code looks up a template it is given to (arguments divided by underscores) and embeds what it finds. Looking first for special_super_exception.html in the theme system, then special_super.html and finally special.html.
+
+```
+[[[template special_super_exception]]]
 
 ```
 
@@ -228,7 +235,7 @@ When viewing an entity page directly through its path, a Handlebars variable of 
 
 ### Using other templating languages
 
-You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimeters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
+You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
 
 ## Blocks
 
