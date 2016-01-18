@@ -261,7 +261,7 @@ To embed a menu in the theme either use a menu block if the menu block module is
 
 The default menu.html template can be found in the menu module's template folder. iris_core/modules/core/menu/templates/menu.html
 
-This can be overriden by a theme or module (for more informaton look at the template naming and lookup documentation).
+This can be overridden by a theme or module (for more information look at the template naming and lookup documentation).
 
 The menu template lookup also takes an additional parameter of the menu name so you can create a template for a specific menu using menu_menuname.html
 
@@ -324,6 +324,11 @@ For example:
 The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
 
 First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
+
+You will then need to include both the following scripts:
+
+* .../modules/entity/templates.js
+*.../modules/entity/external.js
 
 Then include the client side script above in your application and use the iris.fetchEntities JavaScript function to fetch an entity into a variable.
 
