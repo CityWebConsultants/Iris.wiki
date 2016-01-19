@@ -245,8 +245,8 @@ Iris modules, particularly those who do things on the client side, may need Java
 
 Out of the box Iris comes with the following two tags categories.
 
-* __[[[tags headTags]]]__ - Place this in the HEAD of your wrapper HTML template.
-* __[[[tags bodyTags]]]__ - Place this in the bottom of the BODY section of your wrapper HTML template.
+* `[[[tags headTags]]]` - Place this in the HEAD of your wrapper HTML template.
+* `[[[tags bodyTags]]]` - Place this in the bottom of the BODY section of your wrapper HTML template.
 
 If you wish to check what tags are in these categories you can look the {{tags}} Handlebars object. For example you could use something like the following to place jQuery on a page that doesn't include it:
 
