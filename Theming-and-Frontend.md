@@ -107,6 +107,16 @@ Iris embed codes for items such as blocks, regions, forms and fetched entities a
 
 Modules can provide their own embed codes.
 
+#### Commenting and Escaping Iris embed codes
+
+Any embed code that is unrecognised will be commented out in the HTML produced during template rendering. Therefore, should you want to comment out an embed code, you can add an exclamation mark `!` before the embed code type to make it invalid. You could rename it to anything, but the `!` is the convention and **custom modules should not implement any embeds that begin with it**.
+
+```
+[[[!file hello]]]
+```
+
+Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.
+
 #### Passing parameters to iris embed codes
 
 Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas. This, and any part of the embed code itself can contain handlebars parameters so you can load in a dynamic embed based on context. Simply write the embed as you would normally and put in a Handlebars template you want to resolve to it. See the Handlebars section for more information on Handlebars.
