@@ -239,7 +239,7 @@ An easy way of seeing which Handlebars variables are available for you to use th
 
 ```
 
-### The "[[[tags TAGNAME]]]" variable
+### The `[[[tags TAGNAME]]]` variable
 
 Iris modules, particularly those who do things on the client side, may need JavaScript libraries, CSS or META tags to be embedded into the page. Use the iris_tags embed code in your theme to put in tags placed in named tag categories.
 
