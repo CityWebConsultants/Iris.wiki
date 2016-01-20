@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Entities](#entities)
+  - [Registering an entity type in code](#registering-an-entity-type-in-code)
+- [REST API](#rest-api)
+  - [Fetching entities](#fetching-entities)
+  - [Creating entities](#creating-entities)
+  - [Editing entities](#editing-entities)
+  - [Deleting entities](#deleting-entities)
+  - [Managing authentication](#managing-authentication)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Entities
 
 ### Registering an entity type in code

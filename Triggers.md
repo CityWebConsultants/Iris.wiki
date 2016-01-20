@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Triggers](#triggers)
+  - [Triggers API - defining events in modules](#triggers-api---defining-events-in-modules)
+  - [Triggers API - triggering events in modules](#triggers-api---triggering-events-in-modules)
+  - [Triggers API - defining actions in modules](#triggers-api---defining-actions-in-modules)
+  - [Triggers API - Acting on actions](#triggers-api---acting-on-actions)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Triggers
 
 The triggers module allows you to trigger actions that happen when a specific event and specific conditions occur.

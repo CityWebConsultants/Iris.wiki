@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Step 1 - Install Iris](#step-1---install-iris)
+- [Step 2 - Set up a site](#step-2---set-up-a-site)
+- [Run the site](#run-the-site)
+- [Set up your first user account and log in.](#set-up-your-first-user-account-and-log-in)
+- [Enable some modules](#enable-some-modules)
+- [Create a page](#create-a-page)
+  - [A quick look at permissions](#a-quick-look-at-permissions)
+  - [Text filters](#text-filters)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 This guide will walk you through the set up of an Iris site. It should get you up and running quickly but reading the full documentation will explain what is going on in which step and how you can customise this site.
 
 ## Step 1 - Install Iris

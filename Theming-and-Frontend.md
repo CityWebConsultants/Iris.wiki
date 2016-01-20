@@ -1,3 +1,43 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Theming & Frontend](#theming-&-frontend)
+  - [Overview](#overview)
+  - [Setting the active theme](#setting-the-active-theme)
+  - [The theme folder](#the-theme-folder)
+    - [Structure of a theme](#structure-of-a-theme)
+  - [Template lookups, naming and overrides](#template-lookups-naming-and-overrides)
+    - [Template naming](#template-naming)
+    - [Where Iris looks for templates.](#where-iris-looks-for-templates)
+    - [Typical templates](#typical-templates)
+  - [Templating](#templating)
+    - [Template parsing](#template-parsing)
+    - [Iris embed codes](#iris-embed-codes)
+      - [Passing parameters to iris embed codes](#passing-parameters-to-iris-embed-codes)
+        - [Examples](#examples)
+    - [Entity fetch embeds](#entity-fetch-embeds)
+    - [Handlebars](#handlebars)
+    - [Seeing available Handlebars variables](#seeing-available-handlebars-variables)
+    - [The "{{current}}" variable](#the-current-variable)
+    - [Using other templating languages](#using-other-templating-languages)
+  - [Blocks](#blocks)
+    - [Custom blocks](#custom-blocks)
+    - [Menu blocks](#menu-blocks)
+    - [Views](#views)
+  - [Adding blocks to regions](#adding-blocks-to-regions)
+    - [Adding a region to your theme](#adding-a-region-to-your-theme)
+  - [Menus](#menus)
+    - [Embedding menus in a theme](#embedding-menus-in-a-theme)
+    - [Theming menus](#theming-menus)
+  - [Working with Iris content from the client side](#working-with-iris-content-from-the-client-side)
+    - [Using results of entity fetch embeds on the client side](#using-results-of-entity-fetch-embeds-on-the-client-side)
+      - [Live updating via websockets](#live-updating-via-websockets)
+        - [The angular live load module](#the-angular-live-load-module)
+        - [Bypass HTML sanitize in Angular templates](#bypass-html-sanitize-in-angular-templates)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Theming & Frontend
 
 ## Overview

@@ -1,3 +1,36 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Setup & Installation](#setup-&-installation)
+  - [System requirements](#system-requirements)
+  - [First steps](#first-steps)
+  - [Directory structure](#directory-structure)
+    - [iris_core](#iris_core)
+    - [node_modules](#node_modules)
+    - [Home directory](#home-directory)
+      - [Site folders](#site-folders)
+      - [settings.json](#settingsjson)
+  - [Setting up a site](#setting-up-a-site)
+  - [Launching Iris](#launching-iris)
+  - [Creating a first user](#creating-a-first-user)
+  - [Creating a front page](#creating-a-front-page)
+  - [Restarting the server](#restarting-the-server)
+  - [Working with entities](#working-with-entities)
+    - [Creating and editing entity types](#creating-and-editing-entity-types)
+    - [Editing and creating entities](#editing-and-creating-entities)
+    - [Viewing entities](#viewing-entities)
+  - [Text filters/formats](#text-filtersformats)
+  - [User system](#user-system)
+    - [Logging in](#logging-in)
+    - [Logging out](#logging-out)
+    - [The user entity](#the-user-entity)
+    - [Roles and permissions](#roles-and-permissions)
+  - [Configuration diff, export and import](#configuration-diff-export-and-import)
+  - [Logs](#logs)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Setup & Installation
 
 This guide is intended to assist with installing Iris and introduce you to creating, configuring and using sites. At the end, you'll have a functioning site hosted with Iris.
