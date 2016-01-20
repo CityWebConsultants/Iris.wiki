@@ -553,6 +553,30 @@ As an example:
 iris.modules.menu.globals.registerMenuLink('people', null, '/profiles/jsmith', 'John Smith', 1);
 ```
 
+## Adding tags (scripts, meta, css) to a page
+
+More information to come...
+
+```
+
+iris.modules.forms.registerHook("hook_frontend_template_parse", 0, function (thisHook, data) {
+    
+    // Add scripts for forms
+    
+    data.variables.tags.headTags["jQuery"] = {
+    type: "script",
+    attributes: {
+      "src": "/modules/admin_ui/jsonform/deps/jquery.min.js"
+    },
+    rank: 0
+  }
+
+thisHook.finish(true, data);
+
+});
+
+```
+
 ## Displaying messages to users
 
 ### Setting a message for a user

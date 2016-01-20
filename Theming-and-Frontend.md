@@ -83,7 +83,7 @@ Theme folders contain three parts.
 
 ## Template lookups, naming and overrides
 
-Theming in Iris works using a system of template lookups and overrides. Markup is generated from templates that include Handlebars variables and *embeds*, a type of directive written using a triple-bracket notation, like [[[example embed]]]. Default templates are provided by modules and then overridden by template files in the theme.
+Theming in Iris works using a system of template lookups and overrides. Markup is generated from templates that include Handlebars variables and *embeds*, a type of directive written using a triple-bracket notation, like `[[[example embed]]]`. Default templates are provided by modules and then overridden by template files in the theme.
 
 This works through the template filename. Template lookups in Iris are done using a system based on folder location and underscore divided sections. Here's how this works:
 
@@ -139,7 +139,7 @@ Some types of embed will make additional Handlebars variables available.
 Iris embed codes for items such as blocks, regions, forms and fetched entities always take the form of a pair of triple square brackets. The first item inside these square brackets is the type of embed you are using. Some examples:
 
 * block
-* file
+* template
 * form
 * region
 * entity
@@ -147,9 +147,19 @@ Iris embed codes for items such as blocks, regions, forms and fetched entities a
 
 Modules can provide their own embed codes.
 
+#### Commenting and Escaping Iris embed codes
+
+Any embed code that is unrecognised will be commented out in the HTML produced during template rendering. Therefore, should you want to comment out an embed code, you can add an exclamation mark `!` before the embed code type to make it invalid. You could rename it to anything, but the `!` is the convention and **custom modules should not implement any embeds that begin with it**.
+
+```
+[[[!file hello]]]
+```
+
+Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.
+
 #### Passing parameters to iris embed codes
 
-Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas.
+Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas. This, and any part of the embed code itself can contain handlebars parameters so you can load in a dynamic embed based on context. Simply write the embed as you would normally and put in a Handlebars template you want to resolve to it. See the Handlebars section for more information on Handlebars.
 
 ##### Examples
 
@@ -163,6 +173,13 @@ The following code is used in the admin system to embed a block edit form for a 
 
 ```
 [[[form blockForm,myExampleBlock]]]
+
+```
+
+The following code looks up a template it is given to (arguments divided by underscores) and embeds what it finds. Looking first for special_super_exception.html in the theme system, then special_super.html and finally special.html.
+
+```
+[[[template special_super_exception]]]
 
 ```
 
@@ -207,6 +224,50 @@ These are also made available to scripts on the client side - see the section be
 
 Iris uses a combination of Handlebars (http://handlebarsjs.com/) templating in addition to its own embed language. Handlebars has its own extensive documentation which you would be advised to refer to.
 
+#### Extending handlebars
+
+Iris comes with a special hook (see the hook and extending Iris section for information about hooks and modules) for extending Handlebars with helpers.
+
+Here's an example from the messages part of the core Frontend module:
+
+```JavaScript
+
+iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, function (thisHook, Handlebars) {
+
+  // Handle for a user's messages
+
+  Handlebars.registerHelper("iris_messages", function () {
+
+    var messages = iris.readMessages(thisHook.authPass.userid);
+
+    var output = "";
+
+    if (messages.length) {
+
+      output += "<ul class='iris-messages'>";
+
+      messages.forEach(function (message) {
+
+        output += "<li class='iris-message " + message.type + "'>" + message.message + "</li >";
+
+      });
+
+      output += "</ul>";
+
+      iris.clearMessages(thisHook.authPass.userid);
+
+    }
+
+    return output;
+
+  });
+
+ thisHook.finish(true, Handlebars);
+
+})
+
+```
+
 ### Seeing available Handlebars variables
 
 An easy way of seeing which Handlebars variables are available for you to use the following Handlebars snippet:
@@ -218,13 +279,32 @@ An easy way of seeing which Handlebars variables are available for you to use th
 
 ```
 
+### The `[[[tags TAGNAME]]]` variable
+
+Iris modules, particularly those who do things on the client side, may need JavaScript libraries, CSS or META tags to be embedded into the page. Use the iris_tags embed code in your theme to put in tags placed in named tag categories.
+
+Out of the box Iris comes with the following two tags categories.
+
+* `[[[tags headTags]]]` - Place this in the HEAD of your wrapper HTML template.
+* `[[[tags bodyTags]]]` - Place this in the bottom of the BODY section of your wrapper HTML template.
+
+If you wish to check what tags are in these categories you can look the {{tags}} Handlebars object. For example you could use something like the following to place jQuery on a page that doesn't include it:
+
+```
+
+{{#unless tags.headTags.jQuery}}
+  <script src="/modules/admin_ui/jsonform/deps/jquery.min.js"></script>
+{{/unless}}
+
+```
+
 ### The "{{current}}" variable
 
 When viewing an entity page directly through its path, a Handlebars variable of _current_ will be made available. The fields visible on this will depend on the field view permissions of the current user viewing the page.
 
 ### Using other templating languages
 
-You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimeters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
+You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
 
 ## Blocks
 
@@ -301,7 +381,7 @@ To embed a menu in the theme either use a menu block if the menu block module is
 
 The default menu.html template can be found in the menu module's template folder. iris_core/modules/core/menu/templates/menu.html
 
-This can be overriden by a theme or module (for more informaton look at the template naming and lookup documentation).
+This can be overridden by a theme or module (for more information look at the template naming and lookup documentation).
 
 The menu template lookup also takes an additional parameter of the menu name so you can create a template for a specific menu using menu_menuname.html
 
@@ -356,5 +436,88 @@ For example:
 
 ```
 <div ng-bind-html="page.body | html_filter"></div>
+
+```
+
+#### Making/updating queries on the client side
+
+The `iris.fetchEntities` client side function can be used to fetch entities after the initial page load (or from external websites). Before using it you will need to give the appropriate permissions (can fetch ___ , can view ___ ) to the user on whose behalf the function will be called.
+
+The parameters it takes are:
+
+* The name of the variable you wish to load the entities into
+* The query itself.
+
+For example:
+
+```JavaScript
+
+iris.fetchEntities("test", {
+
+    entities: ["page"],
+    queries: [{
+      "field": "title",
+      "operator": "is",
+      "value": "Hello"
+    }]
+
+  })
+
+```
+
+The query for that variable will be set/updated so this is perfect for creating live search functionality.
+
+### Using Entity Fetch externally
+
+The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
+
+First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
+
+You will then need to include both the following script:
+
+* .../modules/entity/templates.js
+
+Then include a line of JavaScript to point to where the Iris server itself is. For example:
+
+```JavaScript
+
+iris.server = http://localhost:4000
+
+```
+
+Once that is done you can use the `iris.fetchEntities` JavaScript function (documented above) to fetch an entity into a variable.
+
+Live loading via Socket.io and the Angular_live_load script above should work with this implementation if the relevant scripts are included. 
+
+#### Authenticating via websockets when using on an external site
+
+If you wish to authenticate a web socket connection to use a particular Iris userid you will need to use the API to make an access token and then send a pair event with a credentials object containing this data.
+
+For example:
+
+```JavaScript
+
+iris.credentials = {
+  "userid": YOURUSERID
+  "token": YOURUSERTOKEN,
+};
+
+var socket = io(iris.server);
+
+socket.on("connect", function () {
+
+  if (iris.credentials.userid) {
+
+    socket.emit('pair', {
+      credentials: iris.credentials
+    });
+
+  } else {
+    
+    console.log("Anonymous connected with Iris")
+    
+  }
+
+});
 
 ```
