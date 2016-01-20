@@ -14,11 +14,14 @@
   - [Templating](#templating)
     - [Template parsing](#template-parsing)
     - [Iris embed codes](#iris-embed-codes)
+      - [Commenting and Escaping Iris embed codes](#commenting-and-escaping-iris-embed-codes)
       - [Passing parameters to iris embed codes](#passing-parameters-to-iris-embed-codes)
         - [Examples](#examples)
     - [Entity fetch embeds](#entity-fetch-embeds)
     - [Handlebars](#handlebars)
+      - [Extending handlebars](#extending-handlebars)
     - [Seeing available Handlebars variables](#seeing-available-handlebars-variables)
+    - [The `[[[tags TAGNAME]]]` variable](#the-tags-tagname-variable)
     - [The "{{current}}" variable](#the-current-variable)
     - [Using other templating languages](#using-other-templating-languages)
   - [Blocks](#blocks)
@@ -35,6 +38,9 @@
       - [Live updating via websockets](#live-updating-via-websockets)
         - [The angular live load module](#the-angular-live-load-module)
         - [Bypass HTML sanitize in Angular templates](#bypass-html-sanitize-in-angular-templates)
+      - [Making/updating queries on the client side](#makingupdating-queries-on-the-client-side)
+    - [Using Entity Fetch externally](#using-entity-fetch-externally)
+      - [Authenticating via websockets when using on an external site](#authenticating-via-websockets-when-using-on-an-external-site)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

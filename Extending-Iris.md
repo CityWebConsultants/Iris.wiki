@@ -39,6 +39,7 @@
     - [hook_entity_fetch](#hook_entity_fetch)
   - [Menus](#menus)
     - [Registering and populating a menu in code](#registering-and-populating-a-menu-in-code)
+  - [Adding tags (scripts, meta, css) to a page](#adding-tags-scripts-meta-css-to-a-page)
   - [Displaying messages to users](#displaying-messages-to-users)
     - [Setting a message for a user](#setting-a-message-for-a-user)
     - [Programatically reading messages for a user](#programatically-reading-messages-for-a-user)
