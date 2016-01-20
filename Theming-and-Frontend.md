@@ -20,7 +20,7 @@
     - [Handlebars](#handlebars)
       - [Extending handlebars](#extending-handlebars)
     - [Seeing available Handlebars variables](#seeing-available-handlebars-variables)
-    - [The `[[[tags TAGNAME]]]` variable](#the-tags-tagname-variable)
+    - [The `\[\[\[tags TAGNAME\]\]\]` variable](#the-tags-tagname-variable)
     - [The "{{current}}" variable](#the-current-variable)
     - [Using other templating languages](#using-other-templating-languages)
   - [Blocks](#blocks)
