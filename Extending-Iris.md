@@ -230,7 +230,7 @@ Iris includes a Form system. This allows for creating fully working HTML forms f
 
 ### Registering a form
 
-To register a form in Iris, use the hook_form_render_FORMNAME hook. Forms in Iris are rendered using the JSON Form library (ulion.github.io/jsonform/). The hook_form_render hook gets a data object containing a schema, form and value object that can be added to using the JSON Form field types. For example:
+To register a form in Iris, use the hook_form_render_FORMNAME hook. Forms in Iris are rendered using the [JSON Form library](http://ulion.github.io/jsonform/playground/). The hook_form_render hook gets a data object containing a schema, form and value object that can be added to using the JSON Form field types. For example:
 
 ``` JavaScript
 
