@@ -162,7 +162,7 @@ This always gets two parameters.
 
 #### thisHook
 
-The thisHook parameter stores information about the currently called hook, any parameters passed to it by the first triggering of the hook, the user that triggered the initial the hook and callbacks for success or fail actions.
+The thisHook parameter stores information about the currently called hook, any parameters passed to it by the first triggering of the hook, the user that triggered the initial hook and callbacks for success or fail actions.
 
 * __thisHook.const__ - This stores parameters that are accessible to every hook in the chain. Its contents cannot be changed.
 * __thisHook.authPass__ - This is the authPass of the user that called the hook, containing their user id and roles.
