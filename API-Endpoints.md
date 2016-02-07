@@ -62,3 +62,12 @@ All API requests are authenticated using a credentials object included in the GE
 ```
 { "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
 ```
+
+To login via API:
+
+POST `/api/login`
+with parameters:
+- username
+- password
+
+If successful, this will return the above auth object which is used for all further API requests. 
