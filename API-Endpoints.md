@@ -18,7 +18,7 @@
 
 ## REST API
 
-Iris provides a number of REST API endpoints - GET and POST requests - that are intended to help with automation of working with entities and potentially allow Iris to be integrated with other software.
+Iris provides a number of REST API endpoints - GET and POST requests - that are intended to help with automation of working with entities and allow Iris to be integrated with other software.
 
 ### Fetching entities
 
