@@ -71,9 +71,3 @@ node iris.js site=mysite
 ### A quick look at permissions
 
 * Head over to the permissions section in the admin toolbar. Scroll down to where it says "__can view any page__". That's your permission for viewing pages. Disable it for anonymous users and anonymous users won't be able to see the page you've created. There are field specific permissions as well but that's for the advanced documentation.
-
-### Text filters
-
-* By default, any HTML you put in to the body field of your page will be stripped out. You probably want to allow a few tags.
-* Head over to the text filters screen.
-* 
