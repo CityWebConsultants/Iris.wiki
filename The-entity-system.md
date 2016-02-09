@@ -171,6 +171,19 @@ These are passed a value and can be used for validation and/or converting the va
 
 ### Validating and saving the entities themselves
 
+#### Access check hooks
+
+The following can be used to check access to edit/update/delete and entity of an entity type.
+
+* hook_entity_access_create
+* hook_entity_access_create__entityTypeName
+* hook_entity_access_edit
+* hook_entity_access_edit__entityTypeName
+* hook_entity_access_delete
+* hook_entity_access_delete__entityTypeName
+
+### Validating the entity object
+
 Once all the field save functions are run, you still have two hooks to use to check everything is OK before the entity is saved in the database.
 
 The first `hook_entity_validate` is called being passed the entity being saved. This is very similar to the following hook, `hook_entity_presave` with the difference that the former is not able to edit the entity it is being passed (only being there to pass or fail validation). The second, hook_entity_presave can make changes and add fields to an entity.
@@ -185,3 +198,30 @@ These all run once an entity is already in the database (or in the case of delet
 * hook_entity_deleted
 * hook_entity_created
 
+## Fetching entities
+
+Iris entities can be fetched programatically using the `hook_entity_fetch` hook. This takes a query object which fetches entities from the database.
+
+```javascript
+
+iris.hook("hook_entity_fetch", req.authPass, null, {
+      queryList: [{
+        entities: ["page"],
+        queries: [{
+          field: 'eid',
+          operator: 'IS',
+          value: 5
+        }]
+      }]
+    }).then(function (result) { 
+
+	// Do something with the result
+```
+
+Each viewed entity is passed through entity view hooks which can be used for stripping out certain fields or changing the way the entity is viewed.
+
+### Hooks called when viewing an entity
+
+* hook_entity_view
+* hook_entity_view__entityTypeName
+* hook_entity_view_bulk (this receives all the entities being viewed together rather than each individually and can be used for advanced sorting)
