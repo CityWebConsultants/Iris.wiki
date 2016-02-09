@@ -222,6 +222,6 @@ Each viewed entity is passed through entity view hooks which can be used for str
 
 ### Hooks called when viewing an entity
 
-* hook_entity_view
-* hook_entity_view__entityTypeName
-* hook_entity_view_bulk (this receives all the entities being viewed together rather than each individually and can be used for advanced sorting)
+* `hook_entity_view`
+* `hook_entity_view__entityTypeName`
+* `hook_entity_view_bulk` (this receives all the entities being viewed together rather than each individually and can be used for advanced sorting)
