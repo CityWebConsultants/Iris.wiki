@@ -12,6 +12,9 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+<!-- @todo do authentication examples -->
+<!-- @todo more explicitly explain use of auth token -->
+
 ## Entities
 
 ### Registering an entity type in code
