@@ -102,6 +102,8 @@ A module can register optional widgets for a field type that can be added to an 
 
 To define a widget type and settings for it, use the iris.modules.entity.globals.registerFieldWidget function. This takes the name of the field you wish to attach the widget to, the name of the widget itself and a JSONform schema for the widget's settings.
 
+```
+
 iris.modules.entity.globals.registerFieldWidget("Textfield", "Limited text field!", {
   "limit": {
     "type": "number",
@@ -109,6 +111,7 @@ iris.modules.entity.globals.registerFieldWidget("Textfield", "Limited text field
   }
 });
 
+```
 To change the form that is used when this widget field is displayed, use the `hook_entity_field_widget_form__` hook to return a JSONform schema.
 
 ## Defining entity type schema programatically
