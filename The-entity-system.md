@@ -163,9 +163,8 @@ To add an extra field to an existing schema programatically, include a schema fi
 
 When the entity form is saved, each field passes through a validation system similar to the entity form ones above but instead of just the top level one being run, all are run to get the final value that will be passed to be saved in the database.
 
-* hook_entity_field_widget_save__
 * hook_entity_field_fieldType_save__
-* hook_entity_field_fieldType_save__
+* hook_entity_field_fieldTypeType_save__
 
 These are passed a value and can be used for validation and/or converting the value before it is placed in the database.
 
