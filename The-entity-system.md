@@ -204,14 +204,12 @@ Iris entities can be fetched programatically using the `hook_entity_fetch` hook.
 ```javascript
 
 iris.hook("hook_entity_fetch", req.authPass, null, {
-      queryList: [{
         entities: ["page"],
         queries: [{
           field: 'eid',
           operator: 'IS',
           value: 5
         }]
-      }]
     }).then(function (result) { 
 
 	// Do something with the result
