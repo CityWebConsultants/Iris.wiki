@@ -222,3 +222,175 @@ Each viewed entity is passed through entity view hooks which can be used for str
 * `hook_entity_view`
 * `hook_entity_view__entityTypeName`
 * `hook_entity_view_bulk` (this receives all the entities being viewed together rather than each individually and can be used for advanced sorting)
+
+## Entity fetch embeds
+
+To embed an entity or list of entities on a page you can use a special Iris embed template which look something like:
+
+```
+[[[entity page,myVariable,title|contains|"hello world",5,Title|asc]]]
+```
+
+The first parameter is the type of entity you are fetching. Multiple entity types can be specified separated by + signs (page+blog for example).
+
+The second parameter is the name you want to give to the variable that stores the list of fetched entities. Once fetched this variable will be available in Handlebars.
+
+The third parameter is an optional list of conditions (separated by + signs) for whether to fetch the entity. This takes the form of a field followed by a pipe character followed by an operator of the following:
+
+* is
+* notis
+* contains (for text searches)
+* notcontains
+* includes (for checking if a list contains an item)
+* notincludes
+
+then comes another pipe, followed by the value to check the field and operator against.
+
+The next parameter is a limit of how many items to fetch.
+
+Then comes a sort which takes the form of a field name a pipe character and "asc" for ascending and "desc" for descending.
+
+Going back to the previous example:
+
+```
+[[[entity page,myVariable,title|contains|"hello world",5,Title|asc]]]
+```
+
+Would make the {{myvariable}} handlebars parameter contain, if they exist, up to 5 pages whose title contains the words "hello world". Only entities a user is allowed to view are displayed, along with only suitable fields.
+
+These are also made available to scripts on the client side - see the section below.
+
+### Using results of entity fetch embeds on the client side
+
+If you want to use any fetched entities on the client side (in Angular or React templates for example) they are automatically made available for you.
+
+After using an entities embed you will find an __iris__ object which contains a fetched sub object.
+
+Within this object you will find a list of the entity fetching variables. For example
+
+iris.fetched.myVariable would contain an array of fetched and sorted entities.
+
+#### Live updating via websockets
+
+If you include the client side socket.io library on your page, whenever this entity list is updated (an entity is deleted, edited, created), the client side variables will automatically update.
+
+##### The angular live load module
+
+Enabling the Angular Live Load module will allow you to use angular.js templating for entities that automatically updates on database changes.
+
+You will need to include Angular.js and the Angular Live Load client file over at __/modules/angular_live_load/angular_live_load_client.js__
+
+As Angular template notation clashes with handlebars, this module uses double ## symbols as a template delimiter.
+
+Use HTML elements running "iris-template" controllers and ng-template attributes to load a specific entity fetch variable.
+
+For example:
+
+```HTML
+
+<ul ng-controller="iris-template" ng-iris-template="myVariable">
+
+<li ng-repeat="page in data">
+##page.title##
+</li>
+
+</ul>
+
+
+```
+
+##### Bypass HTML sanitize in Angular templates
+
+This list of page titles will update automatically.
+
+To allow HTML in your template, the angular_live_load module comes with a helper HTML filter.
+
+For example:
+
+```
+<div ng-bind-html="page.body | html_filter"></div>
+
+```
+
+#### Making/updating queries on the client side
+
+The `iris.fetchEntities` client side function can be used to fetch entities after the initial page load (or from external websites). Before using it you will need to give the appropriate permissions (can fetch ___ , can view ___ ) to the user on whose behalf the function will be called.
+
+The parameters it takes are:
+
+* The name of the variable you wish to load the entities into
+* The query itself.
+
+For example:
+
+```JavaScript
+
+iris.fetchEntities("test", {
+
+    entities: ["page"],
+    queries: [{
+      "field": "title",
+      "operator": "is",
+      "value": "Hello"
+    }]
+
+  })
+
+```
+
+The query for that variable will be set/updated so this is perfect for creating live search functionality.
+
+### Using Entity Fetch externally
+
+The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
+
+First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
+
+You will then need to include both the following script:
+
+* .../modules/entity/templates.js
+
+Then include a line of JavaScript to point to where the Iris server itself is. For example:
+
+```JavaScript
+
+iris.server = http://localhost:4000
+
+```
+
+Once that is done you can use the `iris.fetchEntities` JavaScript function (documented above) to fetch an entity into a variable.
+
+Live loading via Socket.io and the Angular_live_load script above should work with this implementation if the relevant scripts are included. 
+
+#### Authenticating via websockets when using on an external site
+
+If you wish to authenticate a web socket connection to use a particular Iris userid you will need to use the API to make an access token and then send a pair event with a credentials object containing this data.
+
+For example:
+
+```JavaScript
+
+iris.credentials = {
+  "userid": YOURUSERID
+  "token": YOURUSERTOKEN,
+};
+
+var socket = io(iris.server);
+
+socket.on("connect", function () {
+
+  if (iris.credentials.userid) {
+
+    socket.emit('pair', {
+      credentials: iris.credentials
+    });
+
+  } else {
+    
+    console.log("Anonymous connected with Iris")
+    
+  }
+
+});
+
+```
