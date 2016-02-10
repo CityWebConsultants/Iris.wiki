@@ -31,6 +31,8 @@ The type is the MongoDB storage type for the field. There are a fixed amount of 
 * [Number]
 * Boolean
 * [Boolean]
+* Date
+* [Date]
 
 ### Adding settings to a field type
 
