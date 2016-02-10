@@ -211,7 +211,9 @@ iris.hook("hook_entity_fetch", req.authPass, null, {
           value: 5
         }],
         sort: {"title":"asc"},
-        limit: 5
+        limit: 5,
+        skip: 2
+
 
     }).then(function (result) { 
 
