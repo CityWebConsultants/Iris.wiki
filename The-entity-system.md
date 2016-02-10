@@ -209,7 +209,10 @@ iris.hook("hook_entity_fetch", req.authPass, null, {
           field: 'eid',
           operator: 'IS',
           value: 5
-        }]
+        }],
+        sort: {"title":"asc"},
+        limit: 5
+
     }).then(function (result) { 
 
 	// Do something with the result
