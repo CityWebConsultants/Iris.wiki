@@ -94,9 +94,16 @@ var credentials = {
 
 editedEntity.credentials = credentials;
 
-jQuery.post(iris.server + '/entity/edit/group/' + $scope.currentGroup, editedEntity, function (err, result) {
-
-   console.log(err, result);
-
+jQuery.ajax({
+  type: "POST",
+  url: iris.server + '/entity/edit/group/' + $scope.currentGroup,
+  data: groupEntity,
+  success: function (data, status) {
+    console.log(data, status);
+  },
+  error: function(jqXHR, status, errorThrown) {
+    console.log(jqXHR, status);
+  },
+  dataType: 'json'
 });
 ```
