@@ -80,6 +80,7 @@ When using the API from external services, the 'credentials' need to be passed a
 ```
 
 var editedEntity = {
+  eid: 5,
   title: 'Entity title',
   field_description: 'Example description'
 };
