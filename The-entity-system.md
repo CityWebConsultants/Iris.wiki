@@ -415,3 +415,46 @@ socket.on("connect", function () {
 });
 
 ```
+
+## Creating, editing and deleting entities via the REST API
+
+Iris provides a number of REST API endpoints - GET and POST requests - that are intended to help with automation of working with entities and allow Iris to be integrated with other software.
+
+If the request is coming from an external service you will need to send a credentials object along with your request.
+
+See the section on API authentication in the WIKI.
+
+### Fetching entities
+
+GET `/fetch`
+
+Takes a query and returns as JSON all the found entities. Takes, as GET parameters, the same query object that `hook_entity_fetch` does.
+
+### Creating entities
+
+POST `/entity/create/:type`
+where:
+
+* `:type` is the name of the entity type 
+
+Allows for the creation of entities. It takes the same entity object as `hook_entity_create` does.
+
+### Editing entities
+
+POST `/entity/edit/:type/:_id`
+where:
+
+* `:type` is the name of the entity type
+* `:_id` is the unique entity ID (eid)
+
+Allows for the editing of entities. It takes the same entity object as `hook_entity_edit` does.
+
+### Deleting entities
+
+POST `/entity/delete/:type/:eid`
+where:
+
+* `:type` is the name of the entity type
+* `:eid` is the unique entity ID (eid)
+
+Allows for deleting entities. It takes the same entity object as `hook_entity_delete`.
