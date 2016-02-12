@@ -379,42 +379,9 @@ iris.server = http://localhost:4000
 
 ```
 
-Once that is done you can use the `iris.fetchEntities` JavaScript function (documented above) to fetch an entity into a variable.
+Once that is done you can use the `iris.fetchEntities` JavaScript function (documented above) to fetch an entity into a variable. You will also need to send a credentials object with your user ID and token with the request. See the authentication API section in the wiki for details.
 
 Live loading via Socket.io and the Angular_live_load script above should work with this implementation if the relevant scripts are included. 
-
-#### Authenticating via websockets when using on an external site
-
-If you wish to authenticate a web socket connection to use a particular Iris userid you will need to use the API to make an access token and then send a pair event with a credentials object containing this data.
-
-For example:
-
-```JavaScript
-
-iris.credentials = {
-  "userid": YOURUSERID
-  "token": YOURUSERTOKEN,
-};
-
-var socket = io(iris.server);
-
-socket.on("connect", function () {
-
-  if (iris.credentials.userid) {
-
-    socket.emit('pair', {
-      credentials: iris.credentials
-    });
-
-  } else {
-    
-    console.log("Anonymous connected with Iris")
-    
-  }
-
-});
-
-```
 
 ## Creating, editing and deleting entities via the REST API
 
