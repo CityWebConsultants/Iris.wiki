@@ -74,3 +74,28 @@ with parameters:
 - password
 
 If successful, this will return the above auth object which is used for all further API requests. 
+
+When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
+
+```
+
+var editedEntity = {
+  title: 'Entity title',
+  field_description: 'Example description'
+};
+
+var credentials = {
+  userid: 1,
+  token: 'ho87yoho87o8w7eyrfdfvfj9'
+};
+
+// The entity edit API endpoint expects to receive the entity object, but we also include the credentials to this object before sending.
+
+editedEntity.credentials = credentials;
+
+jQuery.post(iris.server + '/entity/edit/group/' + $scope.currentGroup, editedEntity, function (err, result) {
+
+   console.log(err, result);
+
+});
+```
