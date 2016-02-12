@@ -96,7 +96,7 @@ editedEntity.credentials = credentials;
 
 jQuery.ajax({
   type: "POST",
-  url: iris.server + '/entity/edit/group/' + $scope.currentGroup,
+  url: iris.server + '/entity/edit/group/5',
   data: groupEntity,
   success: function (data, status) {
     console.log(data, status);
