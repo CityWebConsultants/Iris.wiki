@@ -347,6 +347,20 @@ iris.fetchEntities("test", {
 
 The query for that variable will be set/updated so this is perfect for creating live search functionality.
 
+#### The entity list update event
+
+"entityListUpdate" fires on the document whenever the status of the entities changes (new ones are fetched/currently loaded ones are updated/deleted). For example:
+
+```
+
+document.addEventListener('entityListUpdate', function (e) {
+
+// Do something
+
+});
+
+```
+
 ### Using Entity Fetch externally
 
 The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
