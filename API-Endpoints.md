@@ -40,11 +40,11 @@ Allows for the creation of entities. It takes the same entity object as `hook_en
 
 ### Editing entities
 
-POST `/entity/edit/:type/:_id`
+POST `/entity/edit/:type/:eid`
 where:
 
 * `:type` is the name of the entity type
-* `:_id` is the unique entity ID (eid)
+* `:eid` is the unique entity ID (eid)
 
 Allows for the editing of entities. It takes the same entity object as `hook_entity_edit` does.
 
