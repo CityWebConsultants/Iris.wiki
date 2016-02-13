@@ -9,7 +9,7 @@ with parameters:
 ```{"username": YOURUSERNAME, "password": YOURPASSWORD}```
 
 
-If successful, a new auth object will be returned which will be used to validate all future requests.
+If successful, a new auth object will be returned which will be used to validate future requests.
 
 
 ```
