@@ -4,6 +4,8 @@ All API requests are authenticated using a credentials object included in the GE
 
 POST `/api/login`
 with parameters:
+
+
 ```{"username": YOURUSERNAME, "password": YOURPASSWORD}```
 
 
