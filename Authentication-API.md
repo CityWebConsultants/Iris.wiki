@@ -6,7 +6,7 @@ All API requests are authenticated using a credentials object included in the GE
 { "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
 ```
 
-To login via API:
+To generate an access token:
 
 POST `/api/login`
 with parameters:
