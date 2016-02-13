@@ -10,10 +10,10 @@ To login via API:
 
 POST `/api/login`
 with parameters:
-- username
-- password
+``` {"username": YOURUSERNAME, "password": YOURPASSWORD}
+```
 
-If successful, this will return the above auth object which is used for all further API requests. 
+If successful, this will return the above auth object which is used for all further API requests. A new authtoken is generated on every call to api/login and legacy tokens remain valid until the server reset.
 
 When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
 
