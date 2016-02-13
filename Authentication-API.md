@@ -16,7 +16,7 @@ If successful, a new auth object will be returned which will be used to validate
 { "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
 ```
 
-A new authtoken is generated on every valid call to ```/api/login``` and legacy tokens remain valid until the server reset.
+A new authtoken is generated on every valid call to ```/api/login``` and legacy tokens remain valid until hard server reset.
 
 When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
 
