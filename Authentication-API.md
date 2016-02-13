@@ -5,10 +5,15 @@ All API requests are authenticated using a credentials object included in the GE
 POST `/api/login`
 with parameters:
 ```{"username": YOURUSERNAME, "password": YOURPASSWORD}```
-If successful, this will return the above auth object which is used for all further API requests.
+
+
+If successful, a new auth object will be returned which must be used to validate all future requests.
+
+
 ```
 { "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
 ```
+
 A new authtoken is generated on every call to api/login and legacy tokens remain valid until the server reset.
 
 When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
