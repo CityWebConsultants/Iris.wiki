@@ -52,4 +52,4 @@ node iris.js site=mysite
 * You'll be shown a form to set up your root admin account. Fill it in.
 * See an "__It works!__" page? Great! Now go to `/admin` and use the details you supplied to log in to the Iris administration system.
 
-*Now your site is up and running you can read the other guides to start customising it*
+*Now your site is up and running you can read the other guides to start customising it.*
