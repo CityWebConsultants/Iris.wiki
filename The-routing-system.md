@@ -36,7 +36,7 @@ iris.findroute lets you pass in a url and a method ("get", "post" etc) and it wi
 
 For example
 
-```
+```javascript
 var route = iris.findRoute("/hello");
 
 // route.options would provide the options defined in the route if one is found.
