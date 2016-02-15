@@ -211,7 +211,7 @@ iris.modules.frontend.registerHook("hook_frontend_embed__caps", 0, function (thi
 
 ```
 
-Would capitalise the text called inside a template with [[[caps hello]]]
+Would capitalise the text called inside a template with `[[[caps hello]]]`
 
 The hook gets two variables in its thisHook.const object
 
