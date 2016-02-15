@@ -81,3 +81,29 @@ iris.modules.blocklist.registerHook("hook_request_intercept", 0, function (thisH
 });
 
 ```
+
+### Catching uncaught requests before they hit a 404 not found page with `hook_catch_request`
+
+The `hook_catch_request` hook fires if a request for a URL has passed through the whole system but has not been caught by any handler. In its thisHook.const object it gets the full HTTP request and response objects.
+
+The data object passed into the pass for this hook is a callback function (provided the request and response object as variables) that determines what happens to the request.
+
+```
+
+iris.modules.mymodule.registerHook("hook_catch_request", 0, function(thisHook, data){
+
+    if(req.url === "/hello"){
+
+        data = function(req, res){
+
+        res.send("Hello back");
+
+        }
+
+   }
+
+ thisHook.finish(true, data);
+   
+}
+
+```
