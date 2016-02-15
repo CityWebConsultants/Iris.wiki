@@ -97,7 +97,7 @@ Other templates include pages for common HTTP status codes: `404.html`, `403.htm
 
 Iris uses a combination of Handlebars (http://handlebarsjs.com/) templating and its own square-bracketed embed language. Handlebars has its own extensive documentation which you would be advised to refer to. This document will only cover Iris specifics.
 
-### The "{{current}}" variable
+### The `{{current}}` variable
 
 When viewing an entity page directly through its path, a Handlebars variable of _current_ will be made available. The fields visible on this will depend on the field view permissions of the current user viewing the page.
 
