@@ -183,9 +183,9 @@ A template can be embedded in another by using the `template` Iris embed. The pa
 // hello.html (if available) will be embedded above
 ```
 
-##### Watch out for recursive templates
+##### Watch out for infinite template loops
 
-It is possible to make a template embed itself, or to create two templates that embed each other. This will cause an infinite loop, and cause loading the page to hang. This won't normally happen but being aware of this issue may help you to debug it.
+It is possible to accidentally make a template embed itself, or to create two templates that embed each other. This will cause an infinite loop, and cause loading of the page to hang.
 
 #### Including Handlebars parameters inside embed codes
 
