@@ -227,3 +227,41 @@ Any embed code that is unrecognised will be commented out in the HTML produced d
 ```
 
 Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.  The iris.sanitizeEmbeds utility function does this for you automatically if you pass in text with embed brackets 
+
+## Parsing a template on the server side with `iris.modules.frontend.globals.parseTemplateFile`
+
+The Iris frontend module's parseTemplateFile function can be used to run a custom module page through the Iris theme system.
+
+iris.modules.frontend.globals.parseTemplateFile takes the following parameters in order.
+
+* An array of template suggestions to look for (page, helloworld) would look for page__helloworld.html, then page.html
+* An array of HTML wrapper template suggestions to look for
+* An object to be passed to the handlebars templating engine which can then be used on the HTML page templates.
+* An authPass with which to run the page.
+
+This returns a JavaScript promise.
+
+Here's an example from the regions page in the admin system.
+
+```JavaScript
+
+iris.route.get("/admin/regions", function (req, res) {
+
+  iris.modules.frontend.globals.parseTemplateFile(["admin_regions"], ['admin_wrapper'], {
+    blocks: iris.modules.blocks.globals.blocks,
+  }, req.authPass, req).then(function (success) {
+
+    res.send(success)
+
+  }, function (fail) {
+
+    iris.modules.frontend.globals.displayErrorPage(500, req, res);
+
+    iris.log("error", e);
+
+  });
+
+})
+
+
+```
