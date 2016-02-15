@@ -133,30 +133,7 @@ iris.app.post('/auth/clearauth', function (req, res) {
 
 ```
 
-
-## Users
-
-## User system
-
-Iris comes with a user system which allows people to log in to your website/application and see/do different things depending on their role.
-
-### Logging in
-
-To log in to the administration system, visit /admin or /login and type in your access details.
-
-### Logging out
-
-To log out, either visit /logout or hit the logout button on the administration toolbar.
-
-### The user entity
-
-The user entity is a fieldable entity like any other, except for the password field (which is hashed and stored securely in the database), and a roles field where users can be given roles to allow various permissions.
-
-### Roles and permissions
-
-The base installation comes with three roles, anonymous (given automatically to not logged in users), authenticated (users that have logged in but have no extra roles (again given automatically)) and "admin". Admin allows a user to administrate the whole system so should be given sparingly.
-
-### Roles and permissions
+## Roles and permissions
 
 The base installation comes with three roles, anonymous (given automatically to not logged in users), authenticated (users that have logged in but have no extra roles (again given automatically)) and "admin". Admin allows a user to administrate the whole system so should be given sparingly.
 
@@ -195,16 +172,23 @@ if (iris.modules.auth.globals.checkPermissions(["my permission"], thisHook.authP
 
 ```
 
-### Access tokens
+## User accounts
 
-Every time a user is given access to the system an access token/authPass is generated for them. This contains a list of access tokens with timestamps (allowing them to be logged in from different devices for example), their user id and a list of roles. All authentication is managed through this system of authentication passes.
+Iris comes with a user system which allows people to log in to your website/application and see/do different things depending on their role. Behind the scenes this simply calls the maketoken functions when a user supplies credentials that match a user entities username and password.
 
-Once a user logs in using the user system, the optional sessions module saves the token and userid as a cookie in the user's browser so that they can make repeated requests to the system without having to log in every time.
+### Logging in
 
+To log in to the administration system, visit /admin or /login and type in your access details.
+
+### Logging out
+
+To log out, either visit /logout or hit the logout button on the administration toolbar.
+
+### The user entity
+
+The user entity is a fieldable entity like any other, except for the password field (which is hashed and stored securely in the database), and a roles field where users can be given roles to allow various permissions.
 
 ## Authentication REST API
-
-### Managing authentication
 
 All API requests are authenticated using a credentials object included in the GET or POST as a JSON encoded object containing `userid` and `token`. To generate an access token:
 
