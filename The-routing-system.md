@@ -2,7 +2,7 @@ Iris' routing system is based on Express, a popular library for Node.js. It hand
 
 The Express application itself can be found inside the `iris.app` object. This documentation will not cover express routing as the Express documentation is a better source for this. It will only cover the specific Iris implementations.
 
-### Defining custom REST routes using `iris.route`
+## Defining custom REST routes using `iris.route`
 
 To define a custom REST endpoint or page, use the `iris.route` method. This is very similar to calling something like `iris.app.get` via express (being a wrapper for these methods) 
 
