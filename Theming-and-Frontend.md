@@ -56,7 +56,7 @@ It is also simple to add custom CSS and JavaScript to a theme and include it whe
 The active theme is stored in a file called `active_theme.json` in the site folder. This should contain the path to the theme and the theme name, as JSON, like so:
 
 ```
-{"name": "mytheme", "path": "/home/sites/mysite/themes/mytheme"}
+{"name": "mytheme"}
 ```
 
 However, it is much easier to set the active theme in the admin interface at `/admin/themes`, which checks all the valid locations for themes, displays a list and will assist with any dependencies a theme has.
