@@ -42,3 +42,42 @@ var route = iris.findRoute("/hello");
 // route.options would provide the options defined in the route if one is found.
 
 ```
+
+## Intercepting HTTP requests before they are processed by the system
+
+The `hook_request_intercept` hook fires as soon as any request hits the system. You can optionally use it to act on every request before it is passed through to the rest of the system, or perhaps stop it from being passed to the rest of the system.
+
+In its thisHook.const object it gets the full HTTP request and response objects.
+
+Here's an example for blocking certain IP addresses from accessing the site.
+
+```javascript
+
+iris.modules.blocklist.globals = {
+
+  "blockedIPs": [] // Array of IPs to go here.
+
+}
+
+iris.modules.blocklist.registerHook("hook_request_intercept", 0, function (thisHook, data) {
+
+  var req = thisHook.const.req;
+
+  var ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+
+  if (iris.modules.blocklist.globals.blockedIPs.indexOf(ip) !== -1) {
+
+    iris.log("info", "Blocked IP " + ip + " tried to access url " + thisHook.const.req.url);
+
+    thisHook.finish(false, "Blocked");
+
+  } else {
+
+    thisHook.finish(true, data);
+
+  }
+
+
+});
+
+```
