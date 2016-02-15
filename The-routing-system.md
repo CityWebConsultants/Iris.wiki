@@ -1,0 +1,44 @@
+Iris' routing system is based on Express, a popular library for Node.js. It handles the loading of entities and error pages, and allows for modules to register new API endpoints and even entirely new pages.
+
+The Express application itself can be found inside the `iris.app` object. This documentation will not cover express routing as the Express documentation is a better source for this. It will only cover the specific Iris implementations.
+
+### Defining custom REST routes using `iris.route`
+
+To define a custom REST endpoint or page, use the `iris.route` method. This is very similar to calling something like `iris.app.get` via express (being a wrapper for these methods) 
+
+iris.route.`method` (method is get, post or any valid HTTP method supported by express) takes four parameters, two of which are optional.
+
+* The express path for the route - eg `/blog/:title` - See the Express documentation for valid routes.
+* An optional options object (more on this later) which stores any additional information about a route.
+* A callback function that provides a request, response and next function (see express documentation for information as the implementation is identical)
+* An optional weight. This allows you to override a route that was set by another module in your custom module by providing a higher weight.
+
+Here's an example of a route. The permissions property passed through to the route will automatically be checked when a user accesses the route. If they don't have all the listed permissions they will be denied access.
+
+```javascript
+
+iris.route.get("/mypage", {
+  "permissions": ["Can view any page"]
+}, function (req, res) {
+
+// Do something using the request and response
+ 
+});
+
+
+```
+
+Routes are stored in the `iris.routes` object. The current route is also added as req.irisRoute in the HTTP request object.
+
+#### Getting a matching route (and its options) for a url using iris.findRoute
+
+iris.findroute lets you pass in a url and a method ("get", "post" etc) and it will find the matching Iris route if one is defined.
+
+For example
+
+```
+var route = iris.findRoute("/hello");
+
+// route.options would provide the options defined in the route if one is found.
+
+```
