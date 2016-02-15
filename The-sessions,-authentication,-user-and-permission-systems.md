@@ -161,7 +161,7 @@ To grant or revoke a permission for a role, visit the permissions tab in the adm
 
 To check a permission within a module use the iris.modules.auth.globals.checkPermissions function. This takes an array of permissions and an authPass to check against. It returns true or false.
 
-```
+```javascript
 
 if (iris.modules.auth.globals.checkPermissions(["my permission"], thisHook.authPass)) {
 
@@ -231,7 +231,7 @@ If you wish to authenticate a web socket connection to use a particular Iris use
 
 For example:
 
-```JavaScript
+```javascript
 
 iris.credentials = {
   "userid": YOURUSERID
@@ -262,7 +262,7 @@ socket.on("connect", function () {
 
 /auth/clearauth
 
-```
+```javascript
 
 iris.app.post('/auth/clearauth', function (req, res) {
 
@@ -304,6 +304,8 @@ iris.app.post('/auth/maketoken', function (req, res) {
 
 /auth/deletetoken
 
+```javascript
+
 iris.app.post('/auth/deletetoken', function (req, res) {
 
   iris.hook("hook_auth_deletetoken", req.body, req.authPass).then(function (success) {
@@ -318,9 +320,11 @@ iris.app.post('/auth/deletetoken', function (req, res) {
 
 });
 
+```
+
 /login
 
-```
+```javascript
 
 iris.route.get("/user/login", {
   "title": "Login"
@@ -354,6 +358,8 @@ iris.route.get("/user/login", {
 
 /logout
 
+```javascript
+
 iris.app.post("/logout", function (req, res) {
 
   iris.hook("hook_auth_clearauth", "root", null, req.authPass.userid);
@@ -362,3 +368,4 @@ iris.app.post("/logout", function (req, res) {
 
 });
 
+```
