@@ -1,0 +1,200 @@
+## Overview
+
+Iris has a powerful theme layer that creates markup from template files. Modules include templates which can be overridden - replaced - by the currently active theme to customise the display of content. Templates can be written using anything from plain HTML to Handlebars, AngularJS or another templating language of your choice.
+
+## Setting the active theme
+
+The active theme is stored in a file called `active_theme.json` in the site folder. This should contain the path to the theme and the theme name, as JSON, like so:
+
+```
+{"name": "mytheme"}
+```
+
+However, it is much easier to set the active theme in the admin interface at `/admin/themes`, which checks all the valid locations for themes, displays a list and will assist with any dependencies a theme has.
+
+## The .iris.theme info file
+
+For Iris to be able to find a theme, the theme folder needs to have a special JSON configuration file named after your theme. For example `mytheme.iris.theme'
+
+In this file you will put all your theme's settings. Additional modules might allow further settings but here is an example configuration file. Dependencies lists iris modules that need to be enabled for this theme to work. Regions is a list of regions that are made available to the regions module.
+
+```
+{
+  "name": "My Iris theme",
+  "dependencies": {
+
+    "blocks": "1.0",
+    "regions": "1.0"
+
+  },
+  "regions": ["header", "footer"]
+}
+
+```
+
+## The theme folder 
+
+A theme is packaged up as a folder. The name of the folder is the system name of the theme.
+
+To install themes, place them into an appropriate directory. The valid locations for a theme are:
+
+* `/home/themes` - for custom or contributed themes you have installed yourself that should be available to all sites (if in doubt, do this)
+* `/home/sites/yoursite/themes` - for custom or contributed themes you have installed yourself that should only be available to one site
+* `/node_modules` - for contributed themes installed by `npm`
+* `/iris_core/themes` - for themes included with the Iris base package. Do not install your own themes here.
+
+Before a theme can be used it must be enabled. Only one theme can be active at a time. Go to the themes section of the admin area to choose the active theme.
+
+A base theme is bundled with Iris and should be useful to work from when creating a new one. If you would like to work from this theme, copy the folder from `/iris_core/themes/base` into either `/home/themes` or `/home/yoursite/themes` and **be sure to rename it** to whatever you'd like. Theme names should only contain alphanumeric characters and underscores.
+
+**Note:** Every theme you create or use for you site needs to have a unique name, or conflicts may occur. Remember to rename any copies of the base theme that you are working on!
+
+### Structure of a theme
+
+Theme folders contain three parts.
+
+* __static folder__ - Everything in this folder will be accessible directly through a URL. It's for CSS files, image files such as logos and front end JavaScript files for your theme. Anything in this directory will be accessible under: `yourappurl/theme/static/`
+* __templates__ folder. This is where HTML templates (including Handlebars template code) are stored. See **Template lookups, naming and overrides** section for more inforamtion about how templates work.
+
+## Template lookups, naming and overrides
+
+Theming in Iris works using a system of template lookups and overrides. Markup is generated from templates that include Handlebars variables and *embeds*, a type of Iris-specific directive written using a triple-square-bracket notation, like `[[[example embed]]]`. Default templates are provided by modules and then overridden by template files in the theme.
+
+Template lookups are based on the file name of the template. Template lookups in Iris are done using a system based on folder location and double underscore `__` divided sections. Here's how this works:
+
+### Template naming
+
+A theming function within the Iris system requests a template, passing through a list of parameters. For example, when requesting the template for an entity display (a page for example), these are:
+
+* The entity type (page)
+* The entity ID
+
+A generic **page.html** template would match this lookup. If you wanted to use a different template for a specific page, you could simply add a double underscore and the entity ID to this filename. So **page__5.html** for example.
+
+Menus and other templates work in a similar way. **menu.html** is the general menu template **menu__menuname.html** is more specific and takes priority.
+
+### Where Iris looks for templates.
+
+The template system starts looking through the file system by looking at core and contributed Iris modules for a /templates folder. If a module has a templates folder it is checked for relevant templates. The later the module is loaded, the higher a priority it takes (see the module system documentation for information about module weighting).
+
+The system then checks the templates folder of the currently active theme. These files take the top priority.
+
+So modules and themes can easily override any template files set in the system or fall back to defaults if these exist.
+
+### Typical templates
+
+The `html` template, or `html.html`, is used as the main wrapper template for the site. This template is a full HTML template that should include the opening `<html>` tag, the header and the `<body>` tag as well as any universally-used scripts or stylesheets in the page head. For many sites it is desirable that the same components are used everywhere, such as a menu or footer; this template can be used to display those also.
+
+Each entity type has a template named after it; for example, the `page` entity type has a template called `page.html`. This will be used to render the entity's content and has the entity variables made available for it automatically.
+
+Templates may be made more specific. Add a double underscore followed by the entity ID to an entity template's filename. `page__4.html` would only be used for the entity with entity ID `4`, as another example.
+
+Other templates include pages for common HTTP status codes: `404.html`, `403.html`, `500.html`. Replace these to customise the error pages that users see.
+
+## Templating
+
+### Handlebars
+
+Iris uses a combination of Handlebars (http://handlebarsjs.com/) templating and its own square-bracketed embed language. Handlebars has its own extensive documentation which you would be advised to refer to. This document will only cover Iris specifics.
+
+### The "{{current}}" variable
+
+When viewing an entity page directly through its path, a Handlebars variable of _current_ will be made available. The fields visible on this will depend on the field view permissions of the current user viewing the page.
+
+### Seeing available Handlebars variables
+
+An quick way of seeing which Handlebars variables are available for you to use the following Handlebars snippet:
+
+```
+{{#each this}}
+{{@key}}
+{{/each}}
+
+```
+
+#### Extending handlebars
+
+Iris comes with a special hook (see the hook system documentation for information about hooks and modules) for extending Handlebars with helpers.
+
+Here's an example from the messages part of the core Frontend module:
+
+```JavaScript
+
+iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, function (thisHook, Handlebars) {
+
+  // Handle for a user's messages
+
+  Handlebars.registerHelper("iris_messages", function () {
+
+    var messages = iris.readMessages(thisHook.authPass.userid);
+
+    var output = "";
+
+    if (messages.length) {
+
+      output += "<ul class='iris-messages'>";
+
+      messages.forEach(function (message) {
+
+        output += "<li class='iris-message " + message.type + "'>" + message.message + "</li >";
+
+      });
+
+      output += "</ul>";
+
+      iris.clearMessages(thisHook.authPass.userid);
+
+    }
+
+    return output;
+
+  });
+
+ thisHook.finish(true, Handlebars);
+
+})
+
+```
+
+### Using other templating languages
+
+You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
+
+### Template parsing
+
+Templates are selected based on what page is being loaded - e.g. the `page` template is loaded when a page entity is requested.
+
+Relevant variables relating to the current page are made available as Handlebars variables (see below for more information on Handlebars).
+
+Templates are parsed for embeds - the triple-bracked directives mentioned earlier - the embeds converted into markup, and the new markup parsed for embeds, recursively. So embeds can contain embeds!
+
+**Note:** it is possible to make a template embed itself, or to create two templates that embed each other. This will cause an infinite loop, and cause loading the page to hang. This won't normally happen but being aware of this issue may help you to debug it.
+
+Some types of embed will make additional Handlebars variables available.
+
+### Iris embed codes
+
+Iris embed codes for items such as blocks, regions, forms and fetched entities always take the form of a pair of triple square brackets. The first item inside these square brackets is the type of embed you are using. Some examples:
+
+* block
+* template
+* form
+* region
+* entity
+* menu
+
+Modules can provide their own embed codes.
+
+#### Commenting and Escaping Iris embed codes
+
+Any embed code that is unrecognised will be commented out in the HTML produced during template rendering. Therefore, should you want to comment out an embed code, you can add an exclamation mark `!` before the embed code type to make it invalid. You could rename it to anything, but the `!` is the convention and **custom modules should not implement any embeds that begin with it**.
+
+```
+[[[!file hello]]]
+```
+
+Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.
+
+#### Passing parameters to iris embed codes
+
+Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas. This, and any part of the embed code itself can contain handlebars parameters so you can load in a dynamic embed based on context. Simply write the embed as you would normally and put in a Handlebars template you want to resolve to it. See the Handlebars section for more information on Handlebars.
