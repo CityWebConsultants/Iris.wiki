@@ -160,30 +160,63 @@ iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, functio
 
 You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
 
-### Template parsing
-
-Templates are selected based on what page is being loaded - e.g. the `page` template is loaded when a page entity is requested.
-
-Relevant variables relating to the current page are made available as Handlebars variables (see below for more information on Handlebars).
-
-Templates are parsed for embeds - the triple-bracked directives mentioned earlier - the embeds converted into markup, and the new markup parsed for embeds, recursively. So embeds can contain embeds!
-
-**Note:** it is possible to make a template embed itself, or to create two templates that embed each other. This will cause an infinite loop, and cause loading the page to hang. This won't normally happen but being aware of this issue may help you to debug it.
-
-Some types of embed will make additional Handlebars variables available.
-
 ### Iris embed codes
 
-Iris embed codes for items such as blocks, regions, forms and fetched entities always take the form of a pair of triple square brackets. The first item inside these square brackets is the type of embed you are using. Some examples:
+Alongside Handlebars, Iris comes with its own templating language. This takes the form of triple sets of square brackets with a name (indicating the type of template it is) and a comma separated list of parameters.
+
+Some examples of embed codes provided by Iris are:
 
 * block
-* template
 * form
 * region
 * entity
 * menu
 
-Modules can provide their own embed codes.
+See the relevant documentation for these modules/systems for information about their embed codes.
+
+#### `[[[template ...]]]` embeds
+
+A template can be embedded in another by using the `template` Iris embed. The parameter passed to this embed will be the template look up through the template lookup system described above.
+
+```
+[[[template hello]]]
+// hello.html (if available) will be embedded above
+```
+
+##### Watch out for recursive templates
+
+It is possible to make a template embed itself, or to create two templates that embed each other. This will cause an infinite loop, and cause loading the page to hang. This won't normally happen but being aware of this issue may help you to debug it.
+
+#### Including Handlebars parameters inside embed codes
+
+You may want an Iris embed code to include a parameter from a Handlebars variable to make it take dynamic arguments. To do this, simply nest the Handlebars variable inside the embed code.
+
+```
+[[[form myform,{{myHandlebarsVariable}}]]]
+```
+
+#### Creating your own embed code types using `hook_frontend_embed__`
+
+To create your own type of embed in a module use the `hook_frontend_embed__` hook with the name of your embed. The data value at the end of the hook (see hook system for more information) is what gets put into the template (this means other modules can extend or overwrite your embed type if they need to.
+
+For example
+
+```
+
+iris.modules.frontend.registerHook("hook_frontend_embed__caps", 0, function (thisHook, data) {
+
+  thisHook.finish(true, thisHook.const.embedParams[0].toUpperCase());
+
+})
+
+```
+
+Would capitalise the text called inside a template with [[[caps hello]]]
+
+The hook gets two variables in its thisHook.const object
+
+* embedParams - Any parameters passed in with the embed ("hello" above)
+* vars - Any variables already present in the template (useful for context).
 
 #### Commenting and Escaping Iris embed codes
 
@@ -193,8 +226,4 @@ Any embed code that is unrecognised will be commented out in the HTML produced d
 [[[!file hello]]]
 ```
 
-Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.
-
-#### Passing parameters to iris embed codes
-
-Following the type of embed and a space you can pass a list of parameters to an embed code separated by commas. This, and any part of the embed code itself can contain handlebars parameters so you can load in a dynamic embed based on context. Simply write the embed as you would normally and put in a Handlebars template you want to resolve to it. See the Handlebars section for more information on Handlebars.
+Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.  The iris.sanitizeEmbeds utility function does this for you automatically if you pass in text with embed brackets 
