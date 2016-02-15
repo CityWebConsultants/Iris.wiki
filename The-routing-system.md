@@ -88,7 +88,7 @@ The `hook_catch_request` hook fires if a request for a URL has passed through th
 
 The data object passed into the pass for this hook is a callback function (provided the request and response object as variables) that determines what happens to the request.
 
-```
+```javascript
 
 iris.modules.mymodule.registerHook("hook_catch_request", 0, function(thisHook, data){
 
