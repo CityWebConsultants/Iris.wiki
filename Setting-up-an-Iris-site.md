@@ -12,13 +12,13 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-This guide will walk you through the set up of an Iris site. It should get you up and running quickly but reading the full documentation will explain what is going on in which step and how you can customise this site.
+This guide will walk you through the installation of an Iris site. Further guides will deal with the functionality of this site.
 
 ## Step 1 - Install Iris
 
-* Install Node.js and set up an instance of MongoDB.
+* Install the latest version of Node.js and set up an instance of MongoDB.
 * Clone or download the Iris repository from https://github.com/CityWebConsultants/Iris
-* Run `NPM install` to install Iris' dependencies.
+* Run `NPM install` to install Iris' dependencies and dependencies of any submodules.
 
 ## Step 2 - Set up a site
 
@@ -38,7 +38,7 @@ This guide will walk you through the set up of an Iris site. It should get you u
 
 ## Run the site
 
-* Navigate back to the root Iris directory and run `iris.js` with Node.js and pass in the name of your site as a parameter. You can also pass in additional parameters for anything that's in `settings.json` to override those settings.
+* Navigate back to the root Iris directory and run `iris.js` with Node.js and pass in the name of your site as a parameter. Note: You can also pass in additional parameters for anything that's in `settings.json` to override those settings.
 
 ```
 node iris.js site=mysite
@@ -52,22 +52,4 @@ node iris.js site=mysite
 * You'll be shown a form to set up your root admin account. Fill it in.
 * See an "__It works!__" page? Great! Now go to `/admin` and use the details you supplied to log in to the Iris administration system.
 
-## Enable some modules
-
-* To get the most out of Iris, head over to the modules page in the admin section and enable some modules. Tick the following and hit save:
-    * Blocks
-    * Page
-    * Ckeditor
-    * Regions
-    * Lists
-
-## Create a page
-
-* Go to the __entities__ page in the admin toolbar and hit the little arrow next to view content on the right of the page entity type. Select __Create new__.
-* Add a title, some body text (keep it to plain text for now, we'll move onto supporting HTML in a second) a body class for CSS if you want and then finally a path `/` is the home page so let's use that.
-* Save the entity.
-* Navigate to your home page and you should see the content you created.
-
-### A quick look at permissions
-
-* Head over to the permissions section in the admin toolbar. Scroll down to where it says "__can view any page__". That's your permission for viewing pages. Disable it for anonymous users and anonymous users won't be able to see the page you've created. There are field specific permissions as well but that's for the advanced documentation.
+*Now your site is up and running you can read the other guides to start customising it*
