@@ -61,7 +61,27 @@ The active theme is stored in a file called `active_theme.json` in the site fold
 
 However, it is much easier to set the active theme in the admin interface at `/admin/themes`, which checks all the valid locations for themes, displays a list and will assist with any dependencies a theme has.
 
-## The theme folder
+## The .iris.theme info file
+
+For Iris to be able to find a theme the theme folder needs to have a special JSON configuration file named after your theme. For example `mytheme.iris.theme'
+
+In this file you will put all your theme's settings. Additional modules might allow further settings but here is an example configuration file. Dependencies lists iris modules that need to be enabled for this theme to work. Regions is a list of regions that are made available to the regions module.
+
+```
+{
+  "name": "test",
+  "dependencies": {
+
+    "blocks": "1.0",
+    "regions": "1.0"
+
+  },
+  "regions": ["header", "footer"]
+}
+
+```
+
+## The theme folder 
 
 A theme is packaged up as a folder. The name of the folder is the name of the theme.
 
@@ -83,7 +103,6 @@ A base theme is bundled with Iris and should be useful to work from when creatin
 Theme folders contain three parts.
 
 * __static folder__ - Everything in this folder will be accessible directly through a URL. It's for CSS files, image files such as logos and front end JavaScript files for your theme. Anything in this directory will be accessible under: `yourappurl/theme/static/`
-* __theme.json__ - This file is the configuration for the theme you are using. It currently contains a list of regions. These are the regions supported by the theme that you can put blocks into. You can override the setttings in this file by putting your own theme.json file in your site's folder inside the home/sites directory. See the **Adding blocks to regions** section below for more information on regions.
 * __templates__ folder. This is where HTML templates (including Handlebars template code) are stored. See **Template lookups, naming and overrides** section for more inforamtion about how templates work.
 
 ## Template lookups, naming and overrides
