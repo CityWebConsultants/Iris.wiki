@@ -53,6 +53,10 @@ iris.modules.mymodule.registerHook('hook_auth_authpass', 0, function(thisHook, a
 
 ```
 
+## Accessing currently active sessions
+
+Currently active sessions are stored in iris.modules.auth.userList
+
 ## Managing authentication on the server side
 
 There are a series of hooks that can be used to create, edit and delete access tokens for a userid.
