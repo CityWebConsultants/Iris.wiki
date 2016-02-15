@@ -194,7 +194,7 @@ All API requests are authenticated using a credentials object included in the GE
 
 When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
 
-```
+```javascript
 
 var editedEntity = {
   eid: 5,
