@@ -1,0 +1,110 @@
+Iris includes a Form system. This allows for creating fully working HTML forms from simple JSON schemas, including submit handlers that work using the hook system, allowing other modules to hook into the form and extend it if necessary.
+
+### Registering a form
+
+To register a form in Iris, use the hook_form_render_FORMNAME hook. Forms in Iris are rendered using the [JSON Form library](http://ulion.github.io/jsonform/playground/). The hook_form_render hook gets a data object containing a schema, form and value object that can be added to using the JSON Form field types. For example:
+
+``` JavaScript
+
+iris.modules.myModule.registerHook("hook_form_render_myForm", 0, function(thisHook, data){
+
+  data.schema.title = {
+
+    "type": "text",
+    "title": "My title",
+    "description": "Put a title here"
+
+  }
+
+  thisHook.finish(true,data)
+
+})
+
+```
+
+Additional hooks in the chain can add additional fields so modules can alter this form or one provided by the core system if they need to.
+
+View the [JSON Form](https://github.com/joshfire/jsonform) documentation to see what field types are available.
+
+TODO: Describe field widgets in Iris. Widgets can be used to change how fields are rendered.
+
+### Rendering a form
+
+To render a form on a page simply use an embed like:
+
+```
+
+[[[form formName]]]
+
+```
+
+Additional parameters can also be passed through which are available in the thisHook object of the render function.
+
+```
+[[[form formName,helloworld]]]
+
+```
+
+### Registering a submit handler
+
+The hook_form_submit_FORMNAME hook can be used to register an action. Its optional data object is a function that acts on the express res object and returns a url to redirect to. Parameters from the form are stored in thisHook.const.params
+
+``` JavaScript
+
+iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
+
+  // Do something with the form data stored in thisHook.const.params
+
+  thisHook.finish(true, function(res) {
+
+    res.send("/home")
+
+  })
+
+})
+
+```
+
+### Altering an existing form
+
+By invoking `hook_form_render` with a rank of 1 or higher, it is possible to make changes to a form once the hook that initially created it has finished.
+
+For example, in order to edit myForm and add a field:
+
+``` JavaScript
+
+iris.modules.myModule.registerHook("hook_form_render_myForm", 1, function(thisHook, data){
+
+  data.schema.newfield = {
+
+    "type": "text",
+    "title": "My extra field",
+    "description": "This extra field was added by another module!"
+
+  }
+
+  thisHook.finish(true,data)
+
+});
+```
+
+### Altering the submit handler of an existing form
+
+By invoking `hook_form_submit` with a rank of 1 or higher, it is possible to make changes or even completely override how a form is handled.
+
+Say we would like to count submissions of myForm:
+
+
+``` JavaScript
+
+iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
+
+  thisHook.finish(true, function(res) {
+
+    iris.myModule.globals.myFormSubmissions.push(thisHook.const.params);
+
+  })
+
+})
+
+```
