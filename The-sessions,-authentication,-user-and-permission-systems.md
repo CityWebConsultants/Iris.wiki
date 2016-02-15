@@ -188,25 +188,9 @@ To log out, either visit /logout or hit the logout button on the administration 
 
 The user entity is a fieldable entity like any other, except for the password field (which is hashed and stored securely in the database), and a roles field where users can be given roles to allow various permissions.
 
-## Authentication REST API
+## Authentication when making REST requests from outside of Iris
 
 All API requests are authenticated using a credentials object included in the GET or POST as a JSON encoded object containing `userid` and `token`. To generate an access token:
-
-POST `/api/login`
-with parameters:
-
-
-```{"username": YOURUSERNAME, "password": YOURPASSWORD}```
-
-
-If successful, a new auth object will be returned which will be used to validate future requests.
-
-
-```
-{ "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
-```
-
-A new authtoken is generated on every valid call to ```/api/login``` and legacy tokens remain valid until hard server reset.
 
 When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
 
@@ -273,3 +257,108 @@ socket.on("connect", function () {
 });
 
 ```
+
+### REST endpoints for authentication and user system
+
+/auth/clearauth
+
+```
+
+iris.app.post('/auth/clearauth', function (req, res) {
+
+  iris.hook("hook_auth_clearauth", req.body.userid, req.authPass).then(function (success) {
+
+    res.send(success);
+
+  }, function (fail) {
+
+    res.send(fail);
+
+  });
+
+});
+
+```
+
+/auth/maketoken
+
+```javascript
+
+iris.app.post('/auth/maketoken', function (req, res) {
+
+  iris.hook("hook_auth_maketoken", req.authPass, null, {
+    userid: req.body.userid
+  }).then(function (success) {
+
+    res.respond(200, success);
+
+  }, function (fail) {
+
+    res.send(fail);
+
+  });
+
+});
+
+```
+
+/auth/deletetoken
+
+iris.app.post('/auth/deletetoken', function (req, res) {
+
+  iris.hook("hook_auth_deletetoken", req.body, req.authPass).then(function (success) {
+
+    res.send(success);
+
+  }, function (fail) {
+
+    res.send(fail);
+
+  });
+
+});
+
+/login
+
+```
+
+iris.route.get("/user/login", {
+  "title": "Login"
+}, function (req, res) {
+
+  // If not admin, present 403 page
+
+  if (req.authPass.roles.indexOf('authenticated') !== -1) {
+
+    res.send("Already logged in");
+
+    return false;
+
+  }
+
+  iris.modules.frontend.globals.parseTemplateFile(["login"], ['html'], {}, req.authPass, req).then(function (success) {
+
+    res.send(success)
+
+  }, function (fail) {
+
+    iris.modules.frontend.globals.displayErrorPage(500, req, res);
+
+    iris.log("error", fail);
+
+  });
+
+});
+
+```
+
+/logout
+
+iris.app.post("/logout", function (req, res) {
+
+  iris.hook("hook_auth_clearauth", "root", null, req.authPass.userid);
+
+  res.send("logged out");
+
+});
+
