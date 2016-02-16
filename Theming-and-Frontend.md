@@ -1,22 +1,3 @@
-### The `[[[tags TAGNAME]]]` variable
-
-Iris modules, particularly those who do things on the client side, may need JavaScript libraries, CSS or META tags to be embedded into the page. Use the iris_tags embed code in your theme to put in tags placed in named tag categories.
-
-Out of the box Iris comes with the following two tags categories.
-
-* `[[[tags headTags]]]` - Place this in the HEAD of your wrapper HTML template.
-* `[[[tags bodyTags]]]` - Place this in the bottom of the BODY section of your wrapper HTML template.
-
-If you wish to check what tags are in these categories you can look the {{tags}} Handlebars object. For example you could use something like the following to place jQuery on a page that doesn't include it:
-
-```
-
-{{#unless tags.headTags.jQuery}}
-  <script src="/modules/admin_ui/jsonform/deps/jquery.min.js"></script>
-{{/unless}}
-
-```
-
 ## Menus
 
 Menus are lists of links and sublinks that can be used for navigating through your site.
