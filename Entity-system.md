@@ -79,7 +79,7 @@ The settings form for a field is the schema section of a JSONForm (see forms doc
 
 Here's an example for the form for the select field that allows users to pick a list of options.
 
-```
+```javascript
 
 iris.modules.entityUI.registerHook("hook_form_render_field_settings_select", 0, function (thisHook, data) {
 
@@ -141,7 +141,7 @@ A module can register optional widgets for a field type that can be added to an 
 
 To define a widget type and settings for it, use the iris.modules.entity.globals.registerFieldWidget function. This takes the name of the field you wish to attach the widget to, the name of the widget itself and a JSONform schema for the widget's settings.
 
-```
+```javascript
 
 iris.modules.entity.globals.registerFieldWidget("Textfield", "Limited text field!", {
   "limit": {
@@ -159,7 +159,7 @@ The Entity UI module allows you to create entity types if enabled. As all it cre
 
 Here's an example from the user module
 
-```
+```javascript
 {
   "entityTypeName": "user",
   "fields": {
@@ -351,7 +351,7 @@ To allow HTML in your template, the angular_live_load module comes with a helper
 
 For example:
 
-```
+```HTML
 <div ng-bind-html="page.body | html_filter"></div>
 
 ```
@@ -388,7 +388,7 @@ The query for that variable will be set/updated so this is perfect for creating 
 
 "entityListUpdate" fires on the document whenever the status of the entities changes (new ones are fetched/currently loaded ones are updated/deleted). For example:
 
-```
+```javascript
 
 document.addEventListener('entityListUpdate', function (e) {
 
