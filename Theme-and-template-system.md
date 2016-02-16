@@ -293,3 +293,13 @@ iris.route.get("/admin/regions", function (req, res) {
 
 
 ```
+
+## Adding items to a templates Handlebars variables using `hook_frontend_template_parse`
+
+`hook_frontend_template_parse` runs every time a template is processed by the system. This may be run multiple times if a template is requested that has embeds on it.
+
+It can be used to attach additional variables to be used in the template depending on context.
+
+
+
+iris.modules.blocks.registerHook("", 0, function (thisHook, data) {context
