@@ -1,6 +1,5 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [The authPass object](#the-authpass-object)
   - [Getting a session's authPass from the Express HTTP request object.](#getting-a-sessions-authpass-from-the-express-http-request-object)
