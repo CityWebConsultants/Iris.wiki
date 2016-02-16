@@ -60,7 +60,7 @@ This function takes two parameters. The first is a boolean (true/false) that sta
 
 For example
 
-```
+```JavaScript
 data.hello = "world";
 
 thisHook.finish(true, data);
@@ -80,7 +80,7 @@ To trigger a hook, use the iris.hook function.
 
 For example
 
-```
+```JavaScript
 iris.hook("hook_example", req.authPass, contants, variables).then(function(success){
 
   iris.log("info", success);
