@@ -101,7 +101,3 @@ The parameters, in order are:
 * Additional variables to pass through the hook (this forms the data parameter for the first hook instance in the chain)
 
 The hook returns a JavaScript ECMASCRIPT 5 promise so you can respond with a different function after the hook chain completes depending on if it passes or fails. This complete function gets the final data object that was passed to the final thisHook.finish function in the chain.
-
-### List of hooks
-
-For the list of hooks provided by the core modules (and extras provided in the standard distribution), please refer to the **JSDoc** documentation. It includes lists of internal functions and hooks as well as descriptions of what they do.
