@@ -194,9 +194,25 @@ The user entity is a fieldable entity like any other, except for the password fi
 
 ## Authentication when making REST requests from outside of Iris
 
+### Managing authentication
+
 All API requests are authenticated using a credentials object included in the GET or POST as a JSON encoded object containing `userid` and `token`. To generate an access token:
 
-When using the API from external services, the 'credentials' need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
+POST `/api/login`
+with parameters:
+
+```{"username": YOURUSERNAME, "password": YOURPASSWORD}```
+
+If successful, a new auth object will be returned which will be used to validate future requests. You can also POST to auth/maketoken via the API to make tokens for any userid without requiring their username and password (if the user calling this has the relevant permissions).
+
+```
+// Credentials object
+{ "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
+```
+
+A new authtoken is generated on every valid call to ```/api/login``` and legacy tokens remain valid until hard server reset.
+
+When using the API from external services, the 'credentials' object (see above) need to be passed at the root level in all requests. An example of editing an entity in jQuery would be:
 
 ```javascript
 
