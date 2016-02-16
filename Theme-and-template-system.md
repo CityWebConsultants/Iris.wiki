@@ -17,7 +17,7 @@
     - [Extending handlebars](#extending-handlebars)
   - [Using other templating languages](#using-other-templating-languages)
   - [Iris embed codes](#iris-embed-codes)
-    - [`[[[template ...]]]` embeds](#template--embeds)
+    - [Template embeds](#template--embeds)
       - [Watch out for infinite template loops](#watch-out-for-infinite-template-loops)
     - [Including Handlebars parameters inside embed codes](#including-handlebars-parameters-inside-embed-codes)
     - [Creating your own embed code types using `hook_frontend_embed__`](#creating-your-own-embed-code-types-using-hook_frontend_embed__)
@@ -202,7 +202,7 @@ Some examples of embed codes provided by Iris are:
 
 See the relevant documentation for these modules/systems for information about their embed codes.
 
-#### `[[[template ...]]]` embeds
+#### Template embeds
 
 A template can be embedded in another by using the `template` Iris embed. The parameter passed to this embed will be the template look up through the template lookup system described above.
 
