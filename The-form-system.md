@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Registering a form](#registering-a-form)
+- [Rendering a form](#rendering-a-form)
+- [Registering a submit handler](#registering-a-submit-handler)
+- [Altering an existing form](#altering-an-existing-form)
+- [Altering the submit handler of an existing form](#altering-the-submit-handler-of-an-existing-form)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Iris includes a Form system. This allows for creating fully working HTML forms from simple JSON schemas, including submit handlers that work using the hook system, allowing other modules to hook into the form and extend it if necessary.
 
 ### Registering a form

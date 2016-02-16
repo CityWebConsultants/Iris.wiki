@@ -1,3 +1,25 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [The authPass object](#the-authpass-object)
+  - [Getting a session's authPass from the Express HTTP request object.](#getting-a-sessions-authpass-from-the-express-http-request-object)
+  - [Getting the authPass of a user that called a Hook](#getting-the-authpass-of-a-user-that-called-a-hook)
+    - [Authenticating via websockets when using on an external site](#authenticating-via-websockets-when-using-on-an-external-site)
+  - [REST endpoints for authentication and user system](#rest-endpoints-for-authentication-and-user-system)
+    - [POST to /auth/clearauth](#post-to-authclearauth)
+      - [Parameters](#parameters)
+    - [POST to /auth/maketoken](#post-to-authmaketoken)
+      - [Parameters](#parameters-1)
+    - [POST to /auth/deletetoken](#post-to-authdeletetoken)
+      - [Parameters](#parameters-2)
+    - [POST to /login](#post-to-login)
+      - [Parameters](#parameters-3)
+    - [POST to /logout](#post-to-logout)
+      - [Parameters](#parameters-4)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## The authPass object
 
 Access to Iris is managed through a system of userids and access tokens which, if successfully paired together, form an authPass which contains information about a user or machine accessing the system. If userid and access tokens are not provided an anonymous authpass is created. Anonymous sessions are given an authPass with a unique userid of the format `anon_<id>`, e.g. `anon_a3ec5e9ab42e4d1f1f09d23`. This can be used to track and interact with a specific anonymous user.

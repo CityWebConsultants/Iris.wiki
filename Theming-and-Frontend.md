@@ -1,9 +1,11 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Theming & Frontend](#theming-&-frontend)
   - [Overview](#overview)
   - [Setting the active theme](#setting-the-active-theme)
+  - [The .iris.theme info file](#the-iristheme-info-file)
   - [The theme folder](#the-theme-folder)
     - [Structure of a theme](#structure-of-a-theme)
   - [Template lookups, naming and overrides](#template-lookups-naming-and-overrides)
@@ -20,7 +22,7 @@
     - [Handlebars](#handlebars)
       - [Extending handlebars](#extending-handlebars)
     - [Seeing available Handlebars variables](#seeing-available-handlebars-variables)
-    - [The `[`[`[tags TAGNAME]`]`]` variable](#the-tags-tagname-variable)
+    - [The `[[[tags TAGNAME]]]` variable](#the-tags-tagname-variable)
     - [The "{{current}}" variable](#the-current-variable)
     - [Using other templating languages](#using-other-templating-languages)
   - [Blocks](#blocks)

@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Defining custom REST routes using `iris.route`](#defining-custom-rest-routes-using-irisroute)
+    - [Getting a matching route (and its options) for a url using iris.findRoute](#getting-a-matching-route-and-its-options-for-a-url-using-irisfindroute)
+- [Intercepting HTTP requests before they are processed by the system](#intercepting-http-requests-before-they-are-processed-by-the-system)
+  - [Catching uncaught requests before they hit a 404 not found page with `hook_catch_request`](#catching-uncaught-requests-before-they-hit-a-404-not-found-page-with-hook_catch_request)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Iris' routing system is based on Express, a popular library for Node.js. It handles the loading of entities and error pages, and allows for modules to register new API endpoints and even entirely new pages.
 
 The Express application itself can be found inside the `iris.app` object. This documentation will not cover express routing as the Express documentation is a better source for this. It will only cover the specific Iris implementations.

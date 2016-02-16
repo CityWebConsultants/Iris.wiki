@@ -1,3 +1,18 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Where modules are installed](#where-modules-are-installed)
+- [Enabling modules](#enabling-modules)
+  - [Behind the scenes, the enabled_modules.json file](#behind-the-scenes-the-enabled_modulesjson-file)
+- [Making modules](#making-modules)
+  - [The *.iris.module file](#the-irismodule-file)
+- [Server side code provided by a module](#server-side-code-provided-by-a-module)
+- [Serving static files from a module](#serving-static-files-from-a-module)
+- [Providing templates from a module](#providing-templates-from-a-module)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Iris is built to be extended and enhanced by modules. Modules can do everything from supplying template files, pages and forms to providing complex server-side functionality. This file offers a basic understanding of the module system but for more information about creating modules, look at the relevant API documentation. 
 
 ## Where modules are installed

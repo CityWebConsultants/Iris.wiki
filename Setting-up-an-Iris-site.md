@@ -1,14 +1,11 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Step 1 - Install Iris](#step-1---install-iris)
 - [Step 2 - Set up a site](#step-2---set-up-a-site)
 - [Run the site](#run-the-site)
 - [Set up your first user account and log in.](#set-up-your-first-user-account-and-log-in)
-- [Enable some modules](#enable-some-modules)
-- [Create a page](#create-a-page)
-  - [A quick look at permissions](#a-quick-look-at-permissions)
-  - [Text filters](#text-filters)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

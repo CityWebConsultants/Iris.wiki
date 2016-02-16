@@ -1,3 +1,32 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Overview](#overview)
+- [Setting the active theme](#setting-the-active-theme)
+- [The .iris.theme info file](#the-iristheme-info-file)
+- [The theme folder](#the-theme-folder)
+  - [Structure of a theme](#structure-of-a-theme)
+- [Template lookups, naming and overrides](#template-lookups-naming-and-overrides)
+  - [Template naming](#template-naming)
+  - [Where Iris looks for templates.](#where-iris-looks-for-templates)
+  - [Typical templates](#typical-templates)
+- [Templating](#templating)
+  - [Handlebars](#handlebars)
+  - [The `{{current}}` variable](#the-current-variable)
+  - [Seeing available Handlebars variables](#seeing-available-handlebars-variables)
+    - [Extending handlebars](#extending-handlebars)
+  - [Using other templating languages](#using-other-templating-languages)
+  - [Iris embed codes](#iris-embed-codes)
+    - [`[[[template ...]]]` embeds](#template--embeds)
+      - [Watch out for infinite template loops](#watch-out-for-infinite-template-loops)
+    - [Including Handlebars parameters inside embed codes](#including-handlebars-parameters-inside-embed-codes)
+    - [Creating your own embed code types using `hook_frontend_embed__`](#creating-your-own-embed-code-types-using-hook_frontend_embed__)
+    - [Commenting and Escaping Iris embed codes](#commenting-and-escaping-iris-embed-codes)
+- [Parsing a template on the server side with `iris.modules.frontend.globals.parseTemplateFile`](#parsing-a-template-on-the-server-side-with-irismodulesfrontendglobalsparsetemplatefile)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Overview
 
 Iris has a powerful theme layer that creates markup from template files. Modules include templates which can be overridden - replaced - by the currently active theme to customise the display of content. Templates can be written using anything from plain HTML to Handlebars, AngularJS or another templating language of your choice.

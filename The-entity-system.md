@@ -1,3 +1,39 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Entity system structure](#entity-system-structure)
+- [Defining field types](#defining-field-types)
+  - [Adding settings to a field type](#adding-settings-to-a-field-type)
+  - [Changing how a field form is displayed](#changing-how-a-field-form-is-displayed)
+  - [Registering edit form widgets for a field type](#registering-edit-form-widgets-for-a-field-type)
+- [Defining entity type schema programatically](#defining-entity-type-schema-programatically)
+  - [Cascading schemas (adding fields to programatically defined schemas in other modules](#cascading-schemas-adding-fields-to-programatically-defined-schemas-in-other-modules)
+- [Step through guide to the hooks called when an entity is edited via the user interface](#step-through-guide-to-the-hooks-called-when-an-entity-is-edited-via-the-user-interface)
+  - [Displaying the form](#displaying-the-form)
+  - [Saving the entity fields](#saving-the-entity-fields)
+  - [Validating and saving the entities themselves](#validating-and-saving-the-entities-themselves)
+    - [Access check hooks](#access-check-hooks)
+  - [Validating the entity object](#validating-the-entity-object)
+  - [Hooks that run once an entity has been created, edited or deleted](#hooks-that-run-once-an-entity-has-been-created-edited-or-deleted)
+- [Fetching entities](#fetching-entities)
+  - [Hooks called when viewing an entity](#hooks-called-when-viewing-an-entity)
+- [Entity fetch embeds](#entity-fetch-embeds)
+  - [Using results of entity fetch embeds on the client side](#using-results-of-entity-fetch-embeds-on-the-client-side)
+    - [Live updating via websockets](#live-updating-via-websockets)
+      - [The angular live load module](#the-angular-live-load-module)
+      - [Bypass HTML sanitize in Angular templates](#bypass-html-sanitize-in-angular-templates)
+    - [Making/updating queries on the client side](#makingupdating-queries-on-the-client-side)
+    - [The entity list update event](#the-entity-list-update-event)
+  - [Using Entity Fetch externally](#using-entity-fetch-externally)
+- [Creating, editing and deleting entities via the REST API](#creating-editing-and-deleting-entities-via-the-rest-api)
+  - [Fetching entities](#fetching-entities-1)
+  - [Creating entities](#creating-entities)
+  - [Editing entities](#editing-entities)
+  - [Deleting entities](#deleting-entities)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Entity system structure
 
 An entity in Iris is a MongoDB database document that stores a single article, blog post, user or any other thing with fields that you want to store in the 

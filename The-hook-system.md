@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Registering a hook](#registering-a-hook)
+  - [thisHook](#thishook)
+    - [Finishing a hook call](#finishing-a-hook-call)
+  - [data](#data)
+- [Triggering a hook](#triggering-a-hook)
+- [List of hooks](#list-of-hooks)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Most of the core Iris functionality is based around a system of hooks.
 
 Hooks are chains of events that a module can latch onto and optionally pass/change parameters passed to subsequent hooks in the chain.

@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Registering websocket listeners in an Iris module](#registering-websocket-listeners-in-an-iris-module)
+- [Sending socket messages to users](#sending-socket-messages-to-users)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Iris uses socket.io to send and receive websocket messages. Socket connections are managed by the Iris auth and sessions system allowing specific messages to be sent to specific users.
 
 ### Registering websocket listeners in an Iris module
