@@ -116,7 +116,7 @@ Each module object contains the following properties and methods.
 
 A module's folder can contain a /static subfolder which contains files that can be accessed by the public on the client side.
 
-A file placed as `mymodule/static/hello.txt' would be accessible via a browser `http://YOURSITEURL/modules/mymodule/hello.txt
+A file placed as `mymodule/static/hello.txt` would be accessible via a browser `http://YOURSITEURL/modules/mymodule/hello.txt`
 
 ## Providing templates from a module
 
