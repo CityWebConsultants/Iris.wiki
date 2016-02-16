@@ -103,6 +103,8 @@ iris.modules.entityUI.registerHook("hook_form_render_field_settings_select", 0, 
 
 ```
 
+Complete schema objects, once saved and in use on the system, are also accessible on the server side using the `iris.dbSchemaConfig` object. `iris.dbSchemaConfig.page` would return the page schema.
+
 ### Changing how a field form is displayed
 
 To change the way the entity edit form displays all fields of a type (though this can be overridden by more specific field form widgets - see below) use the hook_entity_field_fieldType_form . This gets two values in its thisHook constants object:
@@ -460,3 +462,19 @@ where:
 * `:eid` is the unique entity ID (eid)
 
 Allows for deleting entities. It takes the same entity object as `hook_entity_delete`.
+
+## Making direct database queries
+
+If you wish to bypass the entity fetch system on the server side and make direct MongoDB queries you can use the mongoose models stored in the `iris.dbCollections` object.
+
+For example:
+
+```javascript
+
+iris.dbCollections[entityType].find({}).exec(function (err, doc) {
+
+// Do something with the found results
+
+}
+
+```
