@@ -21,7 +21,7 @@ Each block has a path visibility section. This uses the minimatch system to list
 
 Which regions are available depends on the contents of the `yourtheme.iris.theme` file in your theme folder. To add a new region, add it to the region section of that file.
 
-### Adding a region to your theme
+## Adding a region to your theme
 
 To add a region to your theme, use a regions embed code giving it your region name. For example:
 
@@ -29,9 +29,9 @@ To add a region to your theme, use a regions embed code giving it your region na
 [[[region regionname]]]
 ```
 
-### Defining a custom block type
+## Defining a custom block type
 
-#### Registering the block type
+### Registering the block type
 
 Use the block module's `registerBlockType` function to register a block type.
 
@@ -39,11 +39,11 @@ Use the block module's `registerBlockType` function to register a block type.
 iris.modules.blocks.globals.registerBlockType('My block type');
 ```
 
-#### Registering the form for the block's configuration
+### Registering the form for the block's configuration
 
 Use `hook_form_render_blockForm_YOURBLOCKTYPE` to set/alter a form used for the block's configuration.
 
-#### What happens when you view a block
+### What happens when you view a block
 
 ```javascript
 
