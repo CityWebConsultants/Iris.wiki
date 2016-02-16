@@ -300,6 +300,8 @@ iris.route.get("/admin/regions", function (req, res) {
 
 It can be used to attach additional variables to be used in the template depending on context.
 
+```javascript
+
 iris.modules.mymodule.registerHook("hook_frontend_template_parse", function(thisHook, data){
 
 //data.variables contains the current variables available to Handlebars. You can add and edit this.
@@ -307,3 +309,4 @@ iris.modules.mymodule.registerHook("hook_frontend_template_parse", function(this
   thisHook.finish(true, data);
 
 })
+```
