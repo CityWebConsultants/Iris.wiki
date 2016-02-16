@@ -28,7 +28,7 @@ Links may be added to the top level of a menu, or nested under an existing link 
 
 `registerMenu` takes the (internally used) name of the menu to create.
 
-```
+```javascript
 // Create a new menu called "people"
 
 iris.modules.menu.globals.registerMenu("people");
@@ -44,7 +44,7 @@ iris.modules.menu.globals.registerMenu("people");
 
 As an example:
 
-```
+```javascript
 // Add "John Smith" to the people menu
 
 iris.modules.menu.globals.registerMenuLink('people', null, '/profiles/jsmith', 'John Smith', 1);
