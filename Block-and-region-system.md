@@ -8,7 +8,6 @@ For example:
 
 ```
 [[[block blockname]]]
-
 ```
 
 ## Adding blocks to regions
