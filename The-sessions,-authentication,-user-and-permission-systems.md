@@ -54,6 +54,8 @@ iris.modules.mymodule.registerHook("my_custom_hook", 0, function(thisHook, data)
 
 }
 
+```
+
 ## Extending the authPass object using `hook_auth_authpass`
 
 To extend the authPass object (add extra roles etc) you can use the `hook_auth_authpass` hook. The hook receives the HTTP request object in its thisHook.const object so you can read things like cookies or the requested url.
