@@ -205,7 +205,7 @@ with parameters:
 
 If successful, a new auth object will be returned which will be used to validate future requests. You can also POST to auth/maketoken via the API to make tokens for any userid without requiring their username and password (if the user calling this has the relevant permissions).
 
-```
+```javascript
 // Credentials object
 { "userid": "1", "token": "a6b5cd4e8e3db2c18a7b2ee2" }
 ```
