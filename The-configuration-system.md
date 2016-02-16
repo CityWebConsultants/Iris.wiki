@@ -1,3 +1,24 @@
+## Configuration diff, export and import
+
+Configuration in Iris covers things like blocks you have created, menus, entity types and permissions. All configuration is in JSON format.
+
+So that you don't accidentally overwrite changes you have made live on a server by uploading new configuration it is stored in two directories.
+
+* Configuration
+* Staging
+
+The configuration directory and its sub folders (usually named after the module that provides the configuration) stores the live configuration that is being used by the site/application. If you make a change in the administrative interface it will automatically be pushed into this folder.
+
+The staging directory is for saving to a version control system and importing to another instance of your site when deploying/developing.
+
+You shouldn't need to add your live configuration folder to your version control system.
+
+Moving configuration between these two folders can be done through the administration interface under the config option in the menu.
+
+To move all your live configuration to the staging folder hit the export config button. To import any configuration in the staging folder into your live configuration folder hit the import config button.
+
+The configuration user interface also comes with a system for seeing which files are different between these folders and for seeing the differences between them in a graphical diff. Any files that are different will show at the top of the configuration screen. To view what is different press the view diff button.
+
 ## Writing to and reading from configuration files
 
 Configuration data for your module can be saved to the running site's `configurations` folder as JSON files. This data can be written, read and deleted through the use of the following functions in your module. When a configuration file is saved or loaded, it is also cached in memory for quick access. The cache is cleared upon the file being saved again, and is not retained after the server is restarted.
