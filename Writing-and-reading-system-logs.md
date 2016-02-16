@@ -13,9 +13,8 @@ The logs are colour coded based on their level. The available log levels are:
 
 To log within an Iris module use the iris.log() function. For example:
 
-```
+```javascript
 iris.log("info", "a page was created")
-
 ```
 
 To clear the logs, delete the `main.log` file in the logs directory. A new one will be created and written to.
