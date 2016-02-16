@@ -393,6 +393,8 @@ The query for that variable will be set/updated so this is perfect for creating 
 document.addEventListener('entityListUpdate', function (e) {
 
 // Do something
+// You can access the actual entities that have been fetched/updated here in
+// e.detail.entities
 
 });
 
