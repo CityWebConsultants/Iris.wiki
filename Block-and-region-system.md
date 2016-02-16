@@ -28,3 +28,35 @@ To add a region to your theme, use a regions embed code giving it your region na
 ```
 [[[region regionname]]]
 ```
+
+### Defining a custom block type
+
+#### Registering the block type
+
+Use the block module's `registerBlockType` function to register a block type.
+
+```javascript
+iris.modules.blocks.globals.registerBlockType('My block type');
+```
+
+#### Registering the form for the block's configuration
+
+Use `hook_form_render_blockForm_YOURBLOCKTYPE` to set/alter a form used for the block's configuration.
+
+#### What happens when you view a block
+
+```javascript
+
+iris.modules.lists.registerHook("hook_block_render", 0, function (thisHook, data) {
+
+  var config = thisHook.const.config;
+  var type = thisHook.const.type;
+
+// Do something 
+
+data = "" // HTML you want to return for the block.
+
+thisHook.finish(true, data);  
+
+```
+
