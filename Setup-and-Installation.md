@@ -102,6 +102,8 @@ This is where you will put the main configuration for your site including databa
 * __db_username__: The username (if relevant) to be used when connecting to the database.
 * __db_password__: The password (if relevant) to be used when connecting to the database.
 
+All of these variables are available for use inside a site using the iris.config object.
+
 ## Setting up a site
 
 Make a new site by copying the default site (`sites/default`) to a new folder in the sites directory with a name of your choice. This directory name is important as it is the name of the site that you will use to launch it as an instance of Iris.
