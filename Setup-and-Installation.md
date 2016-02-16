@@ -102,7 +102,7 @@ This is where you will put the main configuration for your site including databa
 * __db_username__: The username (if relevant) to be used when connecting to the database.
 * __db_password__: The password (if relevant) to be used when connecting to the database.
 
-All of these variables are available for use inside a site using the iris.config object.
+All of these variables are available for use inside a site using the `iris.config` object.
 
 ## Setting up a site
 
