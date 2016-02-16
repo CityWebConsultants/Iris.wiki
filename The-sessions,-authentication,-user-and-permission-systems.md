@@ -200,6 +200,8 @@ When using the API from external services, the 'credentials' need to be passed a
 
 ```javascript
 
+iris.server = "http://localhost:3000";
+
 var editedEntity = {
   eid: 5,
   title: 'Entity title',
@@ -264,112 +266,36 @@ socket.on("connect", function () {
 
 ### REST endpoints for authentication and user system
 
-/auth/clearauth
+#### POST to /auth/clearauth
 
-```javascript
+##### Parameters
 
-iris.app.post('/auth/clearauth', function (req, res) {
+* userid
 
-  iris.hook("hook_auth_clearauth", req.body.userid, req.authPass).then(function (success) {
+#### POST to /auth/maketoken
 
-    res.send(success);
+##### Parameters
 
-  }, function (fail) {
+* userid
 
-    res.send(fail);
+#### POST to /auth/deletetoken
 
-  });
+##### Parameters
 
-});
+* userid
+* token
 
-```
+#### POST to /login
 
-/auth/maketoken
+##### Parameters
 
-```javascript
+* username
+* password
 
-iris.app.post('/auth/maketoken', function (req, res) {
+*Returns userid and token.
 
-  iris.hook("hook_auth_maketoken", req.authPass, null, {
-    userid: req.body.userid
-  }).then(function (success) {
+#### POST to /logout
 
-    res.respond(200, success);
+##### Parameters
 
-  }, function (fail) {
-
-    res.send(fail);
-
-  });
-
-});
-
-```
-
-/auth/deletetoken
-
-```javascript
-
-iris.app.post('/auth/deletetoken', function (req, res) {
-
-  iris.hook("hook_auth_deletetoken", req.body, req.authPass).then(function (success) {
-
-    res.send(success);
-
-  }, function (fail) {
-
-    res.send(fail);
-
-  });
-
-});
-
-```
-
-/login
-
-```javascript
-
-iris.route.get("/user/login", {
-  "title": "Login"
-}, function (req, res) {
-
-  // If not admin, present 403 page
-
-  if (req.authPass.roles.indexOf('authenticated') !== -1) {
-
-    res.send("Already logged in");
-
-    return false;
-
-  }
-
-  iris.modules.frontend.globals.parseTemplateFile(["login"], ['html'], {}, req.authPass, req).then(function (success) {
-
-    res.send(success)
-
-  }, function (fail) {
-
-    iris.modules.frontend.globals.displayErrorPage(500, req, res);
-
-    iris.log("error", fail);
-
-  });
-
-});
-
-```
-
-/logout
-
-```javascript
-
-iris.app.post("/logout", function (req, res) {
-
-  iris.hook("hook_auth_clearauth", "root", null, req.authPass.userid);
-
-  res.send("logged out");
-
-});
-
-```
+* None. Logs out the user for the authpass of the request. User clearauth if you wish to log out other users.
