@@ -55,6 +55,24 @@ iris.modules.mymodule.registerHook("my_custom_hook", 0, function(thisHook, data)
 }
 
 ```
+### Getting an authPass from any logged in session
+
+Sometimes you may need to get the authPass for a user that isn't that of the user making the current request. Using the currently active sessions list `iris.modules.auth.globals.userList` you can use a special getAuthPass method to extract a user id. This returns a promise as its internal call to `hook_auth_authPass` is asynchronous.
+
+```javascript
+
+iris.modules.auth.globals.userList["1"].getAuthPass().then(function (authPass) {
+
+        // Do something with authPass
+        
+}, function(fail){
+
+       // Do something when authPass could not be retrieved.
+
+});
+
+```
+
 
 ## Extending the authPass object using `hook_auth_authpass`
 
