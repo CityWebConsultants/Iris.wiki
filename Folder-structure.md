@@ -11,7 +11,10 @@ root
 │   │       ├───files
 │   │       ├───logs
 │   │       ├───static
-│   │       ├───modules (site level)
+│   │       └───modules (site level)
+│   │       │    └───mymodule
+│   │       │        ├───static
+│   │       │        └───templates
 │   │       └───themes (site level)
 │   │           └───mytheme
 │   │               ├───static
