@@ -13,8 +13,8 @@ root
 │   │       ├───static
 │   │       └───modules (site level)
 │   │       │    └───mymodule
-│   │       │        ├───static
-│   │       │        └───templates
+│   │       │       ├───static
+│   │       │       └───templates
 │   │       └───themes (site level)
 │   │           └───mytheme
 │   │               ├───static
