@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Configuration diff, export and import](#configuration-diff-export-and-import)
+- [Writing to and reading from configuration files](#writing-to-and-reading-from-configuration-files)
+  - [Saving config files](#saving-config-files)
+  - [Reading config files](#reading-config-files)
+  - [Deleting a config file](#deleting-a-config-file)
+  - [The configStore](#the-configstore)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Configuration diff, export and import
 
 Configuration in Iris covers things like blocks you have created, menus, entity types and permissions. All configuration is in JSON format.

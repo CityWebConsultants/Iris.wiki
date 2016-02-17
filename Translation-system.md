@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [The authPass language object](#the-authpass-language-object)
+- [Registering translations](#registering-translations)
+- [Setting strings to be translated by the system](#setting-strings-to-be-translated-by-the-system)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Iris comes with a translation system that allows text strings to be altered when they are displayed to a user depending on context such as the user's language.
 
 Language doesn't have to mean a national language. It can be anything that changes the format of how text is written out. A site might want to, for example, change the tone of a system message using the translation system.

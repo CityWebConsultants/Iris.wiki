@@ -1,8 +1,12 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Registering websocket listeners in an Iris module](#registering-websocket-listeners-in-an-iris-module)
 - [Sending socket messages to users](#sending-socket-messages-to-users)
+- [Hooks that fire after sockets are connected/disconnected](#hooks-that-fire-after-sockets-are-connecteddisconnected)
+- [Authenticating websockets when on an external site](#authenticating-websockets-when-on-an-external-site)
+- [Reading the authPass from a socket](#reading-the-authpass-from-a-socket)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

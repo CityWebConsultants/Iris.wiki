@@ -1,6 +1,7 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Entity system structure](#entity-system-structure)
 - [Defining field types](#defining-field-types)
   - [Adding settings to a field type](#adding-settings-to-a-field-type)
@@ -30,6 +31,7 @@
   - [Creating entities](#creating-entities)
   - [Editing entities](#editing-entities)
   - [Deleting entities](#deleting-entities)
+- [Making direct database queries](#making-direct-database-queries)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

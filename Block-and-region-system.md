@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Adding blocks to regions](#adding-blocks-to-regions)
+- [Adding a region to your theme](#adding-a-region-to-your-theme)
+- [Defining a custom block type](#defining-a-custom-block-type)
+  - [Registering the block type](#registering-the-block-type)
+  - [Registering the form for the block's configuration](#registering-the-form-for-the-blocks-configuration)
+  - [What happens when you view a block](#what-happens-when-you-view-a-block)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Blocks are reusable elements that produce HTML and can be slotted into a region in a theme. To use blocks you will need to enable the `blocks` module. You will also, unless you are creating your own block type, need to enable one of the block type modules.
 
 Blocks can be created via the admin system by going to structure > blocks.

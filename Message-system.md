@@ -1,3 +1,10 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Programatically reading messages for a user](#programatically-reading-messages-for-a-user)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The `iris.message` function is used to save a system message for a user ready to be displayed on an Iris site when they next load the page. The messages are made available in every template as `{{iris_messages}}`. Once the message has been displayed to the user, it is deleted.
 
 `iris.message` takes these parameters:

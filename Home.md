@@ -3,9 +3,6 @@
 
 
 - [Iris](#iris)
-  - [Quick start guides](#quick-start-guides)
-  - [Core Documentation](#core-documentation)
-  - [Extra modules' documentation](#extra-modules-documentation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

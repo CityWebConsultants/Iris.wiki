@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+  - [Directory structure diagram](#directory-structure-diagram)
+- [Explanation of directory structure](#explanation-of-directory-structure)
+  - [iris_core](#iris_core)
+  - [node_modules](#node_modules)
+  - [Home directory](#home-directory)
+    - [Site folders](#site-folders)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ### Directory structure diagram
 
 ```

@@ -1,3 +1,11 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Adding a tag to a tags container](#adding-a-tag-to-a-tags-container)
+- [Excluding tags from a tag container](#excluding-tags-from-a-tag-container)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Iris modules, particularly those who do things on the client side, may need JavaScript libraries, CSS or META tags to be embedded into the page. 
 
 Tags are registered by being placed in categories.

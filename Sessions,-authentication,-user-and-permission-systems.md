@@ -1,21 +1,26 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [The authPass object](#the-authpass-object)
   - [Getting a session's authPass from the Express HTTP request object.](#getting-a-sessions-authpass-from-the-express-http-request-object)
   - [Getting the authPass of a user that called a Hook](#getting-the-authpass-of-a-user-that-called-a-hook)
-    - [Authenticating via websockets when using on an external site](#authenticating-via-websockets-when-using-on-an-external-site)
-  - [REST endpoints for authentication and user system](#rest-endpoints-for-authentication-and-user-system)
-    - [POST to /auth/clearauth](#post-to-authclearauth)
-      - [Parameters](#parameters)
-    - [POST to /auth/maketoken](#post-to-authmaketoken)
-      - [Parameters](#parameters-1)
-    - [POST to /auth/deletetoken](#post-to-authdeletetoken)
-      - [Parameters](#parameters-2)
-    - [POST to /login](#post-to-login)
-      - [Parameters](#parameters-3)
-    - [POST to /logout](#post-to-logout)
-      - [Parameters](#parameters-4)
+  - [Getting an authPass from any logged in session](#getting-an-authpass-from-any-logged-in-session)
+- [Extending the authPass object using `hook_auth_authpass`](#extending-the-authpass-object-using-hook_auth_authpass)
+- [Accessing currently active sessions](#accessing-currently-active-sessions)
+  - [Seeing the last time a user's session was active on the system.](#seeing-the-last-time-a-users-session-was-active-on-the-system)
+- [Managing authentication on the server side](#managing-authentication-on-the-server-side)
+  - [Creating access tokens with `hook_auth_maketoken`](#creating-access-tokens-with-hook_auth_maketoken)
+  - [Deleting specific tokens using hook_auth_deletetoken](#deleting-specific-tokens-using-hook_auth_deletetoken)
+- [Clearing all of a user's access tokens using `hook_auth_clearauth'](#clearing-all-of-a-users-access-tokens-using-hook_auth_clearauth)
+- [Roles and permissions](#roles-and-permissions)
+    - [Checking permissions](#checking-permissions)
+- [User accounts](#user-accounts)
+  - [Logging in](#logging-in)
+  - [Logging out](#logging-out)
+  - [The user entity](#the-user-entity)
+- [Authentication when making REST requests from outside of Iris](#authentication-when-making-rest-requests-from-outside-of-iris)
+  - [Managing authentication](#managing-authentication)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

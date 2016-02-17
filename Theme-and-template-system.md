@@ -1,6 +1,7 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Overview](#overview)
 - [Setting the active theme](#setting-the-active-theme)
 - [The .iris.theme info file](#the-iristheme-info-file)
@@ -17,12 +18,13 @@
     - [Extending handlebars](#extending-handlebars)
   - [Using other templating languages](#using-other-templating-languages)
   - [Iris embed codes](#iris-embed-codes)
-    - [Template embeds](#template--embeds)
+    - [Template embeds](#template-embeds)
       - [Watch out for infinite template loops](#watch-out-for-infinite-template-loops)
     - [Including Handlebars parameters inside embed codes](#including-handlebars-parameters-inside-embed-codes)
     - [Creating your own embed code types using `hook_frontend_embed__`](#creating-your-own-embed-code-types-using-hook_frontend_embed__)
     - [Commenting and Escaping Iris embed codes](#commenting-and-escaping-iris-embed-codes)
 - [Parsing a template on the server side with `iris.modules.frontend.globals.parseTemplateFile`](#parsing-a-template-on-the-server-side-with-irismodulesfrontendglobalsparsetemplatefile)
+- [Adding items to a templates Handlebars variables using `hook_frontend_template_parse`](#adding-items-to-a-templates-handlebars-variables-using-hook_frontend_template_parse)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

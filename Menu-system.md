@@ -1,3 +1,12 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Embedding menus in a theme](#embedding-menus-in-a-theme)
+- [Theming menus](#theming-menus)
+- [Registering and populating a menu in code](#registering-and-populating-a-menu-in-code)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 Menus are lists of links and sublinks that can be used for navigating through your site.
 
 To create a menu, go to the menu interface in the structure section of the administration toolbar.

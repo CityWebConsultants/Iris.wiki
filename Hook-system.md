@@ -1,12 +1,12 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
+
 - [Registering a hook](#registering-a-hook)
   - [thisHook](#thishook)
     - [Finishing a hook call](#finishing-a-hook-call)
   - [data](#data)
 - [Triggering a hook](#triggering-a-hook)
-- [List of hooks](#list-of-hooks)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
