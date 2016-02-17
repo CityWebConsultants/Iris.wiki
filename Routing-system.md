@@ -8,9 +8,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-Iris' routing system is based on Express, a popular library for Node.js. It handles the loading of entities and error pages, and allows for modules to register new API endpoints and even entirely new pages.
+Iris' routing system is based on Express, a popular library for Node.js. It handles the loading of entities and error pages, and allows for modules to register new API endpoints and even entirely new pages. Iris entities (see the documentation on the entities system) also have their own routing supporting custom paths (see the section on entity paths below).
 
 The Express application itself can be found inside the `iris.app` object. This documentation will not cover express routing as the Express documentation is a better source for this. It will only cover the specific Iris implementations.
+
+## Entity paths
+
+Any entity with a field with a system name of "path" will automatically use this as a URL path. The `page` entity type in the pages module for example provides this field. Entering a path of `/hello/world` will make the entity visible at `/hello/world`.
+
+### Automatic system entity paths
+
+Any entity, if the user viewing it has the right permissions (see authentication documentation), can be viewed at a special system url that never changes. This is always in the format `/entityType/entityID`. If a custom path (see above) has been set for an entity, this system path will redirect to it.
 
 ## Defining custom REST routes using `iris.route`
 
