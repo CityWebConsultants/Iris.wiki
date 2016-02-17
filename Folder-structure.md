@@ -3,7 +3,7 @@
 ```
 root
 │   
-├───home
+├───home (your directory for custom modules, themes and files)
 │   ├───sites
 │   │   ├───default
 │   │   └───mysite
@@ -21,7 +21,7 @@ root
 │   │               └───templates
 │   ├───themes (multisite level)
 │   └───modules (multisite level)
-├───iris_core
+├───iris_core (core Iris directory, don't edit files in here)
 │   ├───modules
 │   │   ├───core
 │   │   └───extra
