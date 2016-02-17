@@ -81,7 +81,7 @@ To trigger a hook, use the iris.hook function.
 For example
 
 ```JavaScript
-iris.hook("hook_example", req.authPass, contants, variables).then(function(success){
+iris.hook("hook_example", req.authPass, constants, variables).then(function(success){
 
   iris.log("info", success);
 
