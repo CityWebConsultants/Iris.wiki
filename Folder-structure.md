@@ -1,5 +1,6 @@
 ### Directory structure diagram
 
+```
 root
 │   
 ├───home
@@ -27,7 +28,7 @@ root
 │           ├───static
 │           └───templates
 └───node_modules
-
+```
 ## Explanation of directory structure
 
 In the root directory you should find the core package.json file, a readme and an iris.js launch file. Once everything is installed you should have the following three directories.
