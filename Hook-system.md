@@ -16,7 +16,7 @@ Hooks are chains of events that a module can latch onto and optionally pass/chan
 
 ### Registering a hook
 
-Hooks need to be registered by Iris modules (see the section on creating Iris modules).
+Hooks need to be registered by Iris modules (see the section on (creating Iris modules)[https://github.com/CityWebConsultants/Iris/wiki/Module-system#making-modules]).
 
 Only one instance of the same hookcan be registered by a single Iris module using its registerHook function.
 
