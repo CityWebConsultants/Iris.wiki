@@ -13,7 +13,7 @@ root
 │   │       ├───static (baseURL + /filename)
 │   │       └───modules (site level)
 │   │       │    └───mymodule
-│   │       │       ├───static (baseURL+ /themes/modules/mymodule/filename)
+│   │       │       ├───static (baseURL + /themes/modules/mymodule/filename)
 │   │       │       └───templates
 │   │       └───themes (site level)
 │   │           └───mytheme
