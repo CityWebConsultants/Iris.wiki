@@ -10,14 +10,14 @@ root
 │   │       ├───configurations
 │   │       ├───files
 │   │       ├───logs
-│   │       ├───static (accessible at baseURL + /filename)
+│   │       ├───static (baseURL + /filename)
 │   │       └───modules (site level)
 │   │       │    └───mymodule
-│   │       │       ├───static (accessible at baseURL+ /themes/modules/mymodule/filename)
+│   │       │       ├───static (baseURL+ /themes/modules/mymodule/filename)
 │   │       │       └───templates
 │   │       └───themes (site level)
 │   │           └───mytheme
-│   │               ├───static (accessible at baseURL + /themes/mytheme/filename if theme enabled)
+│   │               ├───static (baseURL + /themes/mytheme/filename if theme enabled)
 │   │               └───templates
 │   ├───themes (multisite level)
 │   └───modules (multisite level)
@@ -27,7 +27,7 @@ root
 │   │   └───extra
 │   └───themes
 │       └───base
-│           ├───static (accessible at baseURL + /themes/base/filename if theme enabled)
+│           ├───static (baseURL + /themes/base/filename if theme enabled)
 │           └───templates
 └───node_modules
 ```
