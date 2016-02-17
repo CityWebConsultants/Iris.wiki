@@ -4,7 +4,6 @@
 root
 │   
 ├───home
-│   ├───modules
 │   ├───sites
 │   │   ├───default
 │   │   └───mysite
