@@ -16,6 +16,7 @@ Iris is a modular content management system and web application framework built 
 This wiki will contain information about setting up Iris and extending it.
 
 * [Setting up an Iris site](Setting-up-an-Iris-site)
+* [Folder structure](Folder-structure)
 * [Module system](Module-system)
 * [Hook system](Hook-system)
 * [Entity system](Entity-system)
