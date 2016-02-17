@@ -96,7 +96,17 @@ iris.modules.mymodule.registerHook('hook_auth_authpass', 0, function(thisHook, a
 
 ## Accessing currently active sessions
 
-Currently active sessions are stored in iris.modules.auth.userList
+Currently active sessions are stored in `iris.modules.auth.userList`
+
+### Seeing the last time a user's session was active on the system.
+
+The `iris.modules.auth.userList` object also contains a lastActivity property for each session. You can use this to find out when the user's last request was.
+
+```javascript
+
+iris.modules.auth.userList["1"].lastActivity // Returns a timestamp
+
+```
 
 ## Managing authentication on the server side
 
