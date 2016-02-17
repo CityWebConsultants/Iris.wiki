@@ -33,6 +33,8 @@ This guide will walk you through the installation of an Iris site. Further guide
     * __db_username__: The username (if relevant) to be used when connecting to the database.
     * __db_password__: The password (if relevant) to be used when connecting to the database.
 
+These variables are all available on the server side via `iris.config`. You can also override any of them when launching Iris on the command line (see launch instructions).
+
 ## Run the site
 
 * Navigate back to the root Iris directory and run `iris.js` with Node.js and pass in the name of your site as a parameter. Note: You can also pass in additional parameters for anything that's in `settings.json` to override those settings.
