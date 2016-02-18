@@ -1,4 +1,4 @@
-## System and API documentation
+## System and API
 
 * [Setting up an Iris site](Setting-up-an-Iris-site)
 * [Folder structure](Folder-structure)
