@@ -27,3 +27,8 @@ Head over to the `structure` tab of the administration toolbar and go to the `en
 Press the `Create new entity type` button.
 
 On the following form type `blog` for `entity type name` and add an optional description for the blog type.
+
+#### Add some fields
+
+You should be redirected to a manage fields page where you can add some fields for the blog type. Let's start with a title field.
+
