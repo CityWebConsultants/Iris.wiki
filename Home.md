@@ -12,7 +12,7 @@ This wiki will contain information about setting up Iris and extending it.
 
 ## Tutorials
 
-After following the instructions in ["Setting up an Iris site"](Setting-up-an-Iris-site) you can use these guides to see the types of sites and applications that Iris can do.
+After following the instructions in ["Setting up an Iris site"](Setting-up-an-Iris-site) you can use these guides to see the types of sites and applications that Iris can be used for.
 
 --
 
