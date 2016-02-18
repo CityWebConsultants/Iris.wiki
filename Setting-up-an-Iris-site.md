@@ -11,13 +11,16 @@
 
 This guide will walk you through the installation of an Iris site. Further guides will deal with the functionality of this site.
 
-## Step 1 - Install Iris
+## System requirements
+
+Iris runs on Node.js so you'll need the latest version of that installed (5.0 at the time of writing). It will also need a connection to a MongoDB database. Iris was created and tested on Windows, Linux and OSX systems so hopefully it will work on your setup. Put in an issue in the issue queue if it doesn't and we'll try to help.
+## Install Iris
 
 * Install the latest version of Node.js and set up an instance of MongoDB.
 * Clone or download the Iris repository from https://github.com/CityWebConsultants/Iris
 * Run `NPM install` to install Iris' dependencies and dependencies of any submodules.
 
-## Step 2 - Set up a site
+## Set up a site
 
 * Within your Iris folder, go to the `home` directory. Inside it you should find a `sites` folder. Step inside it.
 * A `default` site comes with Iris. Copy this directory into a new folder named after the site you want to launch. Lower-case letters and underscores only please. Let's proceed imagining you have named the folder `mysite`. Whenever `mysite` appears below, swap it out for your site name.
