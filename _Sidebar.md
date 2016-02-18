@@ -1,6 +1,7 @@
 * [Setting up an Iris site](Setting-up-an-Iris-site)
 * [Folder structure](Folder-structure)
 * [Module system](Module-system)
+* [Restarting the server after code changes](Restarting-the-server-after-code-changes)
 * [Hook system](Hook-system)
 * [Entity system](Entity-system)
 * [Theme and template system](Theme-and-template-system)
