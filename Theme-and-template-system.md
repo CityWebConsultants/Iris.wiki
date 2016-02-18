@@ -188,7 +188,9 @@ iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, functio
 
 ### Using other templating languages
 
-You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. You will have to use something other than curly or square brackets. Most templating languages allow you to pick custom delimeters to avoid clashes.
+You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. Most templating languages allow you to pick custom delimeters to avoid clashes or you can escape curly brackets using slashes (see below):
+
+Iris automatically handles the unescaping of escaped curly brackets so: `/{/{/user/}/}` would be ignored by Handlebars on the server side and be translated to `{{user}}` when it gets to the client side.
 
 ### Iris embed codes
 
