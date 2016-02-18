@@ -6,11 +6,17 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Iris
-
 Iris is a modular content management system and web application framework built using Node.js and MongoDB.
 
 This wiki will contain information about setting up Iris and extending it.
+
+## Tutorials
+
+After following the instructions in [Setting up an Iris site](Setting-up-an-Iris-site) you can use these guides to see the types of sites and applications that Iris can do.
+
+--
+
+## System and API documentation
 
 * [Setting up an Iris site](Setting-up-an-Iris-site)
 * [Folder structure](Folder-structure)
