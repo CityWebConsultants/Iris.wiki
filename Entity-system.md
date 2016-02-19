@@ -83,7 +83,7 @@ Here's an example for the form for the select field that allows users to pick a 
 
 ```javascript
 
-iris.modules.entityUI.registerHook("hook_form_render_field_settings_select", 0, function (thisHook, data) {
+iris.modules.entityUI.registerHook("hook_form_render_field_settings__select", 0, function (thisHook, data) {
 
   data.schema.settings = {
     "type": "object",
