@@ -8,6 +8,7 @@
 * [Entity system](Entity-system)
 * [Theme and template system](Theme-and-template-system)
 * [Form system](Form-system)
+* [Text filters](Textfilters)
 * [Message system](Message-system)
 * [Routing system](Routing-system)
 * [Sessions, authentication, user and permission systems](Sessions,-authentication,-user-and-permission-systems)
