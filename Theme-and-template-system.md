@@ -188,7 +188,25 @@ iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, functio
 
 ### Using other templating languages
 
-You can slot in any other templating language after these such as client side AngularJS or React templates as long as they don't clash with the delimiters of the handebars or Iris templates. Most templating languages allow you to pick custom delimeters to avoid clashes or you can escape curly brackets using slashes (see below):
+Iris allows you to use any client side templating language (server side template languages can also be added by using `hook_frontend_template`), however as some of these, such as AngularJS, clash with the delimiters of the handlebars templates (double curly brackets) you will possibly need to wrap your clashing template in a special escape wrapper to make it get ignored by Handlebars.
+
+This is achieved using the `iris_handlebars_ignore` wrapper in sets of four curly brackets.
+
+Here's an example:
+
+```HTML
+
+{{handlebarsVariable}} // this would be parsed by Handlebars on the server side.
+
+{{{{iris_handlebars_ignore}}}}
+
+{{angularVariable}} // This would be ignored by Handlebars on the server side allowing it to be used on the client side by Angular.
+
+{{{{/iris_handlebars_ignore}}}}
+
+```
+
+#### Manually escaping curly brackets
 
 Iris automatically handles the unescaping of escaped curly brackets so: `/{/{/user/}/}` would be ignored by Handlebars on the server side and be translated to `{{user}}` when it gets to the client side.
 
