@@ -96,7 +96,7 @@ iris.hook("hook_example", req.authPass, constants, variables).then(function(succ
 The parameters, in order are:
 
 * The name of the hook
-* The authPass of the user calling the hook. You can also pass in the string "root" to run the hook as an admin user.
+* The authPass of the user calling the hook. You can also pass in the string "root" to run the hook as an admin user or "anon" to run as an anonymous user.
 * An object of constants to pass through to the hook.
 * Additional variables to pass through the hook (this forms the data parameter for the first hook instance in the chain)
 
