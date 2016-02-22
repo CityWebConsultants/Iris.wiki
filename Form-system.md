@@ -123,7 +123,7 @@ iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHo
 
 ## Extending JSON form with custom fields
 
-You may wish to add a custom field type to JSON form or extend it in another way. For this the Iris forms module provides a `iris.modules.forms.globals.registerWidget` function that allows you to insert client side JavaScript that changes how JSON form runs. It simply takes a function that will be run on the client side and a name for the extension you're registering. Here's a simple example of a markup field. See JSONform documentation for more information.
+You may wish to add a custom field type to JSONForm or extend it in another way. For this the Iris forms module provides a `iris.modules.forms.globals.registerWidget` function that allows you to insert client side JavaScript that changes how JSON form runs. It simply takes a function that will be run on the client side and a name for the extension you're registering. Here's a simple example of a markup field. See JSONForm documentation for more information.
 
 ```JavaScript
 
