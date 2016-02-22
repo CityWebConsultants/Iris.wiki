@@ -32,7 +32,7 @@ The iris.sendSocketMessage function can be used to send a message to a list of u
 
 This takes three parameters.
 
-* An array of userids. The string "*" is a wildcard that sends to all users.
+* An array of userids. The string "*" is a wildcard that sends to all users. "anon" sends to all anonymous users.
 * The name of the socket message to send.
 * Data to send with the message.
 
