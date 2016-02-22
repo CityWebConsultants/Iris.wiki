@@ -245,6 +245,35 @@ You may want an Iris embed code to include a parameter from a Handlebars variabl
 [[[form myform,{{myHandlebarsVariable}}]]]
 ```
 
+##### Using iris_handlebars_delay to delay Handlebars parsing until for dynamic Iris embed codes 
+
+You may want to use an Iris embed code with a parameter from a Handlebars variable that itself, once that variable is substituted in, makes other handlebars variables in the template available. You can use the iris_handlebars_delay wrapper for this. 
+
+You might not do this often or ever but here's an example of where it could be useful.
+
+```
+[[[entity {{entityType}},list]]]
+
+{{{{iris_handlebars_delay}}}}
+
+{{#each list}}
+
+{{this}}
+
+{{/each}}
+
+{{{{/iris_handlebars_delay}}}}
+
+```
+
+Stepping through what will happen here:
+
+* The template is parsed by Iris and it notices the Iris entity embed needs a Handlebars variable. It waits until this is available.
+* The `{{entityType}}` variable is substituted for something like `page` by the Handlebars parser.
+* The call to `{{#each list}}` is wrapped in `iris_handlebars_delay` so will be ignored this first time (which is a good thing as the list variable isn't available yet.
+* The Iris entity embed is now complete so will fetch all the page entities into the `list` variable.
+* On the second run through, the code in the `iris_handlebars_delay` block will be run which is fine as the `list` variable is now available for Handlebars to use.
+
 #### Creating your own embed code types using `hook_frontend_embed__`
 
 To create your own type of embed in a module use the `hook_frontend_embed__` hook with the name of your embed. The data value at the end of the hook (see hook system for more information) is what gets put into the template (this means other modules can extend or overwrite your embed type if they need to.
