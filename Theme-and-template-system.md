@@ -200,7 +200,7 @@ Here's an example:
 
 {{{{iris_handlebars_ignore}}}}
 
-{{angularVariable}} // This would be ignored by Handlebars on the server side allowing it to be used on the client side by Angular.
+    {{angularVariable}} // This would be ignored by Handlebars on the server side allowing it to be used on the client side by Angular.
 
 {{{{/iris_handlebars_ignore}}}}
 
@@ -245,7 +245,7 @@ You may want an Iris embed code to include a parameter from a Handlebars variabl
 [[[form myform,{{myHandlebarsVariable}}]]]
 ```
 
-##### Using iris_handlebars_delay to delay Handlebars parsing until for dynamic Iris embed codes 
+##### Using `iris_handlebars_delay` to delay Handlebars parsing until for dynamic Iris embed codes 
 
 You may want to use an Iris embed code with a parameter from a Handlebars variable that itself, once that variable is substituted in, makes other handlebars variables in the template available. You can use the iris_handlebars_delay wrapper for this. 
 
@@ -256,11 +256,11 @@ You might not do this often or ever but here's an example of where it could be u
 
 {{{{iris_handlebars_delay}}}}
 
-{{#each list}}
+    {{#each list}}
 
-{{this}}
+        {{this}}
 
-{{/each}}
+    {{/each}}
 
 {{{{/iris_handlebars_delay}}}}
 
