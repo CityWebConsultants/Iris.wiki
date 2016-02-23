@@ -43,6 +43,6 @@ Now let's repeat the same steps but add the main body field for the blog.
 * Add a new field called `body` of type `Longtext`. Give it a description, don't make it unique (though you could use this to catch two blogs with exactly the same content!). Make it visible to both anonymous and authenticated users. Hit save.
 * Go back to edit the field in the list of fields and, under the `widgets` section at the bottom of the page you should see a `CKeditor` option if you enabled the `CKeditor` module successfully. Hit save there as well. This will make the editor a rich text area with formatting buttons rather than plain text.
 
-Finally, let's add a `path` field that will allow the field to be visible at a custom URL path.
+Our final field (for now, you can add as many as you want later) is a `path` field that will allow the field to be visible at a custom URL path.
 
 * Add a new field of type `textfield` and call it `path` (currently Iris automatically reads entity paths from an entitiy's `path` textfield). Save its settings like you did for the previous fields.
