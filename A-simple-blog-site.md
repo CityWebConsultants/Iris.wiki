@@ -16,7 +16,6 @@ Enable the following modules by ticking them and hitting save at the bottom of t
 * CKeditor
 * Custom blocks
 * Entity UI
-* Lists
 * Permissions UI
 * Regions
 
@@ -32,3 +31,18 @@ On the following form type `blog` for `entity type name` and add an optional des
 
 You should be redirected to a manage fields page where you can add some fields for the blog type. Let's start with a title field.
 
+* On the `manage fields` page tap add a new field and fill in `title` as the field `label`.
+* Under `field type` select `textfield`
+* Hit save
+* On the next page you should be able to set some extra options for the field. Set the description as `The title for this blog entry`, tick both `anonymous` and `authenticated` on the field view permissions (we'll cover this in more detail later)
+* Tick the `unique field` box as you won't want two blogs to have exactly the same title.
+* Hit save field and you should be redirected back to the manage fields page, now showing your title 
+
+Now let's repeat the same steps but add the main body field for the blog.
+
+* Add a new field called `body` of type `Longtext`. Give it a description, don't make it unique (though you could use this to catch two blogs with exactly the same content!). Make it visible to both anonymous and authenticated users. Hit save.
+* Go back to edit the field in the list of fields and, under the `widgets` section at the bottom of the page you should see a `CKeditor` option if you enabled the `CKeditor` module successfully. Hit save there as well. This will make the editor a rich text area with formatting buttons rather than plain text.
+
+Finally, let's add a `path` field that will allow the field to be visible at a custom URL path.
+
+* Add a new field of type `textfield` and call it `path` (currently Iris automatically reads entity paths from an entitiy's `path` textfield). Save its settings like you did for the previous fields.
