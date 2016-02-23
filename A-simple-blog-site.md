@@ -54,3 +54,12 @@ Head over to the user section of the admin toolbar and go to the permissions scr
 #### Field permissions vs entity level permissions
 
 You may have noticed that earlier you set individual field permissions for your blog entity type's title, body and path fields. These are checked after the general entity permission. If you don't allow a user to see an entity at all from blocking it on the general permissions page, the field permissions won't matter. They serve to strip out any fields that a specific user role shouldn't see when the entity is viewed.
+
+### Write your first blog entry
+
+Head over to structure, entities, find the blog entity type in the list and in the drop down on the right of the entity type select `create new`.
+
+Fill out the title, path and body fields of your blog and hit save. For the path field, make sure to include a leading forward slash for the path (`/blog-name` for example).
+
+
+
