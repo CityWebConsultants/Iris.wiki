@@ -46,3 +46,11 @@ Now let's repeat the same steps but add the main body field for the blog.
 Our final field (for now, you can add as many as you want later) is a `path` field that will allow the field to be visible at a custom URL path.
 
 * Add a new field of type `textfield` and call it `path` (currently Iris automatically reads entity paths from an entitiy's `path` textfield). Save its settings like you did for the previous fields.
+
+### Permissions
+
+Head over to the user section of the admin toolbar and go to the permissions screen. The permissions options for your new blog type will have automatically been created. Look for the `entity` section and find the `can view any blog` permission. Tick both `anonymous` and `authenticated` (you can create more roles later but that's beyond the scope of this tutorial).
+
+#### Field permissions vs entity level permissions
+
+You may have noticed that earlier you set individual field permissions for your blog entity type's title, body and path fields. These are checked after the general entity permission. If you don't allow a user to see an entity at all from blocking it on the general permissions page, the field permissions won't matter. They serve to strip out any fields that a specific user role shouldn't see when the entity is viewed.
