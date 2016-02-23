@@ -59,7 +59,14 @@ You may have noticed that earlier you set individual field permissions for your 
 
 Head over to structure, entities, find the blog entity type in the list and in the drop down on the right of the entity type select `create new`.
 
-Fill out the title, path and body fields of your blog and hit save. For the path field, make sure to include a leading forward slash for the path (`/blog-name` for example).
+Fill out the title, path and body fields of your blog and hit save. For the path field, make sure to include a leading forward slash for the path (`/my-first-blog` for example).
 
+### Making a theme
 
+If you head over to your blog entry's path at `/my-first-blog` you'll be faced with a basic list of all your fields without any HTML formatting. You probably want a slightly more sophisticated look for your blog. Instead of using an already downloaded theme, we're going to jump right in to making a theme from scratch so you can see how it works.
 
+A theme in Iris is a list of templates and static files such as images, stylesheet files and client side JavaScript files.
+
+We're going to call our theme `mytheme` but you can call it whatever you want, just swap out `mytheme` for your theme's name.
+
+#### The theme directory and the `.iris.theme` file
