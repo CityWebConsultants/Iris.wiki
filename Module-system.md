@@ -13,7 +13,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-Iris is built to be extended and enhanced by modules. Modules can do everything from supplying template files, pages and forms to providing complex server-side functionality. This file offers a basic understanding of the module system but for more information about creating modules, look at the relevant API documentation. 
+Iris is built to be extended and enhanced by modules. Modules can do everything from supplying template files, pages and forms to providing complex server-side functionality. This file offers a basic understanding of the module system but for more information about creating modules with specific functionality, look at the relevant API documentation for that type of functionality (forms for example). 
 
 ## Where modules are installed
 
