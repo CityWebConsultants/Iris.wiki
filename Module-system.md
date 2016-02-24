@@ -121,6 +121,6 @@ A file placed as `mymodule/static/hello.txt` would be accessible via a browser `
 
 ## Providing templates from a module
 
-A module's folder can contain a /templates folder. Templates inside this folder will automatically be added to the theme system's template lookup if the module is enabled. The module with higher weight (in its `.iris.theme` file) takes priority over ones with lower weight. Templates provided by a site's theme however, always take priority over those provided by modules.
+A module's folder can contain a /templates folder. Templates inside this folder will automatically be added to the theme system's template lookup if the module is enabled. The module with higher weight (in its `.iris.module` file) takes priority over ones with lower weight. Templates provided by a site's theme however, always take priority over those provided by modules.
 
 A 404 module could for example provide a 404.html page that would be used if one is not provided by a site's theme. `/modules/404/templates/404.html` 
