@@ -47,9 +47,10 @@ We're going to use Iris's entity fetch system to fetch a list of blogs linked to
 <ul>
 {{#each blogList}}
 
-<li><a href="/blog/{{this.eid}}">{{this.title}}</a></li>
+<li><a href="{{this.path}}">{{this.title}}</a></li>
 
 {{/each}}
 </ul>
 {{/if}}
+
 ```
