@@ -37,3 +37,13 @@ Hit submit on the form and you will be taken to a new page where you can create 
 
 Give the block a title like `footerblock` and put in some formatted text.
 
+## Add the block to the `footer` region
+
+Head to the `regions` page in the `structure` section of the administration toolbar. You should see a list of the regions in your theme: header, sidebar and footer in this case. Go to the footer section and in the drop down menu select, `footerblock`, the custom block you created. If you created multiple blocks you could add them to the same region.
+
+### Listing on which page a block should be visible
+
+The `path visibility` section of the regions form allows you to specify which url paths you wish the block to be visible on if the region is loaded in the template for that url path.
+
+Put in `*` to make the block visible anywhere. Complex url patterns are available for you to use here but are beyond the scope of this tutorial. See the documentation linked to from the path visibility form field itself.
+
