@@ -58,13 +58,14 @@ When asked to look for a wrapper template for an entity the Iris system is passe
 
 We probably only need one wrapper for our site so make a file in the templates directory called `html.html`. This should be the outer HTML of the page with a special `[[[MAINCONTENT]]]` variable inside the template which is where the inner template content will go.
 
-Here's an example. Don't worry about understanding the `{{current.title}}`` for now, we'll get on to that soon.
+Here's an example. Don't worry about understanding the `{{current.title}}`` for now, we'll get on to that soon.  `[[[tags headTags]]]` will automatically insert any JavaScript, meta or CSS tags provided by Iris modules.
 
 ```HTML
 <!doctype HTML>
 <html>
 <head>
 <title>My blog site - {{current.title}}</title>
+[[[tags headTags]]]
 </head>
 <body>
 [[[MAINCONTENT]]]
@@ -80,4 +81,15 @@ How you have a wrapper template you'll need something to put inside it (this wil
 
 Template lookup for inner templates works the same as the wrapper ones. The lookup words it gets passed are the entity type and the entity ID.  So it'll look for `blog_1.html` followed by `blog.html`.
 
-We don't want to create a new template for every blog so create a template file called `blog.html` and in it put the following
+We don't want to create a new template for every blog so create a template file called `blog.html` and in it put the following:
+
+```HTML
+
+<h1>{{current.title}}</h1>
+{{{current.body}}}
+
+```
+
+#### The `current` Handlebars variable
+
+The current Handlebars variable contains all the fields of the current entity you are viewing (if you're viewing an entity through its path).  `{{current.title}}` gives you the `title` field you created earlier for example. `{{{current.body}}}` is wrapped in three, rather than two, sets of Handlebars curly brackets because it contains HTML. Refer to the Handlebars documentation for more information about this.
