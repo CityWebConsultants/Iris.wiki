@@ -1,6 +1,6 @@
 ## Objective
 
-In this tutorial we're going to use the block and region system to add a footer and enhance the sidebar we created in the previous tutorial.
+In this tutorial we're going to use the block and region system to add a footer
 
 ## Enable some modules
 
@@ -47,3 +47,26 @@ The `path visibility` section of the regions form allows you to specify which ur
 
 Put in `*` to make the block visible anywhere. Complex url patterns are available for you to use here but are beyond the scope of this tutorial. See the documentation linked to from the path visibility form field itself.
 
+## Embedding sidebar blocks in the custom sidebar we made earlier
+
+You might want to show extra blocks aside from your list of blogs in the `sidebar__blog.html` template you made earlier. Simply go to the top of that template and add in `[[[region sidebar]]]` to make the sidebar blocks available.
+
+## Using template overrides to customise how a region is output to the page
+
+When outputting a region, Iris looks for a file called `region.html` which is found in the regions module. Before it jumps to this template however, it checks if there is a more specific template (much like the entity templates we used in the previous tutorials). In the case of your footer this would be `region__footer.html`.
+
+As mentioned in the theming tutorial, Iris first looks for templates provided by core modules, then custom modules and finally the currently active theme. If it finds a relevant template in the active theme it'll use that as that folder takes top priority.
+
+Copy the `region.html` file over in the `regions` module's templates folder (pasted for you below) into a `region__footer.html` file in your theme's template folder. You could also make a general `region.html` override in your theme which would override the template for all regions.
+
+```
+
+{{#each blocks}}
+
+{{{this}}}
+
+{{/each}}
+
+```
+
+As you can see the template simply loops over all the blocks in the region and puts in their HTML. In your override template you can do things like add extra classes and wrapper elements to make designing your footer easier.
