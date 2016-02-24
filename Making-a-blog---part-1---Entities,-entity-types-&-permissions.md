@@ -12,12 +12,9 @@ Visit `/admin`, log in, and go to the `modules` page in the admin toolbar over a
 
 Enable the following modules by ticking them and hitting save at the bottom of the form.
 
-* Blocks
 * CKeditor
-* Custom blocks
 * Entity UI
 * Permissions UI
-* Regions
 
 ### Create a blog entity type
 
