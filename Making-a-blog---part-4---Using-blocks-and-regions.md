@@ -35,5 +35,5 @@ Go to the `blocks` tab in the `structure` section of the administration toolbar.
 
 Hit submit on the form and you will be taken to a new page where you can create your custom footer block. Thanks to the `ckeditor` module there should be a formatted text area for you to use.
 
-Give the block a title like `footer-block` and put in some formatted text.
+Give the block a title like `footerblock` and put in some formatted text.
 
