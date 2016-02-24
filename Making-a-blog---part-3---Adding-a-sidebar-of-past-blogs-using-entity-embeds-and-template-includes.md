@@ -2,7 +2,7 @@
 
 In this tutorial we're going to use the Iris entity embeds and template includes to add a sidebar of past blogs to the blog site we created.
 
-## Including a sub template using `[[[template ...]]]`
+## Including a sub template
 
 The `[[[template ...]]]` embed code can be used to embed any template you want to use inside your own template. It is a useful way of organising templates so they don't get too big.
 
