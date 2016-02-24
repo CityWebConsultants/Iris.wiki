@@ -98,5 +98,13 @@ The current Handlebars variable contains all the fields of the current entity yo
 
 If you head over to `/my-first-blog` it should have now be using your templates. Let's add a stylesheet to make it look a bit nicer.
 
-Back in your `theme` folder, create a `static` directory and in it put a CSS stylesheet for your blog. Feel free to add CSS classes to any of the elements in the template to make styling easier. All files in this static directory will be accessible through the path `/themes/themeName/...` so a file called `blog.css` in the static directory could be found at `/themes/mytheme/blog.css`.
+Back in your `theme` folder, create a `static` directory and in it put a CSS stylesheet for your blog. Feel free to add CSS classes to any of the elements in the template to make styling easier. All files in this static directory will be accessible through the path `/themes/themeName/...` so a file called `base.css` in the static directory could be found at `/themes/mytheme/base.css`.
+
+In your wrapper template put in something like:
+
+```
+  <link rel="stylesheet" href="/themes/{{iris_theme}}/base.css">
+```
+
+to reference this file. Note the `{{iris_theme}}` helper variable. This isn't needed as it simply substitutes out to your theme name (`mytheme` in this case) but it could be useful if you were using the same template for multiple themes.
 
