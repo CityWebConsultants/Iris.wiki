@@ -6,7 +6,7 @@ A theme in Iris is a list of templates and static files such as images, styleshe
 
 We're going to call our theme `mytheme` but you can call it whatever you want, just swap out `mytheme` for your theme's name in this tutorial.
 
-### The theme directory and the `.iris.theme` file
+## The theme directory and the `.iris.theme` file
 
 Navigate to your site's directory (`/home/sites/mysite`) and create a new folder called `themes` if there isn't already one there. Inside the `themes` folder create a folder called `mytheme` and inside that create a file called `mytheme.iris.theme`. This is a JSON file that will hold configuration information about your theme.
 
@@ -22,23 +22,23 @@ In `mytheme.iris.theme` write the following:
 
 ```
 
-### Enabling the theme
+## Enabling the theme
 
 This theme won't do much at the moment but let's enable it to get it working. Head over to the `themes` tab in the admin toolbar and enable `My theme` in the list. Only one theme can be enabled at a time.
 
-### Adding templates to your theme
+## Adding templates to your theme
 
 Iris reads HTML templates which can contain special embed and template codes using its own template language found in `[[[ ]]]` embeds and Handlebars. This guide will not cover the full workings of Handlebars or the template system. If you want more information [read the theme and template system guide](https://github.com/CityWebConsultants/Iris/wiki/Theme-and-template-system).
 
-#### Creating a template folder and our first templates
+### Creating a template folder and our first templates
 
 Add a folder called `templates` into your theme folder. This can have as many subfolders as you like and will contain all your theme's templates.
 
-##### How template naming works
+#### How template naming works
 
 Iris templates are HTML files named using a list of double underscore `__` separated names. When Iris is asked to look up a template it is generally passed two sets of parameters, one for the wrapper template and one for the inner content template.
 
-##### Making a wrapper template
+#### Making a wrapper template
 
 Let's start with wrapper template.
 
@@ -67,7 +67,7 @@ Here's an example. Don't worry about understanding the `{{current.title}}` for n
 
 ```
 
-##### Making a template for your blog entity type
+#### Making a template for your blog entity type
 
 How you have a wrapper template you'll need something to put inside it (this will be slotted into the `[[[MAINCONTENT]]]` variable in the wrapper.
 
@@ -82,7 +82,7 @@ We don't want to create a new template for every blog so create a template file 
 
 ```
 
-#### The `current` Handlebars variable
+### The `current` Handlebars variable
 
 The current Handlebars variable contains all the fields of the current entity you are viewing (if you're viewing an entity through its path).  `{{current.title}}` gives you the `title` field you created earlier for example. `{{{current.body}}}` is wrapped in three, rather than two, sets of Handlebars curly brackets because it contains HTML. Refer to the Handlebars documentation for more information about this.
 
