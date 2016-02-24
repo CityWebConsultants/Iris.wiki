@@ -58,7 +58,7 @@ When asked to look for a wrapper template for an entity the Iris system is passe
 
 We probably only need one wrapper for our site so make a file in the templates directory called `html.html`. This should be the outer HTML of the page with a special `[[[MAINCONTENT]]]` variable inside the template which is where the inner template content will go.
 
-Here's an example. Don't worry about understanding the `{{current.title}}`` for now, we'll get on to that soon. `[[[tags headTags]]]` will automatically insert any JavaScript, meta or CSS tags provided by Iris modules.
+Here's an example. Don't worry about understanding the `{{current.title}}` for now, we'll get on to that soon. `[[[tags headTags]]]` will automatically insert any JavaScript, meta or CSS tags provided by Iris modules.
 
 ```HTML
 <!doctype HTML>
