@@ -14,7 +14,11 @@ This wiki will contain information about setting up Iris and extending it.
 
 After following the instructions in [Setting up an Iris site](Setting-up-an-Iris-site) you can use these guides to see the types of sites and applications that Iris can be used for.
 
---
+### Making a blog site
+
+[Part 1 - Entities, entity types and permissions](Making-a-blog---part-1---Entities,-entity-types-&-permissions)
+[Part 2 - Making a theme](Making-a-blog---part-2---Making-a-theme)
+[Part 3 - Making a sidebar of past blogs using entity embeds](Making-a-blog---part-3---Adding-a-sidebar-of-past-blogs-using-entity-embeds)
 
 ## System and API documentation
 
