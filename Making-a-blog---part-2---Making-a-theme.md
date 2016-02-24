@@ -56,7 +56,7 @@ When asked to look for a wrapper template for an entity the Iris system is passe
 * If it can't find that it looks for a template wrapper file for all blog entries `html__blog.html`.
 * If it can't find that it'll fall back to look for `html.html` the general top level wrapper.
 
-We probably only need one wrapper for our site so make a file in the templates directory called `html.html`. This should be the outer HTML of the page with a special [[[MAINCONTENT]]] variable inside the template which is where the inner template content will go.
+We probably only need one wrapper for our site so make a file in the templates directory called `html.html`. This should be the outer HTML of the page with a special `[[[MAINCONTENT]]]` variable inside the template which is where the inner template content will go.
 
 Here's an example. Don't worry about understanding the `{{current.title}}`` for now, we'll get on to that soon.
 
@@ -74,4 +74,10 @@ Here's an example. Don't worry about understanding the `{{current.title}}`` for 
 
 ```
 
- 
+##### Making a template for your blog entity type
+
+How you have a wrapper template you'll need something to put inside it (this will be slotted into the `[[[MAINCONTENT]]]` variable in the wrapper.
+
+Template lookup for inner templates works the same as the wrapper ones. The lookup words it gets passed are the entity type and the entity ID.  So it'll look for `blog_1.html` followed by `blog.html`.
+
+We don't want to create a new template for every blog so create a template file called `blog.html` and in it put the following
