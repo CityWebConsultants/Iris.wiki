@@ -24,3 +24,7 @@ In the second tutorial you created a `mytheme.iris.theme` file with this configu
 ```
 
 The regions section of this lists which regions are available to your theme.
+
+## Add the footer region to your theme's template
+
+Head over to your wrapper template and add in `[[[region footer]]]` somewhere in the foot of the template after the `[[[MAINCONTENT]]]` embed. Put it inside a `<footer>` HTML element if you want.
