@@ -34,7 +34,7 @@ It takes one parameter which is the double-underscore separated list of lookup w
 
 Create a file called `sidebar__blog.html` (`sidebar.html` would work too but let's be more specific). Put some placeholder HTML in it to test it works and refresh your page blog's page. You should see the content embedded in the `#sidebar` container you made above.
 
-## Using entity embeds to fetch all blog entities into one place
+## Using entity embeds to fetch all blog entities into the sidebar
 
 We're going to use Iris's entity fetch system to fetch a list of blogs linked to the blog entry. In your `sidebar__blog.html` file put in the following code:
 
@@ -54,3 +54,11 @@ We're going to use Iris's entity fetch system to fetch a list of blogs linked to
 {{/if}}
 
 ```
+
+Let's step through this line by line.
+
+* `[[[entity blog,blogList]]]` fetches entities of type blog into a variable called blogList. This variable is then made available to Handlebars. All entity permissions and formatting functions are run through on the server side so you'll never show something you don't want the user to see here.
+* The `{{#if blogList}}` wrapper checks if there are any entities in the blogList. If there aren't you don't want to show the "list of blogs" header so that's wrapped inside this condition.
+* The each block uses Handlebars to loop over all the blog entities in the blogList variable and put their title and link into an HTML list.
+
+Entity embeds can do much more than simply fetch all entities of a type. You can sort, filter, limit and offset the queries, all inline in `[[[entity ...]]]` embeds. [Read the entity fetch documentation for more information](https://github.com/CityWebConsultants/Iris/wiki/Entity-system#entity-fetch-embeds).
