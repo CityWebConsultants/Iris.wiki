@@ -93,3 +93,10 @@ We don't want to create a new template for every blog so create a template file 
 #### The `current` Handlebars variable
 
 The current Handlebars variable contains all the fields of the current entity you are viewing (if you're viewing an entity through its path).  `{{current.title}}` gives you the `title` field you created earlier for example. `{{{current.body}}}` is wrapped in three, rather than two, sets of Handlebars curly brackets because it contains HTML. Refer to the Handlebars documentation for more information about this.
+
+### Adding stylesheets and other static client side files
+
+If you head over to `/my-first-blog` it should have now be using your templates. Let's add a stylesheet to make it look a bit nicer.
+
+Back in your `theme` folder, create a `static` directory and in it put a CSS stylesheet for your blog. Feel free to add CSS classes to any of the elements in the template to make styling easier. All files in this static directory will be accessible through the path `/themes/themeName/...` so a file called `blog.css` in the static directory could be found at `/themes/mytheme/blog.css`.
+
