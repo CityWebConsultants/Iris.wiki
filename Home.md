@@ -19,6 +19,7 @@ After following the instructions in [Setting up an Iris site](Setting-up-an-Iris
 * [Part 1 - Entities, entity types and permissions](Making-a-blog---part-1---Entities,-entity-types-&-permissions)
 * [Part 2 - Making a theme](Making-a-blog---part-2---Making-a-theme)
 * [Part 3 - Making a sidebar of past blogs using entity embeds and template includes](Making-a-blog---part-3---Adding-a-sidebar-of-past-blogs-using-entity-embeds-and-template-includes)
+* [Part 4 - Making-a-blog---part-4---Using-blocks-and-regions](Making-a-blog---part-4---Using-blocks-and-regions)
 
 ## System and API documentation
 
