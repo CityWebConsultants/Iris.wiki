@@ -19,3 +19,27 @@ Put the following simple config inside `microblog.iris.module`:
 
 
 ```
+
+You could go over to the modules administration page and enable this module straight away but it won't do anything at the moment. Let's add another file to get started. Add a `microblog.js` file to the root of your `microblog` directory. This needs to be named the same thing as your directory so make sure you change this if you change the name of the directory.
+
+## Making server side changes to a module
+
+The `microblog.js` file is run on the server side and, because of how node.js works, will need a server restart every time it is changed. The admin toolbar provides a quick `restart` form for this. Don't worry, Iris keeps all sessions active so you won't be logged out when you restart.
+
+## Enable the module and add a route
+
+Go to the modules page in the admin toolbar and find your new `microblog` module. Enable it. The server will restart automatically and your module will run/initialise any code in `microblog.js`.
+
+Let's add some code to `microblog.js` to make it actually do something.
+
+Let's make the home page of the site show a template where you'll show your microblogging application.
+
+In `microblog.js` add a route by using the iris.route function. If you've ever used Express.js this is simply a wrapper around Express routes with a few extra parameters. If it's all new to you, don't worry! The page request will be an HTTP GET request so we're going to use `iris.route.get`.
+
+Put the following code into `microblog.js`:
+
+```javascript
+
+
+
+```
