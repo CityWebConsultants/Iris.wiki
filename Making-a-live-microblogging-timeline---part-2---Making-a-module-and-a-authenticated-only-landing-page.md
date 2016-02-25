@@ -42,9 +42,15 @@ Put the following code into `microblog.js`:
 
 iris.route.get("/", function (req, res) {
 
-  iris.modules.frontend.globals.parseTemplateFile(["microblog"], ['html'], {}, req.authPass, req).then(function (template) {
+  iris.modules.frontend.globals.parseTemplateFile(["microblog"], ['html'], {}, req.authPass, req).then(function (success) {
 
-    res.send(template)
+    res.send(success)
+
+  }, function (fail) {
+
+    iris.log("error", fail);
+
+    res.status(500).send("Something went wrong");
 
   })
 
@@ -64,4 +70,5 @@ Let's step through what this is doing.
  * The `authPass` of the user making the request (this is stored in `req.authPass` for you to use) - it contains things like roles and the user's ID.
  * The `req` object itself. The template itself reads this to get things like the url. It's optional but is good to send through.
 * `iris.modules.frontend.globals.parseTemplateFile` returns a JavaScript promise (the `.then` part and function) that gets the returned HTML from the template once it's passed.
-* Finally the `res.send(template)` sends the returned template.
+* The `res.send(template)` sends the returned template.
+* The fail handler after the first promise handler is what happens when the template isn't found or something goes wrong with the template. It's not essential but you should put this in to actually finish the request with an error if something goes wrong. We're ending it with a HTTP status of 500 (Internal server error) and a message. We're also using `iris.log` to save an error message about this to the logs page. This will be helpful for debugging errors.
