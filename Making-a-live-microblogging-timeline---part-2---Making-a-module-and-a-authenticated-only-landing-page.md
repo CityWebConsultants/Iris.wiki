@@ -72,3 +72,16 @@ Let's step through what this is doing.
 * `iris.modules.frontend.globals.parseTemplateFile` returns a JavaScript promise (the `.then` part and function) that gets the returned HTML from the template once it's passed.
 * The `res.send(template)` sends the returned template.
 * The fail handler after the first promise handler is what happens when the template isn't found or something goes wrong with the template. It's not essential but you should put this in to actually finish the request with an error if something goes wrong. We're ending it with a HTTP status of 500 (Internal server error) and a message. We're also using `iris.log` to save an error message about this to the logs page. This will be helpful for debugging errors.
+
+Restart the server to activate the route.
+
+## Add a template to your module
+
+You've made a route but there's no file called `microblog.html` anywhere so it will fail. Let's fix that.
+
+In your module's directory create a folder called `templates` and in it put a file called `microblog.html`. Put `hello world` inside it just to have something to see that it works. You don't have to restart your server when making changes to template files so simply visit the home url of your site and you should see whatever you put in `microblog.html`.
+
+Any templates in an enabled module's templates folder will be added to Iris's theme lookup. You could overwrite `microblog.html` by putting a file with the same name in an active theme, allowing people to override the template created by your module.
+
+
+
