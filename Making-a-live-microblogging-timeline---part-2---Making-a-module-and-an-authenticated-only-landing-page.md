@@ -83,5 +83,19 @@ In your module's directory create a folder called `templates` and in it put a fi
 
 Any templates in an enabled module's templates folder will be added to Iris's theme lookup. You could overwrite `microblog.html` by putting a file with the same name in an active theme, allowing people to override the template created by your module.
 
+### Creating a permission so that only authenticated users can see the page
 
+We want only logged in users to be able to see our microblogging site so let's restrict the route to a specific permission.
+
+Let's first create a new permission by using the `auth` module's `registerPermission` function.
+
+```JavaScript
+
+iris.modules.auth.globals.registerPermission("can microblog", "microblog");
+
+```
+
+The first parameter to this is the name of the permission. The second is an optional category.
+
+Add the above code to `microblog.js` and restart the server.
 
