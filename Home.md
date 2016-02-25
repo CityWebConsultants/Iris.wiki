@@ -21,6 +21,10 @@ After following the instructions in [Setting up an Iris site](Setting-up-an-Iris
 * [Part 3 - Making a sidebar of past blogs using entity embeds and template includes](Making-a-blog---part-3---Adding-a-sidebar-of-past-blogs-using-entity-embeds-and-template-includes)
 * [Part 4 - Using blocks and regions](Making-a-blog---part-4---Using-blocks-and-regions)
 
+### Making a live, multi-user microblogging timeline
+
+* [Part 1 - Creating users and extending the user entity type](Making-a-live-microblogging-timeline---part-1---Extending-the-users-entity-type)
+
 ## System and API documentation
 
 * [Setting up an Iris site](Setting-up-an-Iris-site)
