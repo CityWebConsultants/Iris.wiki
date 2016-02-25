@@ -23,3 +23,4 @@ Add a `display name` field of type `Textfield`.
 
 ## Create some users
 
+Now you've got all the user entity fields you need, go to the `entities` page in `structure` and create some users to post to your timeline.
