@@ -17,3 +17,9 @@ Log in as an administrator on your site and enable the following modules:
 
 To make our microblogging site a bit more fun we're going to add some fields to the user entity type. Go to the `entities` page in the `structure` tab in the admin menu and press `manage fields` on the user entity type in the table.
 
+First add an `avatar` field of type `file` to your entity. Make sure its permissions are set so both `anonymous` and `authenticated` users can see it.
+
+Add a `display name` field of type `Textfield`.
+
+## Create some users
+
