@@ -24,6 +24,7 @@ After following the instructions in [Setting up an Iris site](Setting-up-an-Iris
 ### Making a live, multi-user microblogging timeline
 
 * [Part 1 - Creating users and extending the user entity type](Making-a-live-microblogging-timeline---part-1---Extending-the-users-entity-type)
+* [Part 2 - Making a module, custom route and registering permissions](Making-a-live-microblogging-timeline---part-2---Making-a-module-and-an-authenticated-only-landing-page)
 
 ## System and API documentation
 
