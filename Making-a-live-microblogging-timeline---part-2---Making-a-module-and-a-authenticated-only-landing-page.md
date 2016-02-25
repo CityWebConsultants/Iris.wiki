@@ -40,6 +40,26 @@ Put the following code into `microblog.js`:
 
 ```javascript
 
+iris.route.get("/", function (req, res) {
 
+  iris.modules.frontend.globals.parseTemplateFile(["microblog"], ['html'], {}, req.authPass, req).then(function (success) {
+
+    res.send(success)
+
+  })
+
+})
 
 ```
+
+Let's step through what this is doing.
+
+* `iris.route.get` is the HTTP handler
+* The path `"/"` , used as the first parameter is the path you want to attach the route to, in this case the site's home page.
+* The function is the Express HTTP callback function for the route. It gets two parameters, `req` which contains information about the request that has come in and `res` which is the response you're going to be sending back.
+* `iris.modules.frontend.globals.parseTemplateFile` is a function in the Iris `frontend` module that allows you to get a template and parse it through the Iris rendering system. It takes five parameters.
+ * An array of which words to search for in the template name. `microblog` means it will just search for `microblog.html`.
+ * An array of which words to search for in the wrapper template name. `HTML` will do. This will find `html.html`.
+ * Any parameters you want to pass through to the template. None in this case.
+ * The authPass of the user making the request (this is stored in `req.authPass` for you to use) - it contains things like roles and the user's ID.
+ * The `req` object itself. The template itself reads this to get things like the url. It's optional but is good to send through.
