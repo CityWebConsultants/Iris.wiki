@@ -25,6 +25,7 @@ After following the instructions in [Setting up an Iris site](Setting-up-an-Iris
 
 * [Part 1 - Creating users and extending the user entity type](Making-a-live-microblogging-timeline---part-1---Extending-the-users-entity-type)
 * [Part 2 - Making a module, custom route and registering permissions](Making-a-live-microblogging-timeline---part-2---Making-a-module-and-an-authenticated-only-landing-page)
+* [Part 3 - Defining an entity type in a module and adding a form to post microblogs](Making-a-live-microblogging-timeline---part-3---Defining-an-entity-type-in-a-module-and-adding-a-form-to-post-microblogs)
 
 ## System and API documentation
 
