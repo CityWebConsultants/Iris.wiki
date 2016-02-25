@@ -1,6 +1,6 @@
 ## Objective
 
-In this tutorial you'll create an Iris module for your microblogging application that serves a page that only authenticated users can access and adds a `message` entity type programatically.
+In this tutorial you'll create an Iris module for your microblogging application that serves a page that only authenticated users can access.
 
 ## Make a module
 
@@ -85,6 +85,8 @@ Any templates in an enabled module's templates folder will be added to Iris's th
 
 ### Creating a permission so that only authenticated users can see the page
 
+#### Registering the permission
+
 We want only logged in users to be able to see our microblogging site so let's restrict the route to a specific permission.
 
 Let's first create a new permission by using the `auth` module's `registerPermission` function.
@@ -98,4 +100,43 @@ iris.modules.auth.globals.registerPermission("can microblog", "microblog");
 The first parameter to this is the name of the permission. The second is an optional category.
 
 Add the above code to `microblog.js` and restart the server.
+
+Once the server has restarted go to `permissions` over in the `user` tab of the admin toolbar. Find your permission and tick the box that says `authenticated`.
+
+#### Adding the permission to the route
+
+Iris routes have an optional options object that allows you to do things like permissions and add routes to menus. Inside the route we created add an object after the first path parameter (the `"/"`). Inside it add a permissions property and give it an array containing the string `"can microblog"`.
+
+It should now look like:
+
+```javascript
+
+iris.route.get("/", {
+  permissions: ["can microblog"]
+}, function (req, res) {
+
+  iris.modules.frontend.globals.parseTemplateFile(["microblog"], ['html'], {}, req.authPass, req).then(function (success) {
+
+    res.send(success)
+
+  }, function (fail) {
+
+    iris.log("error", fail);
+
+    res.status(500).send("Something went wrong");
+
+  })
+
+})
+
+```
+
+Save `microblog.js`, restart the server and try to access the page as an anonymous user. You should see an access denied page with a login form. You can make this nicer by adding a `403.html` template to a theme or your module's template folder.  If you want to do this include the code
+
+```
+[[[form login]]]
+```
+
+on the page so that the login form appears.
+
 
