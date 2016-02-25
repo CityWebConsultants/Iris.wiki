@@ -42,3 +42,27 @@ Restart the server and your module will automatically import the schema for use.
 ## Making a form to post blogs with
 
 You can now create blogs directly through the admin system but you probably don't want users to have to do that. Let's create a simple microblog creation form we can include in your template.
+
+### Hooking into the form system to render a form
+
+As soon as you enabled your module a server side object called `iris.modules.microblog` was automatically added to the system. We're going to use this to register a hook that tells the form system how to display your form.
+
+Here's the code for this:
+
+```javascript
+
+iris.modules.auth.globals.registerPermission("can microblog", "microblog");
+
+iris.modules.microblog.registerHook("hook_form_render_microblog", 0, function (thisHook, data) {
+
+  data.schema.content = {
+    type: "text"
+  }
+
+  thisHook.finish(true, data);
+
+
+});
+
+```
+
