@@ -42,9 +42,9 @@ Put the following code into `microblog.js`:
 
 iris.route.get("/", function (req, res) {
 
-  iris.modules.frontend.globals.parseTemplateFile(["microblog"], ['html'], {}, req.authPass, req).then(function (success) {
+  iris.modules.frontend.globals.parseTemplateFile(["microblog"], ['html'], {}, req.authPass, req).then(function (template) {
 
-    res.send(success)
+    res.send(template)
 
   })
 
@@ -61,5 +61,7 @@ Let's step through what this is doing.
  * An array of which words to search for in the template name. `microblog` means it will just search for `microblog.html`.
  * An array of which words to search for in the wrapper template name. `HTML` will do. This will find `html.html`.
  * Any parameters you want to pass through to the template. None in this case.
- * The authPass of the user making the request (this is stored in `req.authPass` for you to use) - it contains things like roles and the user's ID.
+ * The `authPass` of the user making the request (this is stored in `req.authPass` for you to use) - it contains things like roles and the user's ID.
  * The `req` object itself. The template itself reads this to get things like the url. It's optional but is good to send through.
+* `iris.modules.frontend.globals.parseTemplateFile` returns a JavaScript promise (the `.then` part and function) that gets the returned HTML from the template once it's passed.
+* Finally the `res.send(template)` sends the returned template.
