@@ -4,4 +4,16 @@ In this set of tutorials you're going to make a live-updating microblogging time
 
 Before you do this tutorial it'll be best to run through both [setting up an Iris site](Setting-up-an-Iris-site) and the [making a blog site tutorial](Making-a-blog---part-1---Entities,-entity-types-&-permissions).
 
+Before you start you should have an iris site set up, we're going to call it `mysite`, with an active theme (called `mytheme` in this tutorial).
+
 ## Enable some modules
+
+Log in as an administrator on your site and enable the following modules:
+
+* Entity UI
+* Permissions UI
+
+## Add an avatar and display name field to the user entity
+
+To make our microblogging site a bit more fun we're going to add some fields to the user entity type. Go to the `entities` page in the `structure` tab in the admin menu and press `manage fields` on the user entity type in the table.
+
