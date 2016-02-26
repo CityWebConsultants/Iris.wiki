@@ -31,6 +31,17 @@ variables.tags.headTags["jQuery"] = {
       rank: 0
     }
 
+Below is an example of added a css file inside a hook:
+
+thisHook.const.context.tags.headTags['cb-dropdown'] = {
+      type: "link",
+      attributes: {
+        "href": '/themes/' + iris.modules.frontend.globals.activeTheme.name + '/dropdown.css',
+        "rel" : "stylesheet"
+      },
+      rank: 0
+    }
+
 ```
 
 You can make a new tag container by adding it to the `tags` object of the context variables.
