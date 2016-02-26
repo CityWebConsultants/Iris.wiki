@@ -30,13 +30,13 @@ Here's our Angular HTML template code. Insert this into your template where you 
 
 {{{{iris_handlebars_ignore}}}}
 
-<ul ng-controller="iris-template" ng-iris-template="timeline">
+    <ul ng-controller="iris-template" ng-iris-template="timeline">
 
-<li ng-repeat="post in timeline">
-{{post.content}}
-</li>
+        <li ng-repeat="post in timeline">
+        {{post.content}}
+        </li>
 
-</ul>
+    </ul>
 
 {{{{/iris_handlebars_ignore}}}}
 
