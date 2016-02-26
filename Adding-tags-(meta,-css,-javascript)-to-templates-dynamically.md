@@ -10,7 +10,7 @@ Iris modules, particularly those who do things on the client side, may need Java
 
 Tags are registered by being placed in categories.
 
-Use the [[[tags __]]] iris embed code in your theme to put in tags placed in named tag categories.
+Use the `[[[tags __]]]` iris embed code in your theme to put in tags placed in named tag categories.
 
 Out of the box Iris comes with the following two tags categories.
 
@@ -52,4 +52,4 @@ If you wish to exclude a tag from a container, use a - sign followed by the name
 
 This is useful when you have, for example, already included jQuery on a page and don't want to use the one provided by a module.
 
-[[[tags headTags,-jQuery]]]
+`[[[tags headTags,-jQuery]]]`
