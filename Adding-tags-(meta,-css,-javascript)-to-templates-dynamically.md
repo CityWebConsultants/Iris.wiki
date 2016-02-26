@@ -31,7 +31,7 @@ variables.tags.headTags["jQuery"] = {
       rank: 0
     }
 
-Below is an example of added a css file inside a hook:
+// Below is an example of added a css file inside a hook
 
 thisHook.const.context.tags.headTags['cb-dropdown'] = {
       type: "link",
