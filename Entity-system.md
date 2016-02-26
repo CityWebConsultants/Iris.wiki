@@ -342,7 +342,8 @@ For example:
 </li>
 
 </ul>
-{{{{iris_handlebars_ignore}}}}
+
+{{{{/iris_handlebars_ignore}}}}
 
 ```
 
