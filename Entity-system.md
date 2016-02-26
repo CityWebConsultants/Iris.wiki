@@ -325,15 +325,15 @@ If you include the client side socket.io library on your page, whenever this ent
 
 Enabling the Angular Live Load module will allow you to use angular.js templating for entities that automatically updates on database changes.
 
-You will need to include Angular.js and the Angular Live Load client file over at __/modules/angular_live_load/angular_live_load_client.js__
-
-As Angular template notation clashes with handlebars, this module uses double ## symbols as a template delimiter.
+As Angular template notation clashes with handlebars, you will need to wrap your Angular templates in an `{{{{iris_handlebars_ignore}}}}` when using it on an Iris site.
 
 Use HTML elements running "iris-template" controllers and ng-template attributes to load a specific entity fetch variable.
 
 For example:
 
 ```HTML
+
+{{{{iris_handlebars_ignore}}}}
 
 <ul ng-controller="iris-template" ng-iris-template="myVariable">
 
@@ -342,7 +342,7 @@ For example:
 </li>
 
 </ul>
-
+{{{{iris_handlebars_ignore}}}}
 
 ```
 
