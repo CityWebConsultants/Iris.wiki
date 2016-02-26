@@ -29,32 +29,25 @@ This can be overridden by a theme or module (for more information look at the te
 
 The menu template lookup also takes an additional parameter of the menu name so you can create a template for a specific menu using menu_menuname.html
 
-### Registering and populating a menu in code
+### Registering and populating a menu in code for a custom route
 
-The menu module provides `registerMenu` and `registerMenuLink` functions that allow modules to create menus and add links to them.
+When defining a custom Express route in code using `iris.route` you can add it to a menu by passing through a `menu` object to the route's options. [See routing system documentation for more information](Routing-system).
 
-Links may be added to the top level of a menu, or nested under an existing link as a submenu. Links are attached to a parent link based on the **URL path** of the parent link.
-
-`registerMenu` takes the (internally used) name of the menu to create.
-
-```javascript
-// Create a new menu called "people"
-
-iris.modules.menu.globals.registerMenu("people");
-```
-
-`registerMenuLink` takes the following parameters
-
-* the name of the menu to add this link to
-* (optional) the URL path of the **parent link** if adding a submenu
-* the URL path that this link should point to
-* the title of the link
-* the weight of the menu item; lower weights are sorted higher in the menu when rendering
+The only required parameter is `menuName` for the name of the menu (registered automatically as soon as a link is created for it). It makes sense to also include a `title` for where the menu is displayed. `parent` is used for when the menu item is a child of another item in the menu. Write in the path of this parent. An optional `path` parameter will let you use a custom path for the menu (it defaults to the path of the route).
 
 As an example:
 
 ```javascript
-// Add "John Smith" to the people menu
+iris.route.get("/admin/structure", {
+  "menu": [{
+    menuName: "admin_toolbar",
+    parent: "/admin",
+    title: "Structure"
+  }]
+}, function (req, res) {
 
-iris.modules.menu.globals.registerMenuLink('people', null, '/profiles/jsmith', 'John Smith', 1);
+  // Logic for your route
+
+});
+
 ```
