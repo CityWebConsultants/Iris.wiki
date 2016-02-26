@@ -10,6 +10,36 @@ The Angular live load module uses `angular.js` and `socket.io` to live update en
 
 The Iris entity fetch embed system can be used to quickly load in some entities (with specific filters and sorts if needed) while checking things like the permission system to see if they can be viewed.
 
-Put `[[[entity microblog,timeline]]]` somewhere in your template. Below the form makes sense.
+Put `[[[entity microblog,timeline,null,null,eid|desc]]]` somewhere in your template. Below the form makes sense.
 
-This will load any microblog entities into the `timeline` template variable. We could use Handlebars to render this (and you could use this as a JavaScript-less fallback), but as we want it to live update we're going to jump straight into using an Angular template.
+This will load any microblog entities into the `timeline` template variable. The second and third parameters are used for filtering and limiting but are not needed here so just pass null. The final parameter is the sort which we're going to want to reverse from the normal ascending entity ID order to make the newest ones appear first.
+
+We could use Handlebars to render the `timeline` variable (and you could use this as a JavaScript-less fallback), but as we want it to live update we're going to jump straight into using an Angular template.
+
+## Putting in the Angular code and escaping Angular's curly brackets so they don't clash with Handlebars
+
+Angular uses curly brackets for templating. Unfortunately, so does Handlebars. You could get around this by registering custom delimeters to use instead of `{{` but it's better to just wrap everything in the `{{{{iris_handlebars_ignore}}}}` helper that ignores anything within it. That way you can use Angular as Angular was intended, with curly brackets.
+
+Here's our Angular HTML template code. Insert this into your template where you want the timeline to go. We've also included the entity embed and the form in case you haven't already included them. It'll give you a nice picture of the full template (remember you still need a wrapper `html.html` template to load in the scripts needed for the page to work.
+
+```HTML
+
+[[[form microblog]]]
+
+[[[entity microblog,timeline,null,null,eid|desc]]]
+
+{{{{iris_handlebars_ignore}}}}
+
+<ul ng-controller="iris-template" ng-iris-template="timeline">
+
+<li ng-repeat="post in timeline">
+{{post.content}}
+</li>
+
+</ul>
+
+{{{{/iris_handlebars_ignore}}}}
+
+
+```
+
