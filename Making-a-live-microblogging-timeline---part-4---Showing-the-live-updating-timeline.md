@@ -43,3 +43,10 @@ Here's our Angular HTML template code. Insert this into your template where you 
 
 ```
 
+Done! You've got a live updating timeline (any post you make will automatically update on other people's browsers without them needing to refresh the page).
+
+Let's go through what's happening in the Angular template.
+
+The `ng-controller="iris-template"` attribute is used to tell Angular that we're using the `angular_live_load` module's entity template loader. `ng-iris-template="timeline"` tells this element to use the `timeline` variable we're using.
+
+The rest is just a simple Angular repeat of all the timeline posts listing their content. Look at the Angular.js documentation for more information on templating. The `timeline` scope variable will automatically be updated every time a new microblog is added so the timeline will live update.
