@@ -338,7 +338,7 @@ For example:
 <ul ng-controller="iris-template" ng-iris-template="myVariable">
 
 <li ng-repeat="page in data">
-##page.title##
+{{page.title}}
 </li>
 
 </ul>
