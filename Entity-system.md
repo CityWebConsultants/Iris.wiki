@@ -99,7 +99,7 @@ iris.modules.entityUI.registerHook("hook_form_render_field_settings__select", 0,
     }
   }
 
-  thisHook.finish(true, data);
+  thisHook.pass(data);
 
 });
 
@@ -109,10 +109,10 @@ Complete schema objects, once saved and in use on the system, are also accessibl
 
 ### Changing how a field form is displayed
 
-To change the way the entity edit form displays all fields of a type (though this can be overridden by more specific field form widgets - see below) use the hook_entity_field_fieldType_form . This gets two values in its thisHook constants object:
+To change the way the entity edit form displays all fields of a type (though this can be overridden by more specific field form widgets - see below) use the hook_entity_field_fieldType_form . This gets two values in its thisHook context object:
 
-* `thishook.const.value` - The value of the field if already set (say on an entity edit form)
-* `thisHook.const.fieldSettings` - The settings saved for the field on that entity type, defined using `hook_form_render_field_settings`.
+* `thishook.context.value` - The value of the field if already set (say on an entity edit form)
+* `thisHook.context.fieldSettings` - The settings saved for the field on that entity type, defined using `hook_form_render_field_settings`.
 
 Here's an example from the select field:
 
@@ -120,8 +120,8 @@ Here's an example from the select field:
 
 iris.modules.entity.registerHook("hook_entity_field_fieldType_form__select", 0, function (thisHook, data) {
 
-  var value = thisHook.const.value;
-  var fieldSettings = thisHook.const.fieldSettings;
+  var value = thisHook.context.value;
+  var fieldSettings = thisHook.context.fieldSettings;
 
   data = {
     "type": "text",
@@ -131,7 +131,7 @@ iris.modules.entity.registerHook("hook_entity_field_fieldType_form__select", 0, 
     "enum": fieldSettings.settings.options
   }
 
-  thisHook.finish(true, data);
+  thisHook.pass(data);
 
 });
 
