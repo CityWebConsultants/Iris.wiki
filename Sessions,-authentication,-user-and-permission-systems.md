@@ -55,7 +55,7 @@ iris.modules.mymodule.registerHook("my_custom_hook", 0, function(thisHook, data)
 
   console.log(thisHook.authPass);
 
-  thisHook.finish(true, data);
+  thisHook.pass(data);
 
 }
 
@@ -81,7 +81,7 @@ iris.modules.auth.globals.userList["1"].getAuthPass().then(function (authPass) {
 
 ## Extending the authPass object using `hook_auth_authpass`
 
-To extend the authPass object (add extra roles etc) you can use the `hook_auth_authpass` hook. The hook receives the HTTP request object in its thisHook.const object so you can read things like cookies or the requested url.
+To extend the authPass object (add extra roles etc) you can use the `hook_auth_authpass` hook. The hook receives the HTTP request object in its thisHook.context object so you can read things like cookies or the requested url.
 
 An example:
 
@@ -93,7 +93,7 @@ iris.modules.mymodule.registerHook('hook_auth_authpass', 0, function(thisHook, a
    authpass.roles.push("superuser");
   }
 
-  thisHook.finish(true, authPass);
+  thisHook.pass(authPass);
 
 })
 
