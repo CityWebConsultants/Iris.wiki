@@ -60,14 +60,14 @@ Use `hook_form_render_blockForm_YOURBLOCKTYPE` to set/alter a form used for the 
 
 iris.modules.lists.registerHook("hook_block_render", 0, function (thisHook, data) {
 
-  var config = thisHook.const.config;
-  var type = thisHook.const.type;
+  var config = thisHook.context.config;
+  var type = thisHook.context.type;
 
 // Do something 
 
 data = "" // HTML you want to return for the block.
 
-thisHook.finish(true, data);  
+thisHook.pass(data);  
 
 ```
 
