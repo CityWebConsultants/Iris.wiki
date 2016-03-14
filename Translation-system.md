@@ -7,6 +7,8 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+* Please note that this API is likely to change as Iris' own translation system is being replaced by a readily made, more flexible one.
+
 Iris comes with a translation system that allows text strings to be altered when they are displayed to a user depending on context such as the user's language.
 
 Language doesn't have to mean a national language. It can be anything that changes the format of how text is written out. A site might want to, for example, change the tone of a system message using the translation system.
@@ -21,13 +23,13 @@ To change this depending on circumstance use `hook_auth_authpass` to set the use
 
 iris.modules.mymodule.registerHook('hook_auth_authpass', 0, function(thisHook, authPass){
 
-  if(thisHook.const.req.url.indexOf("/cz/") !== -1){
+  if(thisHook.context.req.url.indexOf("/cz/") !== -1){
 
     authpass.language = "cz"    
 
   } 
 
-  thisHook.finish(true, authPass);
+  thisHook.pass(authPass);
 
 })
 ```
