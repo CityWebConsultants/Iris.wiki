@@ -57,7 +57,7 @@ iris.modules.microblog.registerHook("hook_form_render_microblog", 0, function (t
     type: "text"
   }
 
-  thisHook.finish(true, data);
+  thisHook.pass(data);
 
 
 });
@@ -84,10 +84,10 @@ iris.modules.microblog.registerHook("hook_form_submit_microblog", 0, function (t
 
   iris.hook("hook_entity_create", thisHook.authPass, {
     entityType: "microblog",
-    content: thisHook.const.params.content
+    content: thisHook.context.params.content
   }).then(function (success) {
 
-    thisHook.finish(true, data);
+    thisHook.pass(data);
 
   })
 
@@ -99,9 +99,9 @@ This hook `hook_form_submit_microblog` is similar to the other hook, but inside 
 
 * The hook being called, `hook_entity_create`
 * The authPass of the user that the hook should be called with. This does things like check permissions (see if people are actually allowed to add microblogs) and add the right author to the created entity.
-* An object of properties to be passed through to the hook, in this case the content of the submitted form's content form field, stored with the rest of the fields if any exist in `thisHook.const.params` and the `entityType` being created, in this case `microblog`.
+* An object of properties to be passed through to the hook, in this case the content of the submitted form's content form field, stored with the rest of the fields if any exist in `thisHook.context.params` and the `entityType` being created, in this case `microblog`.
 
-Once this hook succeeds the hook can be marked as done, i.e the form submission is complete. Use `thisHook.finish(true, data)` for this, passing a data object along (we've not used this this time but it could be useful for other hooks to use in future extensions).
+Once this hook succeeds the hook can be marked as done, i.e the form submission is complete. Use `thisHook.pass(data)` for this, passing a data object along (we've not used this this time but it could be useful for other hooks to use in future extensions).
 
 Restart the server to register these form handlers.
 
