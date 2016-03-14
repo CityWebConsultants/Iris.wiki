@@ -7,7 +7,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-*Please note that this transaltion API is likely to change as Iris' own translation system is being replaced by a readily made, more flexible one.*
+*Please note that this transaltion API is likely to change as Iris' own translation system is being replaced by an existing NPM module that is more flexible*
 
 Iris comes with a translation system that allows text strings to be altered when they are displayed to a user depending on context such as the user's language.
 
