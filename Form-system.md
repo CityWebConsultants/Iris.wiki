@@ -28,7 +28,7 @@ iris.modules.myModule.registerHook("hook_form_render_myForm", 0, function(thisHo
 
   }
 
-  thisHook.finish(true,data)
+  thisHook.pass(data)
 
 })
 
@@ -59,15 +59,15 @@ Additional parameters can also be passed through which are available in the this
 
 ### Registering a submit handler
 
-The hook_form_submit_FORMNAME hook can be used to register an action. Its optional data object is a function that acts on the express res object and returns a url to redirect to. Parameters from the form are stored in thisHook.const.params
+The hook_form_submit_FORMNAME hook can be used to register an action. Its optional data object is a function that acts on the express res object and returns a url to redirect to. Parameters from the form are stored in thisHook.context.params
 
 ``` JavaScript
 
 iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
 
-  // Do something with the form data stored in thisHook.const.params
+  // Do something with the form data stored in thisHook.context.params
 
-  thisHook.finish(true, function(res) {
+  thisHook.pass(function(res) {
 
     res.send("/home")
 
@@ -95,7 +95,7 @@ iris.modules.myModule.registerHook("hook_form_render_myForm", 1, function(thisHo
 
   }
 
-  thisHook.finish(true,data)
+  thisHook.pass(true)
 
 });
 ```
@@ -111,9 +111,9 @@ Say we would like to count submissions of myForm:
 
 iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
 
-  thisHook.finish(true, function(res) {
+  thisHook.pass(function(res) {
 
-    iris.myModule.globals.myFormSubmissions.push(thisHook.const.params);
+    iris.myModule.globals.myFormSubmissions.push(thisHook.context.params);
 
   })
 
