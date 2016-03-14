@@ -68,7 +68,7 @@ var route = iris.findRoute("/hello");
 
 The `hook_request_intercept` hook fires as soon as any request hits the system. You can optionally use it to act on every request before it is passed through to the rest of the system, or perhaps stop it from being passed to the rest of the system.
 
-In its thisHook.const object it gets the full HTTP request and response objects.
+In its thisHook.context object it gets the full HTTP request and response objects.
 
 Here's an example for blocking certain IP addresses from accessing the site.
 
@@ -82,19 +82,19 @@ iris.modules.blocklist.globals = {
 
 iris.modules.blocklist.registerHook("hook_request_intercept", 0, function (thisHook, data) {
 
-  var req = thisHook.const.req;
+  var req = thisHook.context.req;
 
   var ip = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
 
   if (iris.modules.blocklist.globals.blockedIPs.indexOf(ip) !== -1) {
 
-    iris.log("info", "Blocked IP " + ip + " tried to access url " + thisHook.const.req.url);
+    iris.log("info", "Blocked IP " + ip + " tried to access url " + thisHook.context.req.url);
 
-    thisHook.finish(false, "Blocked");
+    thisHook.fail("Blocked");
 
   } else {
 
-    thisHook.finish(true, data);
+    thisHook.pass(data);
 
   }
 
@@ -105,7 +105,7 @@ iris.modules.blocklist.registerHook("hook_request_intercept", 0, function (thisH
 
 ### Catching uncaught requests before they hit a 404 not found page with `hook_catch_request`
 
-The `hook_catch_request` hook fires if a request for a URL has passed through the whole system but has not been caught by any handler. In its thisHook.const object it gets the full HTTP request and response objects.
+The `hook_catch_request` hook fires if a request for a URL has passed through the whole system but has not been caught by any handler. In its thisHook.context object it gets the full HTTP request and response objects.
 
 The data object passed into the pass for this hook is a callback function (provided the request and response object as variables) that determines what happens to the request.
 
@@ -123,7 +123,7 @@ iris.modules.mymodule.registerHook("hook_catch_request", 0, function(thisHook, d
 
    }
 
- thisHook.finish(true, data);
+ thisHook.pass(data);
    
 }
 
