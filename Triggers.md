@@ -42,7 +42,7 @@ To trigger an event within an Iris module, run the Triggers module's triggerEven
 ```JavaScript
 
   iris.modules.triggers.globals.triggerEvent("page_visit", thisHook.authPass, {
-    "url": thisHook.const.req.url,
+    "url": thisHook.context.req.url,
     "userid": thisHook.authPass.userid,
     "roles": thisHook.authPass.roles.join(",")
   });
@@ -79,7 +79,7 @@ iris.modules.triggers.globals.registerAction("log", {
 
 Once an API action has been registered, if it is successfully triggered a hook fires passing in any parameters that have been passed to the action.
 
-__thisHook.const.params__ stores the parameters of the action.
+__thisHook.context.params__ stores the parameters of the action.
 
 The log action, for example, looks like this:
 
@@ -87,13 +87,13 @@ The log action, for example, looks like this:
 
 iris.modules.actions.registerHook("hook_action_log", 0, function (thisHook, data) {
 
-  iris.log(thisHook.const.params.level, thisHook.const.params.message)
+  iris.log(thisHook.context.params.level, thisHook.context.params.message)
 
-  thisHook.finish(true, data);
+  thisHook.pass(data);
 
 })
 
 
 ```
 
-As it is an ordinary hook (see the hook system documentaion), responses to actions can be chained into multiple actions.
+As it is an ordinary hook (see the hook system documentation), responses to actions can be chained into multiple actions.
