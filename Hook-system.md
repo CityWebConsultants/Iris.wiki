@@ -78,7 +78,7 @@ This is the optional, mutable data object that is passed between hooks in a chai
 
 ### Triggering a hook
 
-To trigger a hook, use the iris.hook function.
+To trigger a hook, use the iris.invokeHook function.
 
 For example
 
