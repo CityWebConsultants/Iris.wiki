@@ -35,7 +35,7 @@ variables.tags.headTags["jQuery"] = {
 
 iris.modules.myModule.registerHook("hook_form_render_entity", 1, function (thisHook, data) {
 
-  thisHook.const.context.tags.headTags['cb-dropdown'] = {
+  thisHook.context.context.tags.headTags['cb-dropdown'] = {
       type: "link",
       attributes: {
         "href": '/themes/' + iris.modules.frontend.globals.activeTheme.name + '/dropdown.css',
