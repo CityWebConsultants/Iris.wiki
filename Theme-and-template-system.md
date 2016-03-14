@@ -180,7 +180,7 @@ iris.modules.frontend.registerHook("hook_frontend_handlebars_extend", 0, functio
 
   });
 
- thisHook.finish(true, Handlebars);
+ thisHook.pass(Handlebars);
 
 })
 
@@ -284,7 +284,7 @@ For example
 
 iris.modules.frontend.registerHook("hook_frontend_embed__caps", 0, function (thisHook, data) {
 
-  thisHook.finish(true, thisHook.const.embedParams[0].toUpperCase());
+  thisHook.pass(thisHook.context.embedParams[0].toUpperCase());
 
 })
 
@@ -292,7 +292,7 @@ iris.modules.frontend.registerHook("hook_frontend_embed__caps", 0, function (thi
 
 Would capitalise the text called inside a template with `[[[caps hello]]]`
 
-The hook gets two variables in its thisHook.const object
+The hook gets two variables in its thisHook.context object
 
 * embedParams - Any parameters passed in with the embed ("hello" above)
 * vars - Any variables already present in the template (useful for context).
@@ -357,7 +357,7 @@ iris.modules.mymodule.registerHook("hook_frontend_template_parse", function(this
 
 //data.variables contains the current variables available to Handlebars. You can add and edit this.
 
-  thisHook.finish(true, data);
+  thisHook.pass(data);
 
 })
 ```
