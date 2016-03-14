@@ -4,6 +4,7 @@
 
 - [Registering a form](#registering-a-form)
 - [Rendering a form](#rendering-a-form)
+- [Registering a validate handler](#registering-a-validate-handler)
 - [Registering a submit handler](#registering-a-submit-handler)
 - [Altering an existing form](#altering-an-existing-form)
 - [Altering the submit handler of an existing form](#altering-the-submit-handler-of-an-existing-form)
@@ -56,10 +57,46 @@ Additional parameters can also be passed through which are available in the this
 [[[form formName,helloworld]]]
 
 ```
+### Registering a validate handler
+The hook_form_validate_FORMNAME hook can be used to register a validation hook. Here you would add any validation logic to determine the success or failure of this form. Parameters from the form are stored in thisHook.context.params
+To register a failed submission, extend the data object with an errors array. Each error in an object containing:
+- field (optional)
+- message
+
+If the field id is specified, it will add an 'error' class to the field on the form that has failed validation. Messages will be displayed above the form.
+
+``` JavaScript
+
+iris.modules.myModule.registerHook("hook_form_validate_myForm", 0, function(thisHook, data){
+
+  if (field == 'failed') {
+  
+    data.errors.push({
+      'field' : 'field_example'.
+      'message' : 'This field does not pass validation'
+    });
+ 
+  }
+
+  thisHook.pass(data);
+});
+
+```
+
 
 ### Registering a submit handler
 
-The hook_form_submit_FORMNAME hook can be used to register an action. Its optional data object is a function that acts on the express res object and returns a url to redirect to. Parameters from the form are stored in thisHook.context.params
+The hook_form_submit_FORMNAME hook can be used to register an action. Parameters from the form are stored in thisHook.context.params. There are 2 ways of ending a form submission, add a message(s) to the current form without a page reload, or redirect to a different page (or the same if you wish). This can be done by extending the data object with either:
+- messages (array of objects)
+- callback (string)
+
+A message is an object containing the fields:
+- type (string)
+- message (string)
+
+Types can be used for styling messages differently, eg, 'notice', 'info' etc.
+
+Callback is a path, relative or absolute.
 
 ``` JavaScript
 
@@ -67,12 +104,16 @@ iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHo
 
   // Do something with the form data stored in thisHook.context.params
 
-  thisHook.pass(function(res) {
+  data.callback = '/new/path';
 
-    res.send("/home")
+  // Or
 
-  })
+  data.message.push({
+    'type' : 'info',
+    'message' : 'Successfully submitted.'
+  });
 
+  thisHook.pass(data);
 })
 
 ```
