@@ -410,7 +410,7 @@ The entity module comes with an external script at `YOURSITE/modules/entity/temp
 
 First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
 
-You will need to include :
+You will need to include
 
 ```YOURSITE/modules/entity/templates.js```
 
