@@ -1,21 +1,15 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [The authPass language object](#the-authpass-language-object)
-- [Registering translations](#registering-translations)
-- [Setting strings to be translated by the system](#setting-strings-to-be-translated-by-the-system)
+- [Translating strings](#translating-strings)
+- [Adding translations through the system](#adding-translations-through-the-system)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-*Please note that this transaltion API is likely to change as Iris' own translation system is being replaced by an existing NPM module that is more flexible*
-
-Iris comes with a translation system that allows text strings to be altered when they are displayed to a user depending on context such as the user's language.
+Translation is provided by the (i18n-node)[https://github.com/mashpie/i18n-node] module which integrates into Iris. It allows text strings to be altered when they are displayed to a user depending on context such as the user's language.
 
 Language doesn't have to mean a national language. It can be anything that changes the format of how text is written out. A site might want to, for example, change the tone of a system message using the translation system.
 
 ## The authPass language object
 
-Though any variable can be used to set how a string should be translated, a `language` attribute on the current user's authPass should be used in most cases.
+i18n is attached to the authPass object which should be available in all page callbacks and hooks (req.authPass in callbacks, thisHook.authPass in hooks). You would set the 'locale' of the current request to what ever logic determines the language of the current user.
 
 To change this depending on circumstance use `hook_auth_authpass` to set the user's language for a session (page request etc).
 
@@ -25,7 +19,7 @@ iris.modules.mymodule.registerHook('hook_auth_authpass', 0, function(thisHook, a
 
   if(thisHook.context.req.url.indexOf("/cz/") !== -1){
 
-    authpass.language = "cz"    
+    authpass.setLocale("cz");    
 
   } 
 
@@ -34,29 +28,41 @@ iris.modules.mymodule.registerHook('hook_auth_authpass', 0, function(thisHook, a
 })
 ```
 
-## Registering translations
+## Translating strings
 
-The `iris.registerTranslation` function can be used to set a translation for a string in a given language. It takes the language you are translating to, the string you are translating and the string that it gets translated to. Variables in strings (that don't get changed by translation but can be moved around in order) are prefixed by a %.
+Simply by wrapping text in the below, i18n will automatically output all translated text to files in the configurations directory (eg, /configurations/locales/de.json). Altering these files with the appropriate translation text will feed through the the display.
 
-For example: 
+### Translating text in a hook
+```
+iris.modules.myModule.registerHook("hook_myCustom_hook", 0, function (thisHook, data) {
 
-```javascript
-iris.registerTranslation("de", "Hello %first %second", "Ahoj %first %second");
+  var ap = thisHook.authPass;
+
+  // You can use placeholder parameters.
+  ap.t('Hello {{name}}', {name: 'John'});
+
+});
 ```
 
-If the system is asked to translate the string `Hello %first %second` into Czech (cz), this translation would activate and change the "Hello" to "Hallo" without changing the variables.
+If the locale for this request had been set to 'fr' and in the /configurations/locales/fr.json the line:
 
-## Setting strings to be translated by the system
+"Hello {{name}}": "Hello {{name}}"
 
-The `iris.t` function can be used to pass a text string through the translation system. It takes two parameters:
+Is replaced with:
 
-* The translation string itself, with % signs prefixing any variables that are dynamic and should not be translated.
-* A keyed object containing the values for any % prefixed variables in the translation string.
+"Hello {{name}}": "Bonjour {{name}}"
 
-For example:
+The rendered page would should "Bonjour John".
 
-```javascript
+ 
+## Adding translations through the system
 
-iris.t("Hello %first %second", {first: "Filip", second: "Hnízdo"}, "cz")
+The i18n module currently doesn't support adding translations via code, only by editing the translation files manually. However, we have added a pull request to the i18n module to provide this functionality (https://github.com/mashpie/i18n-node/pull/221).
 
+When this is merged in, the process of adding translation via code will be as such:
+
+```
+var cat = thisHook.authPass.getCatalog([lang code]); //eg, 'fr'
+cat['Hello {{name}}'] = 'Bonjour {{name}}';
+thisHook.authPass.setCatalog([lang code]);
 ```
