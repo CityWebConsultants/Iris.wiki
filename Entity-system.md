@@ -406,13 +406,13 @@ document.addEventListener('entityListUpdate', function (e) {
 
 ### Using Entity Fetch externally
 
-The entity module comes with an external script at `YOURSITE/modules/entity/external.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
+The entity module comes with an external script at `YOURSITE/modules/entity/templates.js` which allows the live entity fetching system to be used externally of your site if you allow it to be.
 
 First, visit the permissions screen and allow the entity fetch permissions for the entity types you want to be fetched externally.
 
-You will then need to include both the following script:
+You will need to include :
 
-* .../modules/entity/templates.js
+```YOURSITE/modules/entity/templates.js```
 
 Then include a line of JavaScript to point to where the Iris server itself is. For example:
 
