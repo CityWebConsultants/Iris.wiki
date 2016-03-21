@@ -412,11 +412,13 @@ First, visit the permissions screen and allow the entity fetch permissions for t
 
 You will need to include
 
-```YOURSITE/modules/entity/templates.js```
+```
+YOURSITE/modules/entity/templates.js
+```
 
 Then include a line of JavaScript to point to where the Iris server itself is. For example:
 
-```JavaScript
+```
 
 iris.server = http://localhost:4000
 
