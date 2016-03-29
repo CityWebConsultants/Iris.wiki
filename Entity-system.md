@@ -257,8 +257,10 @@ iris.invokeHook("hook_entity_fetch", req.authPass, null, {
 
 
     }).then(function (result) { 
-	// Do something with the result
+
+       // Do something with the result
     }, function(err){
+
        //Do something with the error
     });
 ```
