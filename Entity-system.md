@@ -244,7 +244,7 @@ Iris entities can be fetched programatically using the `hook_entity_fetch` hook.
 
 ```javascript
 
-iris.hook("hook_entity_fetch", req.authPass, null, {
+iris.invokeHook("hook_entity_fetch", req.authPass, null, {
         entities: ["page"],
         queries: [{
           field: 'eid',
@@ -257,8 +257,10 @@ iris.hook("hook_entity_fetch", req.authPass, null, {
 
 
     }).then(function (result) { 
-
 	// Do something with the result
+    }, function(err){
+       //Do something with the error
+    });
 ```
 
 Each viewed entity is passed through entity view hooks which can be used for stripping out certain fields or changing the way the entity is viewed.
