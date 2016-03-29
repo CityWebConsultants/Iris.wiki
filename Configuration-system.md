@@ -50,7 +50,7 @@ Example:
 ```
 var widgetName = "mywidget";
 
-var widget = {
+var config = {
   foo: "bar"
 };
 
