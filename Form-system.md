@@ -72,7 +72,7 @@ iris.modules.myModule.registerHook("hook_form_validate_myForm", 0, function(this
   if (field == 'failed') {
   
     data.errors.push({
-      'field' : 'field_example'.
+      'field' : 'field_example',
       'message' : 'This field does not pass validation'
     });
  
