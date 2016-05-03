@@ -22,29 +22,38 @@ Iris runs on Node.js so you'll need the latest version of that installed (5.0 at
 
 ## Set up a site
 
-* Within your Iris folder, go to the `home` directory. Inside it you should find a `sites` folder. Step inside it.
-* A `default` site comes with Iris. Copy this directory into a new folder named after the site you want to launch. Lower-case letters and underscores only please. Let's proceed imagining you have named the folder `mysite`. Whenever `mysite` appears below, swap it out for your site name.
-* Inside the `mysite` folder you will find a `settings.json` file. Edit it.
-* Here's some information about what you should fill in: 
-    * __port__: The port the Node.JS web server runs on. (80 or 3000 for example)
-    * __https__: set to true or false depending on whether the site is running on HTTPS.
-    * __https_key__: System path to the SSL key if HTTPS mode is on.
-    * __https_cert__: System path to the SSL certificate if HTTPS mode is on.
-    * __db_server__: the server hosting the database (localhost for example).
-    * __db_port__: The MongoDB database port (27017 for example).
-    * __db_name__: The name of the MongoDB database used for this application.
-    * __db_username__: The username (if relevant) to be used when connecting to the database.
-    * __db_password__: The password (if relevant) to be used when connecting to the database.
+* Create a working directory
+* Install iris via npm inside the new project directory
 
-These variables are all available on the server side via `iris.config`. You can also override any of them when launching Iris on the command line (see launch instructions).
+```
+npm install irisjs
+```
+
+* Create a launch file in the root of the project. Call it something like `mysite.js`. In this file, require the `irisjs` module and pass in some configuration options. For example:
+
+```JavaScript
+
+var config = {
+  "sitePath": "/mysite", // this is where your configuration and templates will go 
+  "port": 4000, // the port the site will run on
+  "https": false, // using SSL?
+  "https_key": "", // see above
+  "https_cert": "", // see above
+  "db_server": "localhost", // where is the MongoDB database running?
+  "db_port": 27017, // which port is the database running on?
+  "db_name": "test1", // what do you want the database name to be?
+}
+
+require("irisjs")(config);
+```
+
+* Run this file using node.js:
+
+```
+node mysite.js
+```
 
 ## Run the site
-
-* Navigate back to the root Iris directory and run `iris.js` with Node.js and pass in the name of your site as a parameter. Note: You can also pass in additional parameters for anything that's in `settings.json` to override those settings.
-
-```
-node iris.js site=mysite
-```
 
 * If everything's working you should be shown a message in your console showing you which port Iris is running on. It'll be the one in your `settings.json` file (unless you added a port parameter).
 * Navigate to the port in your browser on the server you're running on. For example `localhost:4000`
