@@ -15,11 +15,11 @@ Iris includes a Form system. This allows for creating fully working HTML forms f
 
 ### Registering a form
 
-To register a form in Iris, use the hook_form_render_FORMNAME hook. Forms in Iris are rendered using the [JSON Form library](http://ulion.github.io/jsonform/playground/). The hook_form_render hook gets a data object containing a schema, form and value object that can be added to using the JSON Form field types. For example:
+To register a form in Iris, use the hook_form_render__FORMNAME hook. Forms in Iris are rendered using the [JSON Form library](http://ulion.github.io/jsonform/playground/). The hook_form_render hook gets a data object containing a schema, form and value object that can be added to using the JSON Form field types. For example:
 
 ``` JavaScript
 
-iris.modules.myModule.registerHook("hook_form_render_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_render__myForm", 0, function(thisHook, data){
 
   data.schema.title = {
 
@@ -58,7 +58,7 @@ Additional parameters can also be passed through which are available in the this
 
 ```
 ### Registering a validate handler
-The hook_form_validate_FORMNAME hook can be used to register a validation hook. Here you would add any validation logic to determine the success or failure of this form. Parameters from the form are stored in thisHook.context.params
+The hook_form_validate__FORMNAME hook can be used to register a validation hook. Here you would add any validation logic to determine the success or failure of this form. Parameters from the form are stored in thisHook.context.params
 To register a failed submission, extend the data object with an errors array. Each error in an object containing:
 - field (optional)
 - message
@@ -67,7 +67,7 @@ If the field id is specified, it will add an 'error' class to the field on the f
 
 ``` JavaScript
 
-iris.modules.myModule.registerHook("hook_form_validate_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_validate__myForm", 0, function(thisHook, data){
 
   if (field == 'failed') {
   
@@ -86,7 +86,7 @@ iris.modules.myModule.registerHook("hook_form_validate_myForm", 0, function(this
 
 ### Registering a submit handler
 
-The hook_form_submit_FORMNAME hook can be used to register an action. Parameters from the form are stored in thisHook.context.params. There are 2 ways of ending a form submission, add a message(s) to the current form without a page reload, or redirect to a different page (or the same if you wish). This can be done by extending the data object with either:
+The hook_form_submit__FORMNAME hook can be used to register an action. Parameters from the form are stored in thisHook.context.params. There are 2 ways of ending a form submission, add a message(s) to the current form without a page reload, or redirect to a different page (or the same if you wish). This can be done by extending the data object with either:
 - messages (array of objects)
 - callback (string)
 
@@ -100,7 +100,7 @@ Callback is a path, relative or absolute.
 
 ``` JavaScript
 
-iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_submit__myForm", 0, function(thisHook, data){
 
   // Do something with the form data stored in thisHook.context.params
 
@@ -126,7 +126,7 @@ For example, in order to edit myForm and add a field:
 
 ``` JavaScript
 
-iris.modules.myModule.registerHook("hook_form_render_myForm", 1, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_render__myForm", 1, function(thisHook, data){
 
   data.schema.newfield = {
 
@@ -150,7 +150,7 @@ Say we would like to count submissions of myForm:
 
 ``` JavaScript
 
-iris.modules.myModule.registerHook("hook_form_submit_myForm", 0, function(thisHook, data){
+iris.modules.myModule.registerHook("hook_form_submit__myForm", 0, function(thisHook, data){
 
   thisHook.pass(function(res) {
 
