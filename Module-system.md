@@ -17,13 +17,12 @@ Iris is built to be extended and enhanced by modules. Modules can do everything 
 
 ## Where modules are installed
 
-Modules can be found in five different places:
+Modules can be found in four different places:
 
+* /sitesfolder/modules -  - This is where a site's custom modules should be stored.
+* node_modules - As Iris modules are simply node.js modules with a *.iris.module file. They can be uploaded and installed via NPM. Iris will search through the node_modules folder for any *.iris.module file.
 * iris_core/modules/core - This is where the core iris modules are found. The ones that cannot be switched off. You shouldn't edit the files in this folder unless making contributions to the main Iris system.
 * iris_core/modules/extra - This is where the extra modules that come packaged with Iris but are not essential to its running are stored. Again, you should not edit the files in this folder unless you are making contributions to the main Iris system.
-* home/modules - This is where a site user can store custom modules that need to be made available to multiple sites.
-* home/sites/YOURSITENAME/modules/ - This is where a site's custom modules should be stored.
-* node_modules - As Iris modules are simply node.js modules with a *.iris.module file. They can be uploaded and installed via NPM. Iris will search through the node_modules folder for any *.iris.module file.
 
 ## Enabling modules
 
