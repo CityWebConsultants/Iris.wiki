@@ -279,90 +279,49 @@ Each viewed entity is passed through entity view hooks which can be used for str
 To embed an entity or list of entities on a page you can use a special Iris embed template which look something like:
 
 ```
-[[[entity page,myVariable,title|contains|"hello world",5,Title|asc]]]
-```
 
-The first parameter is the type of entity you are fetching. Multiple entity types can be specified separated by + signs (page+blog for example).
-
-The second parameter is the name you want to give to the variable that stores the list of fetched entities. Once fetched this variable will be available in Handlebars.
-
-The third parameter is an optional list of conditions (separated by + signs) for whether to fetch the entity. This takes the form of a field followed by a pipe character followed by an operator of the following:
-
-* is
-* notis
-* contains (for text searches)
-* notcontains
-* includes (for checking if a list contains an item)
-* notincludes
-
-then comes another pipe, followed by the value to check the field and operator against.
-
-The next parameter is a limit of how many items to fetch.
-
-Then comes a sort which takes the form of a field name a pipe character and "asc" for ascending and "desc" for descending.
-
-Going back to the previous example:
+[[[entity bloglist,{entities: ["page"],queries: [{"field": 'eid', "operator": 'IS', "value": 5}],"sort": {"title":"asc"},"limit": 5,"skip": 2}]]]
 
 ```
-[[[entity page,myVariable,title|contains|"hello world",5,Title|asc]]]
-```
 
-Would make the {{myvariable}} handlebars parameter contain, if they exist, up to 5 pages whose title contains the words "hello world". Only entities a user is allowed to view are displayed, along with only suitable fields.
+The first parameter is the Handlebars variable you wish to store the fetched entities in. Once fetched this variable will be available in Handlebars.
 
-These are also made available to scripts on the client side - see the section below.
+The second is a JSON encoded entity fetch query (see above for details).
 
 ### Using results of entity fetch embeds on the client side
 
 If you want to use any fetched entities on the client side (in Angular or React templates for example) they are automatically made available for you.
 
-After using an entities embed you will find an __iris__ object which contains a fetched sub object.
+After using an entities embed you will find an `iris` JavaScript object which contains a `fetched` sub object.
 
-Within this object you will find a list of the entity fetching variables. For example
+Within this object you will find a list of the entity fetching variables. For example:
 
-iris.fetched.myVariable would contain an array of fetched and sorted entities.
+`iris.fetched.blogList` would contain an array of fetched and sorted entities.
 
 #### Live updating via websockets
 
 If you include the client side socket.io library on your page, whenever this entity list is updated (an entity is deleted, edited, created), the client side variables will automatically update.
 
-##### The angular live load module
+##### Live updating a Handlebars template on the client side
 
-Enabling the Angular Live Load module will allow you to use angular.js templating for entities that automatically updates on database changes.
+Using the `{{{{iris_liveupdate}}}}` Handlebars block around a template using an entity embed variable, you can automatically update this template on the client side (without page refresh) when an entity is created, added or edited.
 
-As Angular template notation clashes with handlebars, you will need to wrap your Angular templates in an `{{{{iris_handlebars_ignore}}}}` when using it on an Iris site.
+Example: 
 
-Use HTML elements running "iris-template" controllers and ng-template attributes to load a specific entity fetch variable.
+````
+<!-- Load a page with eid 1 into the "page" Handlebars variable as before -->
+[[[entity page,{"entities":["page"], "queries":[{"value":"1","operator":"is","field":"eid"}]}]]]
 
-For example:
+<!-- Wrap the use of this Handlebars variable in the iris_liveupdate block -->
+<!-- Rendered as before but changes when an entity update occurs -->
+<!-- Permission checks etc as before just goes through client side templates.js -->
 
-```HTML
+  {{{{iris_liveupdate}}}} 
+    {{page.0.title}} 
+  {{{page.0.body}}} 
+  {{{{/iris_liveupdate}}}} 
 
-{{{{iris_handlebars_ignore}}}}
-
-<ul ng-controller="iris-template" ng-iris-template="myVariable">
-
-<li ng-repeat="page in data">
-{{page.title}}
-</li>
-
-</ul>
-
-{{{{/iris_handlebars_ignore}}}}
-
-```
-
-##### Bypass HTML sanitize in Angular templates
-
-This list of page titles will update automatically.
-
-To allow HTML in your template, the angular_live_load module comes with a helper HTML filter.
-
-For example:
-
-```HTML
-<div ng-bind-html="page.body | html_filter"></div>
-
-```
+````
 
 #### Making/updating queries on the client side
 
