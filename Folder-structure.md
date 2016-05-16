@@ -30,5 +30,13 @@ root
 
 ```
 
+core iris directory (in node_modules) 
+├───modules
+│   ├───core (always-enabled modules)
+│   └───extra (optional modules enabled per-site)
+└───themes
+    └───base (default theme)
+        ├───static (baseURL + /themes/base/filename if theme enabled)
+        └───templates
 
 ``
