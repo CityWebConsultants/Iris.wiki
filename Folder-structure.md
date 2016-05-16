@@ -11,11 +11,11 @@ root
 ├─── package.json with project information 
 ├─── launch file (requiring irisjs and passing in site configuration) 
 └───mysite
-    ├───configurations (live configuration data stored by Iris modules currently used by site)   
-    ├───staging (configuration data can be exported into this folder and imported into a site for deployment)
-    ├───files (files uploaded via Iris are stored here - images etc)
+    ├───configurations (live configuration data stored by Iris modules)   
+    ├───staging (configuration data for exported/import during deployment)
+    ├───files (uploaded files go here)
     ├───logs 
-    ├───static (access via baseURL + /filename)
+    ├───static (access files/directories via baseURL + /filename)
     ├───modules (site level)
     │     └───mymodule
     │         ├───static (access via baseURL + /themes/modules/mymodule/filename)
