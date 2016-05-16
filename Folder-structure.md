@@ -25,3 +25,10 @@ root
             ├───static (access via baseURL + /themes/mytheme/filename if theme enabled)
             └───templates
 ```
+
+### Iris core structure (for development and debugging)
+
+```
+
+
+``
