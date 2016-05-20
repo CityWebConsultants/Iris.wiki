@@ -8,7 +8,7 @@ We're going to call our theme `mytheme` but you can call it whatever you want, j
 
 ## The theme directory and the `.iris.theme` file
 
-Navigate to your site's directory (for example /mysite/) and create a new folder called `themes` if there isn't already one there. Inside the `themes` folder create a folder called `mytheme` and inside that create a file called `mytheme.iris.theme`. This is a JSON file that will hold configuration information about your theme.
+Navigate to your site's directory (for example `/mysite/`) and create a new folder called `themes` if there isn't already one there. Inside the `themes` folder create a folder called `mytheme` and inside that create a file called `mytheme.iris.theme`. This is a JSON file that will hold configuration information about your theme.
 
 In `mytheme.iris.theme` write the following:
 
