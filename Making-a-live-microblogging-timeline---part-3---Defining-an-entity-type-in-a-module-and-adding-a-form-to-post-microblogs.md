@@ -8,7 +8,7 @@ Although you can manually write out the database schema that the microblog will 
 
 Go to the `entities` page in the `structure` section of the admin toolbar and create a new entity type called `microblog`. Give it an optional description. Add a `Textfield` called `content` and give `authenticated` users access to it.
 
-Done? Now find the configurations folder of your site and the `entity` folder within it (this is where the entity system stores any configuration you make in the administration user interface). The path to the folder should be something like `home/sites/mysite/configurations/entity`.  If everything's worked you should find a file called `microblog.json` in there.
+Done? Now find the configurations folder of your site and the `entity` folder within it (this is where the entity system stores any configuration you make in the administration user interface). The path to the folder should be something like `/mysite/configurations/entity`.  If everything's worked you should find a file called `microblog.json` in there.
 
 Its contents will look something like:
 
@@ -35,7 +35,7 @@ Its contents will look something like:
 
 ## Include the entity type with your module
 
-Move the file (or cut its contents and delete it) into a folder within your `microblog` module called `schema`. So inside `home/sites/mysite/modules/microblog/schema` you should have a file called `microblog.json` with the same contents as above.
+Move the file (or cut its contents and delete it) into a folder within your `microblog` module called `schema`. So inside `/mysite/modules/microblog/schema` you should have a file called `microblog.json` with the same contents as above.
 
 Restart the server and your module will automatically import the schema for use.
 
