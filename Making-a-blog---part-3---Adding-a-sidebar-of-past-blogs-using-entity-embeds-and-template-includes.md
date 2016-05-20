@@ -40,7 +40,7 @@ We're going to use Iris's entity fetch system to fetch a list of blogs linked to
 
 ```HTML
 
-[[[entity blog,blogList]]]
+[[[entity blogList,{"entities":["blog"]}]]]
 
 {{#if blogList}}
 <h2>List of blogs</h2>
@@ -57,7 +57,7 @@ We're going to use Iris's entity fetch system to fetch a list of blogs linked to
 
 Let's step through this line by line.
 
-* `[[[entity blog,blogList]]]` fetches entities of type blog into a variable called blogList. This variable is then made available to Handlebars. All entity permissions and formatting functions are run through on the server side so you'll never show something you don't want the user to see here.
+* `[[[entity blogList,{"entities:["blog"]}]]]` fetches entities of type blog into a variable called blogList. This variable is then made available to Handlebars. All entity permissions and formatting functions are run through on the server side so you'll never show something you don't want the user to see here.
 * The `{{#if blogList}}` wrapper checks if there are any entities in the blogList. If there aren't you don't want to show the "list of blogs" header so that's wrapped inside this condition.
 * The each block uses Handlebars to loop over all the blog entities in the blogList variable and put their title and link into an HTML list.
 
