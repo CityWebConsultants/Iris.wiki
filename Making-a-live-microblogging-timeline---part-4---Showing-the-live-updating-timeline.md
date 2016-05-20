@@ -10,9 +10,13 @@ Put `[[[entity timeline,{"entities":["microblog"],"sort":{"eid":"desc"}]]]` some
 
 This will load any microblog entities into the `timeline` template variable. We also add a sort to reverse from the normal ascending entity ID order to make the newest posts appear first.
 
-You now need to loop over the posts in your template using Handlebars. To make them live update, simply wrap the Handlebars code in an {{{{iris_liveupdate}}}} block.
+You now need to loop over the posts in your template using Handlebars. To make them live update, simply wrap the Handlebars code in an `{{{{iris_liveupdate}}}}` block.
+
+Note: Your theme needs to have a `[[[tags headTags]]]` embed in it to load necessary client side JavaScript.
 
 ```HTML
+
+[[[form microblog]]]
 
 [[[entity microblog,timeline,null,null,eid|desc]]]
 
@@ -32,4 +36,4 @@ You now need to loop over the posts in your template using Handlebars. To make t
 
 ```
 
-Done! You've got a live updating timeline (any post you make will automatically update on other people's browsers without them needing to refresh the page).
+Done! You've got a live updating timeline (any post you make will automatically update on other people's browsers without them needing to refresh the page). It'll also show the posts normally as a fallback without live load if JavaScript is not enabled.
