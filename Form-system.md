@@ -8,6 +8,7 @@
 - [Registering a submit handler](#registering-a-submit-handler)
 - [Altering an existing form](#altering-an-existing-form)
 - [Altering the submit handler of an existing form](#altering-the-submit-handler-of-an-existing-form)
+- [Running after form render](#running-after-form-render)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -177,5 +178,19 @@ iris.modules.forms.globals.registerWidget(function () {
 
 
 }, "markup");
+
+```
+
+## Running after form render
+
+Since forms are rendered on the client side, you may wish to run some scripts once the form has been rendered on the page. For this, you can type a function to the window using the name of the form.
+
+For example, in order to run a function after a form called `myForm` has rendered on the page, simply add the following to the front end of your site.
+
+```JavaScript
+
+window.formComplete_myForm = function(){
+  // Run this code once the form has rendered.
+}
 
 ```
