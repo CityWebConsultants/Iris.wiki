@@ -199,7 +199,7 @@ window.formComplete_myForm = function(){
 
 ## Running after all forms render
 
-Once all forms have been rendered, a "formsLoaded" event is fired. This can be used as follows:
+Once all forms have been rendered, a `formsLoaded` event is fired. This can be used as follows:
 
 ```JavaScript
 
