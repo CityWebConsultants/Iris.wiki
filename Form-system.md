@@ -9,6 +9,8 @@
 - [Altering an existing form](#altering-an-existing-form)
 - [Altering the submit handler of an existing form](#altering-the-submit-handler-of-an-existing-form)
 - [Running after form render](#running-after-form-render)
+- [Running after all forms render](#running-after-all-forms-render)
+
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -192,5 +194,18 @@ For example, in order to run a function after a form called `myForm` has rendere
 window.formComplete_myForm = function(){
   // Run this code once the form has rendered.
 }
+
+```
+
+## Running after all forms render
+
+Once all forms have been rendered, a "formsLoaded" event is fired. This can be used as follows:
+
+```JavaScript
+
+document.addEventListener("formsLoaded", function(){
+  // Run this code once all forms have rendered.
+
+});
 
 ```
