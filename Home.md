@@ -6,7 +6,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-Iris is a modular content management system and web application framework built using Node.js and MongoDB.
+Iris is a modular content management system and web application framework built using Node.js
 
 This wiki will contain information about setting up Iris and extending it.
 
