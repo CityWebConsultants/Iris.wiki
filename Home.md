@@ -12,21 +12,7 @@ This wiki will contain information about setting up Iris and extending it.
 
 ## Tutorials
 
-After following the instructions in [Setting up an Iris site](Setting-up-an-Iris-site) you can use these guides to see the types of sites and applications that Iris can be used for.
-
-### Making a blog site
-
-* [Part 1 - Entities, entity types and permissions](Making-a-blog---part-1---Entities,-entity-types-&-permissions)
-* [Part 2 - Making a theme](Making-a-blog---part-2---Making-a-theme)
-* [Part 3 - Making a sidebar of past blogs using entity embeds and template includes](Making-a-blog---part-3---Adding-a-sidebar-of-past-blogs-using-entity-embeds-and-template-includes)
-* [Part 4 - Using blocks and regions](Making-a-blog---part-4---Using-blocks-and-regions)
-
-### Making a live, multi-user microblogging timeline
-
-* [Part 1 - Creating users and extending the user entity type](Making-a-live-microblogging-timeline---part-1---Extending-the-users-entity-type)
-* [Part 2 - Making a module, custom route and registering permissions](Making-a-live-microblogging-timeline---part-2---Making-a-module-and-an-authenticated-only-landing-page)
-* [Part 3 - Defining an entity type in a module and adding a form to post microblogs](Making-a-live-microblogging-timeline---part-3---Defining-an-entity-type-in-a-module-and-adding-a-form-to-post-microblogs)
-* [Part 4 - Showing the live updating timeline](Making-a-live-microblogging-timeline---part-4---Showing-the-live-updating-timeline)
+[Creating a simple blog site with live updating comment feed and comment email notifications](https://github.com/CityWebConsultants/Iris/wiki/Creating-a-simple-blog-site-with-live-updating-comment-feed-and-comment-email-notifications)
 
 ## System and API documentation
 
