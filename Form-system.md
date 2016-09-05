@@ -210,6 +210,6 @@ document.addEventListener("formsLoaded", function(){
 
 ```
 
-### Forms running without client side JavaScript
+## Forms running without client side JavaScript
 
 Automatically embedded forms are pre-rendered on the server side so that users without JavaScript enabled in their browser can use them. If your form uses AJAX or otherwise fails without clientside JavaScript enabled pass in a `dynamicForm = true` parameter with your form object in the `hook_form_render__` hook. This bypasses the server side rendering.
