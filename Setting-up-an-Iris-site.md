@@ -13,11 +13,11 @@ This guide will walk you through the installation of an Iris site. Further guide
 
 ## System requirements
 
-Iris runs on Node.js so you'll need the latest version of that installed (5.0 at the time of writing). It will also need a connection to a MongoDB database. Iris was created and tested on Windows, Linux and OSX systems so hopefully it will work on your setup. Put in an issue in the issue queue if it doesn't and we'll try to help.
+Iris runs on Node.js so you'll need the latest version of that installed (6.0 at the time of writing). Iris was created and tested on Windows, Linux and OSX systems so hopefully it will work on your setup. Put in an issue in the issue queue if it doesn't.
 
 ## Set up a site
 
-* Install the latest version of Node.js and set up an instance of MongoDB.
+* Install the latest version of Node.js
 * Create a working directory
 * Install iris via npm inside the new project directory
 
@@ -29,34 +29,39 @@ npm install irisjs
 
 ```JavaScript
 
-var config = {
-  "sitePath": "/mysite", // this is where your configuration and templates will go 
-  "port": 4000, // the port the site will run on
-  "https": false, // using SSL?
-  "https_key": "", // see above
-  "https_cert": "", // see above
-  "db_server": "localhost", // where is the MongoDB database running?
-  "db_port": 27017, // which port is the database running on?
-  "db_name": "test1", // what do you want the database name to be?
-}
+var config = {}  // Put config options in this object, see below for information at least you need a port and a dbEngine option
 
 require("irisjs")(config);
 ```
 
-* Run this file using node.js:
+### Config options
+
+* `sitePath` (string) - where your configuration and templates will go. Example `"/mysite"` 
+* `port` (number) - the port the site will run on.
+* `https` (true/false) - using SSL?
+* `https_key` (string) - path to HTTPS certificate key
+* `https_cert` (string) - path to HTTPS certificate
+* `dbEngine` (string) - which database engine you want to use. Currently `nedb` or `mongodb`
+* `db_server` (string) - If using MongoDB DB engine, where is the MongoDB database running?
+* `db_port` (number) - If using MongoDB, which port is the database running on?
+* `db_name` (string) - If using MongoDB what do you want the database name to be?
+* `siteEmail` (string) - Default email address for the site to send emails from
+* `max_file_size` (number) - Max number of megabytes you want file fields to accept
+
+## Run the site
+
+Run your site file using node.js:
 
 ```
 node mysite.js
 ```
 
-## Run the site
-
-* If everything's working you should be shown a message in your console showing you which port Iris is running on. It'll be the one in your `settings.json` file (unless you added a port parameter).
+* If everything's working you should be shown a message in your console showing you which port Iris is running on.
 * Navigate to the port in your browser on the server you're running on. For example `localhost:4000`
 
 ## Set up your first user account and log in.
 
-* You'll be shown a form to set up your root admin account. Fill it in.
-* See an "__It works!__" page? Great! Now go to `/admin` and use the details you supplied to log in to the Iris administration system.
+* You'll be shown a form to set up your root admin account and pick an installation type. It's recommended to start with the `standard` installation profile.
+* You'll be able to log into your administrator account at `/admin`
 
 *Now your site is up and running you can read the other guides to start customising it.*
