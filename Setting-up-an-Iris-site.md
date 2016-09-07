@@ -25,11 +25,17 @@ Iris runs on Node.js so you'll need the latest version of that installed (6.0 at
 npm install irisjs
 ```
 
-* Create a launch file in the root of the project. Call it something like `mysite.js`. In this file, require the `irisjs` module and pass in some configuration options. For example:
+* Create a launch file in the root of the project. Call it something like `mysite.js`. In this file, require the `irisjs` module and pass in some configuration options (see below for these). For example:
 
 ```JavaScript
 
-var config = {}  // Put config options in this object, see below for information at least you need a port and a dbEngine option
+var config = {
+  "sitePath": "/mysite",
+  "port": 4000,
+  "dbEngine": "nedb",
+  "siteEmail": "you@yoursite.org",
+  "max_file_size": 10
+}
 
 require("irisjs")(config);
 ```
