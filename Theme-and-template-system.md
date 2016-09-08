@@ -212,100 +212,190 @@ Iris automatically handles the unescaping of escaped curly brackets so: `/{/{/us
 
 ### Iris embed codes
 
-Alongside Handlebars, Iris comes with its own templating language. This takes the form of triple sets of square brackets with a name (indicating the type of template it is) and a comma separated list of parameters.
+Iris provides a special set of Handlebars helpers, Iris embeds.
 
-Some examples of embed codes provided by Iris are:
+## Basics
 
-* block
-* form
-* region
-* entity
-* menu
+Each embed is put in using the following syntax:
 
-See the relevant documentation for these modules/systems for information about their embed codes.
+### Inline embeds
 
-#### Template embeds
+```html
 
-A template can be embedded in another by using the `template` Iris embed. The parameter passed to this embed will be the template look up through the template lookup system described above.
+{{{iris embed="embedType" param1="value" param2=current.eid}}}
 
 ```
-[[[template hello]]]
-// hello.html (if available) will be embedded above
-```
 
-##### Watch out for infinite template loops
+Triple brackets work in the same way as usual in Handlebars. If it's an embed that creates HTML, you'll need to skip the escaping by using three brackets.
 
-It is possible to accidentally make a template embed itself, or to create two templates that embed each other. This will cause an infinite loop, and cause loading of the page to hang.
+### Block embeds
 
-#### Including Handlebars parameters inside embed codes
+Some embeds support block type embedding.
 
-You may want an Iris embed code to include a parameter from a Handlebars variable to make it take dynamic arguments. To do this, simply nest the Handlebars variable inside the embed code.
+```HTML
 
-```
-[[[form myform,{{myHandlebarsVariable}}]]]
-```
+{{#iris embed='embedType' param1='1' as |result|}}
 
-##### Using `iris_handlebars_delay` to delay Handlebars parsing until for dynamic Iris embed codes 
+    {{#each result}}
 
-You may want to use an Iris embed code with a parameter from a Handlebars variable that itself, once that variable is substituted in, makes other handlebars variables in the template available. You can use the iris_handlebars_delay wrapper for this. 
-
-You might not do this often or ever but here's an example of where it could be useful.
-
-```
-[[[entity {{entityType}},list]]]
-
-{{{{iris_handlebars_delay}}}}
-
-    {{#each list}}
-
-        {{this}}
+        {{this.title}}
 
     {{/each}}
 
-{{{{/iris_handlebars_delay}}}}
+{{/iris}}
 
 ```
 
-Stepping through what will happen here:
+Note the `as` parameter that lists what the embed's return value's variable name within the block will be. This can then be used as normal inside the Handlebars block.
 
-* The template is parsed by Iris and it notices the Iris entity embed needs a Handlebars variable. It waits until this is available.
-* The `{{entityType}}` variable is substituted for something like `page` by the Handlebars parser.
-* The call to `{{#each list}}` is wrapped in `iris_handlebars_delay` so will be ignored this first time (which is a good thing as the list variable isn't available yet.
-* The Iris entity embed is now complete so will fetch all the page entities into the `list` variable.
-* On the second run through, the code in the `iris_handlebars_delay` block will be run which is fine as the `list` variable is now available for Handlebars to use.
+## Parameters
+
+Parameters to an embed can be passed in the following ways.
+
+* A simple text parameter `param1="hello"
+* A parameter based on a handlebars variable in the current scope `param2 = current.title`
+* A JSON parameter `param3='{"type":"hello"}'`
+* A JSON parameter with a variable inside it (from the current scope) preceded by a dollar sign `param4='{"type":"$current.title"}'`
+* A single `embedOptions` JSON parameter with all the values you want to pass ` embedOptions='{"title":"hello", "world":true}' `
+
+## The special `liveupdate` parameter
+
+A `liveupdate` parameter is available for use on any embed type. Currently only the entity type uses it but any type can easily be converted to use live updating. The parameter sets everything up, all that's needed on the server side is a message to live update an embed template.
+
+### Liveupdate API on the server side
+
+Each time a websocket connection is made with the Iris server on a page with embeds marked with the liveupdate parameter, a registration message is sent to the server registering a listener on the embed for that current page view. As soon as the socket disconnects the embed listener is unregistered.
+
+All the currently registered embed listeners are stored in an object called `iris.modules.frontend.globals.liveEmbeds` keyed as an object by the embed type. 
+
+This contains information about the embed (all its settings) and the authPass and socketID of the user that registered a listener for it.
+
+It has a `sendResult()` function that allows you to refresh the embed for the client. If you just want to check the result, or alter it before you send it to the client there's a `getResult()` function.
+
+#### Permissions
+
+Each embed stores the authPass of the user that registered it so the embed, if reloaded, is reloaded with the same permissions (If these permissions could have changed between the page load and the update event, an authPass can be sent to the `sendResult()` update function on each embed listener).
+
+#### Example update message function
+
+Here's an example that updates all entity embeds across the system for every connected client:
+
+```javascript
+
+var updateEmbeds = function () {
+
+  if (iris.modules.frontend.globals.liveEmbeds.entity) {
+
+    Object.keys(iris.modules.frontend.globals.liveEmbeds.entity).forEach(function (embed) {
+
+      iris.modules.frontend.globals.liveEmbeds.entity[embed].sendResult();
+
+    })
+
+  }
+
+};
+
+```
+
+## Examples for current embed types
+
+### Forms
+
+Forms need a formID parameter. Any other parameters will be passed into the form render hooks.
+
+```HTML
+
+{{{iris embed="form" formID="login"}}}
+
+```
+
+### Tags
+
+Tags have a `name` parameter for the tag container name and an exclude parameter that takes a JSON array of tags to exclude from the container. 
+
+```HTML
+
+{{{iris embed='tags' name='headTags' exclude='["socket.io"]'}}}
+
+```
+
+### Messages
+
+A user's messages can be shown with:
+
+```
+
+{{{iris embed="messages"}}}
+
+```
+
+### Menu
+
+Menus take a `menu` parameter and an optional `template` parameter that can override the menu template.
+
+```HTML
+
+{{{iris embed='menu' menu="admin_toolbar"}}}
+
+```
+
+### Template
+
+Template embeds simply take the template lookup you want to use to embed a template.
+
+```HTML
+
+{{{iris embed='template' template="sidebar"}}}
+
+```
+
+### Region
+
+Region embeds take a single `region` parameter.
+
+```HTML 
+{{{iris embed="region" region="sidebar"}}}
+```
+
+### Entity
+
+Entity embeds are used as block embeds. They take the same parameters as an entity fetch hook on the server side. 
+
+Additionally you can use `loadscripts=true` to load the fetched entity into a live-updating client side entity database for use with systems such as Angular.js . If this is used you can use the `variableName` parameter to store a friendly name for the clientside database collection.
+
+As mentioned above `liveupdate=true` will make the embed's contents automatically update if entity content changes in the database.
+
+```HTML
+
+{{#iris embed='entity' variableName='myEntities' loadscripts=true liveupdate=true entities='["comment"]' queries='[{"field":"title","operator":"contains","value":"hello"}]' as |list|}}
+
+  {{#each list}}
+
+    {{this.title}}
+
+  {{/each}}
+
+{{/iris}}
+
+```
 
 #### Creating your own embed code types using `hook_frontend_embed__`
 
-To create your own type of embed in a module use the `hook_frontend_embed__` hook with the name of your embed. The data value at the end of the hook (see hook system for more information) is what gets put into the template (this means other modules can extend or overwrite your embed type if they need to.
+When the template system comes across an Iris embed called `test` for example it runs the `hook_frontend_embed__test` hook.
 
-For example
+This hook is passed any parameters in `thisHook.context.embedOptions`. It should finish with an object like:
 
-```
+```JavaScript
 
-iris.modules.frontend.registerHook("hook_frontend_embed__caps", 0, function (thisHook, data) {
-
-  thisHook.pass(thisHook.context.embedParams[0].toUpperCase());
-
-})
-
-```
-
-Would capitalise the text called inside a template with `[[[caps hello]]]`
-
-The hook gets two variables in its thisHook.context object
-
-* embedParams - Any parameters passed in with the embed ("hello" above)
-* vars - Any variables already present in the template (useful for context).
-
-#### Commenting and Escaping Iris embed codes
-
-Any embed code that is unrecognised will be commented out in the HTML produced during template rendering. Therefore, should you want to comment out an embed code, you can add an exclamation mark `!` before the embed code type to make it invalid. You could rename it to anything, but the `!` is the convention and **custom modules should not implement any embeds that begin with it**.
+thisHook.pass({
+        content: "hello world",  // the text/HTML content that should be put in if used as an inline embed 
+        variables: [list1,list2], // an array of variables to pass through if it is used as a block embed
+        blockHeader: "", // a text/html header if used as a block embed
+        blockFooter: "" // A text/html footer if used as a block embed
+      });
 
 ```
-[[[!file hello]]]
-```
-
-Embeds can be escaped, should you need to have text in a template that happens to look like an embed code. Use the HTML entities for opening and closing square brackets - `&#91;` and `&#93;` respectively. So the embed will look like `&#91;&#91;&#91;template hi&#93;&#93;&93;`.  The iris.sanitizeEmbeds utility function does this for you automatically if you pass in text with embed brackets 
 
 ## Parsing a template on the server side with `iris.modules.frontend.globals.parseTemplateFile`
 
