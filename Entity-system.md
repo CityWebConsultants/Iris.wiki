@@ -47,7 +47,7 @@ A field widget is an optional form that overrides the form for a field on the en
 
 ## Defining field types
 
-In most cases you will not need to define new field types as the majority of use cases have already been defined for you by the core system (textfield, boolean, list of booleans, number, list of numbers, long text, select). If you do want to define a new field type in your module, create a file called YOURFIELDNAME.iris.field .  Place this in your module's folder.
+In most cases you will not need to define new field types as the majority of use cases have already been defined for you by the core system (textfield, boolean, list of booleans, number, list of numbers, long text, select, entity reference...). If you do want to define a new field type in your module, create a file called `YOURFIELDNAME.iris.field` .  Place this in your module's folder.
 
 The file needs to be in JSON format and takes the form of two properties. It looks like this:
 
@@ -71,13 +71,28 @@ The type is the MongoDB storage type for the field. There are a fixed amount of 
 * Date
 * [Date]
 
+Complex field types can also be created: for example the image field is defined as:
+
+```JSON
+
+{
+  "name": "Image",
+  "type": {
+    "path": "String",
+    "title": "String",
+    "alt": "String"
+  }
+}
+
+```
+
 ### Adding settings to a field type
 
 If you wish to store settings for a field you need to register these settings. Field settings cover things such as a list of options for a select field, max length for a text field and allowed text formats for a long text field.
 
-These settings will appear for every field of this type. There are also widgets (see below) you can use for choosing specific settings for how the field appears on the edit form.
+These settings will appear for every field of this type. There are also widgets (see below) you can use for choosing specific settings for how the field appears on the entity edit form.
 
-The settings form for a field is the schema section of a JSONForm (see forms documentation and the JSONForm documentation itself for more information). You can fill this form out and change it by using the `hook_form_render_field_settings` Iris hook.
+The settings form for a field is the schema section of a JSONForm (see [forms documentation](https://github.com/CityWebConsultants/Iris/wiki/Form-system) and the [JSONForm documentation](https://github.com/joshfire/jsonform/wiki) itself for more information). You can fill this form out and change it by using the `hook_form_render_field_settings` Iris hook.
 
 Here's an example for the form for the select field that allows users to pick a list of options.
 
@@ -105,11 +120,11 @@ iris.modules.entityUI.registerHook("hook_form_render_field_settings__select", 0,
 
 ```
 
-Complete schema objects, once saved and in use on the system, are also accessible on the server side using the `iris.dbSchemaConfig` object. `iris.dbSchemaConfig.page` would return the page schema.
+Complete schema objects, once saved and in use on the system, are also accessible on the server side using the `iris.entityTypes` object. `iris.entityTypes.page` would return the page schema.
 
 ### Changing how a field form is displayed
 
-To change the way the entity edit form displays all fields of a type (though this can be overridden by more specific field form widgets - see below) use the hook_entity_field_fieldType_form . This gets two values in its thisHook context object:
+To change the way the entity edit form displays all fields of a type (though this can be overridden by more specific field form widgets - see below) use the `hook_entity_field_fieldType_form` . This gets two values in its `thisHook.context` object:
 
 * `thishook.context.value` - The value of the field if already set (say on an entity edit form)
 * `thisHook.context.fieldSettings` - The settings saved for the field on that entity type, defined using `hook_form_render_field_settings`.
@@ -251,7 +266,7 @@ iris.invokeHook("hook_entity_fetch", req.authPass, null, {
           operator: 'IS',
           value: 5
         }],
-        sort: {"title":"asc"},
+        sort: {"title":1},
         limit: 5,
         skip: 2
 
@@ -280,21 +295,27 @@ To embed an entity or list of entities on a page you can use a special Iris embe
 
 ```
 
-[[[entity bloglist,{entities: ["page"],queries: [{"field": 'eid', "operator": 'IS', "value": 5}],"sort": {"title":"asc"},"limit": 5,"skip": 2}]]]
+{{#iris embed='entity' variableName='myEntities' loadscripts=true liveupdate=true entities='["comment"]' queries='[{"field":"title","operator":"contains","value":"hello"}]' as |list|}}
+
+  {{#each list}}
+
+    {{this.title}}
+
+  {{/each}}
+
+{{/iris}}
 
 ```
 
-The first parameter is the Handlebars variable you wish to store the fetched entities in. Once fetched this variable will be available in Handlebars.
-
-The second is a JSON encoded entity fetch query (see above for details).
+The parameters this takes is an entity fetch query (see above for details).
 
 ### Using results of entity fetch embeds on the client side
 
-If you want to use any fetched entities on the client side (in Angular or React templates for example) they are automatically made available for you.
+If you want to use any fetched entities on the client side (in Angular or React templates for example) they are automatically made available for you if you pass in the `loadscripts=true` parameter in your embed.
 
 After using an entities embed you will find an `iris` JavaScript object which contains a `fetched` sub object.
 
-Within this object you will find a list of the entity fetching variables. For example:
+Within this object you will find a list of the fetched entities. This is stored under the key of the whole query. To make it more readable you can pass in a `variableName` property, for example `variableName='blogList'` Then:
 
 `iris.fetched.blogList` would contain an array of fetched and sorted entities.
 
@@ -304,24 +325,7 @@ If you include the client side socket.io library on your page, whenever this ent
 
 ##### Live updating a Handlebars template on the client side
 
-Using the `{{{{iris_liveupdate}}}}` Handlebars block around a template using an entity embed variable, you can automatically update this template on the client side (without page refresh) when an entity is created, added or edited.
-
-Example: 
-
-````
-<!-- Load a page with eid 1 into the "page" Handlebars variable as before -->
-[[[entity page,{"entities":["page"], "queries":[{"value":"1","operator":"is","field":"eid"}]}]]]
-
-<!-- Wrap the use of this Handlebars variable in the iris_liveupdate block -->
-<!-- Rendered as before but changes when an entity update occurs -->
-<!-- Permission checks etc as before just goes through client side templates.js -->
-
-  {{{{iris_liveupdate}}}} 
-    {{page.0.title}} 
-  {{{page.0.body}}} 
-  {{{{/iris_liveupdate}}}} 
-
-````
+If you want your entity embed to live update whenever a change is made, simply pass in a `liveupdate=true` parameter to the embed.
 
 #### Making/updating queries on the client side
 
