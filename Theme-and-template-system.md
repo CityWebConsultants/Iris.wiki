@@ -214,11 +214,7 @@ Iris automatically handles the unescaping of escaped curly brackets so: `/{/{/us
 
 Iris provides a special set of Handlebars helpers, Iris embeds.
 
-## Basics
-
-Each embed is put in using the following syntax:
-
-### Inline embeds
+#### Inline embeds
 
 ```html
 
@@ -228,7 +224,7 @@ Each embed is put in using the following syntax:
 
 Triple brackets work in the same way as usual in Handlebars. If it's an embed that creates HTML, you'll need to skip the escaping by using three brackets.
 
-### Block embeds
+#### Block embeds
 
 Some embeds support block type embedding.
 
@@ -248,7 +244,7 @@ Some embeds support block type embedding.
 
 Note the `as` parameter that lists what the embed's return value's variable name within the block will be. This can then be used as normal inside the Handlebars block.
 
-## Parameters
+### Parameters
 
 Parameters to an embed can be passed in the following ways.
 
@@ -258,11 +254,11 @@ Parameters to an embed can be passed in the following ways.
 * A JSON parameter with a variable inside it (from the current scope) preceded by a dollar sign `param4='{"type":"$current.title"}'`
 * A single `embedOptions` JSON parameter with all the values you want to pass ` embedOptions='{"title":"hello", "world":true}' `
 
-## The special `liveupdate` parameter
+### The special `liveupdate` parameter
 
 A `liveupdate` parameter is available for use on any embed type. Currently only the entity type uses it but any type can easily be converted to use live updating. The parameter sets everything up, all that's needed on the server side is a message to live update an embed template.
 
-### Liveupdate API on the server side
+#### Liveupdate API on the server side
 
 Each time a websocket connection is made with the Iris server on a page with embeds marked with the liveupdate parameter, a registration message is sent to the server registering a listener on the embed for that current page view. As soon as the socket disconnects the embed listener is unregistered.
 
@@ -272,11 +268,11 @@ This contains information about the embed (all its settings) and the authPass an
 
 It has a `sendResult()` function that allows you to refresh the embed for the client. If you just want to check the result, or alter it before you send it to the client there's a `getResult()` function.
 
-#### Permissions
+##### Permissions
 
 Each embed stores the authPass of the user that registered it so the embed, if reloaded, is reloaded with the same permissions (If these permissions could have changed between the page load and the update event, an authPass can be sent to the `sendResult()` update function on each embed listener).
 
-#### Example update message function
+##### Example update message function
 
 Here's an example that updates all entity embeds across the system for every connected client:
 
@@ -298,9 +294,9 @@ var updateEmbeds = function () {
 
 ```
 
-## Examples for current embed types
+### Examples for current embed types
 
-### Forms
+#### Forms
 
 Forms need a formID parameter. Any other parameters will be passed into the form render hooks.
 
@@ -310,7 +306,7 @@ Forms need a formID parameter. Any other parameters will be passed into the form
 
 ```
 
-### Tags
+#### Tags
 
 Tags have a `name` parameter for the tag container name and an exclude parameter that takes a JSON array of tags to exclude from the container. 
 
@@ -320,7 +316,7 @@ Tags have a `name` parameter for the tag container name and an exclude parameter
 
 ```
 
-### Messages
+#### Messages
 
 A user's messages can be shown with:
 
@@ -330,7 +326,7 @@ A user's messages can be shown with:
 
 ```
 
-### Menu
+#### Menu
 
 Menus take a `menu` parameter and an optional `template` parameter that can override the menu template.
 
@@ -340,7 +336,7 @@ Menus take a `menu` parameter and an optional `template` parameter that can over
 
 ```
 
-### Template
+#### Template
 
 Template embeds simply take the template lookup you want to use to embed a template.
 
@@ -350,7 +346,7 @@ Template embeds simply take the template lookup you want to use to embed a templ
 
 ```
 
-### Region
+#### Region
 
 Region embeds take a single `region` parameter.
 
@@ -358,7 +354,7 @@ Region embeds take a single `region` parameter.
 {{{iris embed="region" region="sidebar"}}}
 ```
 
-### Entity
+#### Entity
 
 Entity embeds are used as block embeds. They take the same parameters as an entity fetch hook on the server side. 
 
