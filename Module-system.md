@@ -89,11 +89,11 @@ Here's an example:
 
 ## Server side code provided by a module
 
-Most modules will need a server side JavaScript file that defines their functionality. This should be named after the module's folder. So `mymodule.js` for example. The file itself can include other files using the Node.js require functionality.
+Most modules will need a server side JavaScript file that defines their functionality. This should be named after the module's folder. So `mymodule.js` for example. The file itself can include other files using the Node.js require functionality (to use node.js modules already required by Iris core, use `require.main.require("nameofmodule")`. [See the node.js documentation on modules for more information](https://nodejs.org/api/modules.html)).
 
 Once enabled a module will automatically be added to the global `iris.modules` object for example `iris.modules.mymodule`.
 
-This is a quick way of checking if a module has been installed.
+This provides a quick way of checking if a module has been installed inside server side JavaScript code.
 
 ```javascript
 
@@ -110,7 +110,7 @@ Each module object contains the following properties and methods.
 * path - The file path to this module (read only)
 * registerHook - A function for registering hooks for this module. See the hook system documentation for more information.
 * registerSocketListener - A function for registering a listener for a websocket event. See the websockets documentation for more information.
-* globals - This is the object you can use to provide any custom methods and variables that should be used by other modules. For example `iris
+* globals - This is the object you can use to provide any custom methods and variables that should be used by other modules. For example `iris.modules.mymodule.globals.myFunction = `
 
 ## Serving static files from a module
 
