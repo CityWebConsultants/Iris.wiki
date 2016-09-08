@@ -19,7 +19,7 @@ If you do not want to use the region system you can simply add a block to an HTM
 For example:
 
 ```
-[[[block blockname]]]
+{{{iris embed="block" block="my_block"}}}
 ```
 
 ## Adding blocks to regions
@@ -37,7 +37,8 @@ Which regions are available depends on the contents of the `yourtheme.iris.theme
 To add a region to your theme, use a regions embed code giving it your region name. For example:
 
 ```
-[[[region regionname]]]
+{{{iris embed="region" region="sidebar"}}}
+
 ```
 
 ## Defining a custom block type
