@@ -15,10 +15,10 @@ Hit edit next to an existing menu or create a new one by selecting the create ne
 
 ### Embedding menus in a theme
 
-To embed a menu in the theme either use a menu block if the menu block module is enabled or use a menu embed template in an HTML template:
+To embed a menu in the theme either use a menu block if the menu block module is enabled or use a menu embed template in an HTML template. An optional `template` parameter can override the menu template.
 
 ```
-[[[menu menuname]]]
+{{{iris embed='menu' menu="admin_toolbar"}}}
 ```
 
 ### Theming menus
