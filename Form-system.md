@@ -50,14 +50,16 @@ To render a form on a page simply use an embed like:
 
 ```
 
-[[[form formName]]]
+{{{iris embed="form" formID="login"}}}
 
 ```
 
 Additional parameters can also be passed through which are available in the thisHook object of the render function.
 
 ```
-[[[form formName,helloworld]]]
+
+{{{iris embed="form" formID="login" myParam="hello world"}}}
+
 
 ```
 ### Registering a validate handler
