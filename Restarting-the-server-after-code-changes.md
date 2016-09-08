@@ -1,4 +1,4 @@
-Whenever you change the JavaScript code of a module or enable or disable a module you will need to restart the node.js process. This does not apply to changes made to template, theme and configuration files.
+Whenever you change the server side JavaScript code of a module you will need to restart the node.js process. This does not apply to changes made to template, theme, configuration and client side files.
 
 Sessions are persistent after using the restart function, so no one who is logged in will be logged out when you restart.
 
