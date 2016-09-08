@@ -37,9 +37,9 @@
 
 ## Entity system structure
 
-An entity in Iris is a MongoDB database document that stores a single article, blog post, user or any other thing with fields that you want to store in the 
+An entity in Iris is a database document that stores a single article, blog post, user or any other thing with fields that you want to store in the database.
 
-An entity type is a MongoDB database collection and schema that defines which fields entities of that type should have, for example a blog entity type should have a title and a body text field and perhaps a tags field.
+An entity type is a database collection and schema that defines which fields entities of that type should have, for example a blog entity type should have a title and a body text field and perhaps a tags field.
 
 A field type in Iris is something that specifies how the field takes input in edit forms and how it is eventually stored in the database.
 
