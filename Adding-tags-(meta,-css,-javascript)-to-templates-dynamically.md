@@ -10,12 +10,11 @@ Iris modules, particularly those who do things on the client side, may need Java
 
 Tags are registered by being placed in categories.
 
-Use the `[[[tags __]]]` iris embed code in your theme to put in tags placed in named tag categories.
+Use the tags iris embed code in your theme to put in tags placed in named tag categories.
 
 Out of the box Iris comes with the following two tags categories.
 
-* `[[[tags headTags]]]` - Place this in the HEAD of your wrapper HTML template.
-* `[[[tags bodyTags]]]` - Place this in the bottom of the BODY section of your wrapper HTML template.
+* `{{{iris embed='tags' name='headTags'}}}` - Place this in the HEAD of your wrapper HTML template.
 
 ## Adding a tag to a tags container
 
@@ -55,4 +54,4 @@ If you wish to exclude a tag from a container, use a - sign followed by the name
 
 This is useful when you have, for example, already included jQuery on a page and don't want to use the one provided by a module.
 
-`[[[tags headTags,-jQuery]]]`
+`{{{iris embed='tags' name='headTags' exclude='["jQuery"]'}}}`
