@@ -210,7 +210,7 @@ To add an extra field to an existing schema programatically, include a schema fi
 
 ### Displaying the form
 
-* `hook_form_render_entity` - This presents the entity form itself and calls the other hooks (it shouldn't need to be changed)
+* `hook_form_render__entity` - This presents the entity form itself and calls the other hooks (it shouldn't need to be changed)
 * Every field in the entity type's schema is checked to see if it has a widget, if it does `hook_entity_field_widget_form__` is called for it which returns a widget form. If a value is provided (when an entity is being edited) this widget form hook is passed that value for prefilling values.
 * If no widget is set for the field, `hook_entity_field_fieldType_form__` is called for the field type to return a form.
 * If no widget or fieldtype hook is set for the form, it falls back to hook_entity_field_fieldTypeType_form__ which lands on the default widget for strings, numbers and other base field types.
